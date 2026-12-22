@@ -535,11 +535,18 @@ fn release_version(channel: &str, args: &[String]) -> Result<String> {
     }
 }
 
+/// The language the release page is written in: this fork's readers are Chinese, and the
+/// changelog is written in both, so the page shows `CHANGELOG.zh-CN.md`.
+const NOTES_LANG: &str = "zh-CN";
+
 /// Release notes: this version's CHANGELOG section for stable, pending changesets for RC and
-/// nightly.
+/// nightly, in [`NOTES_LANG`]. A changeset without that language's text falls back to its English
+/// one (see `arke_notes::ChangeText::text`).
 fn release_notes(channel: &str, version: &str) -> String {
     if channel == "stable" {
-        let changelog = std::fs::read_to_string(root().join("CHANGELOG.md")).unwrap_or_default();
+        let changelog =
+            std::fs::read_to_string(root().join(notes::changelog_file(NOTES_LANG)))
+                .unwrap_or_default();
         let head = format!("## {version}");
         if let Some(at) = changelog.find(&head) {
             let rest = &changelog[at + head.len()..];
@@ -550,9 +557,9 @@ fn release_notes(channel: &str, version: &str) -> String {
     }
     let changes = changesets();
     if changes.is_empty() {
-        return "(No changes recorded for this build.)".into();
+        return "（这次构建没有记录变更。）".into();
     }
-    section(&changes, "en")
+    section(&changes, NOTES_LANG)
 }
 
 /// Lists changes grouped by major, minor and patch, in `lang`.
@@ -976,9 +983,9 @@ fn download_table(repo: &str, version: &str, packaged: &[PathBuf], linux: bool) 
     }
     let mut rows: Vec<String> = Vec::new();
     if arches.iter().any(|arch| there(&setup_name(version, *arch))) {
-        rows.push(row("Installer", setup_name));
+        rows.push(row("安装包", setup_name));
     }
-    rows.push(row("Portable", exe_name));
+    rows.push(row("便携版", exe_name));
     let _ = write!(table, "\n{}", rows.join("\n"));
     if linux {
         let cells: Vec<String> = LINUX_ARCHES
@@ -1718,11 +1725,11 @@ mod tests {
         assert_eq!(
             lines[2],
             format!(
-                "| **Installer** | [PCExplorer_V0.12.0-setup.exe]({base}/PCExplorer_V0.12.0-setup.exe) | \
+                "| **安装包** | [PCExplorer_V0.12.0-setup.exe]({base}/PCExplorer_V0.12.0-setup.exe) | \
                  [PCExplorer_V0.12.0-arm64-setup.exe]({base}/PCExplorer_V0.12.0-arm64-setup.exe) |"
             )
         );
-        assert!(lines[3].starts_with("| **Portable** | [PCExplorer_V0.12.0.exe]("));
+        assert!(lines[3].starts_with("| **便携版** | [PCExplorer_V0.12.0.exe]("));
         assert!(lines[3].contains("[PCExplorer_V0.12.0-arm64.exe]("));
         // A release for x64 alone has one column: no link to a file it doesn't have.
         let table = download_table("Koimsurai/Arke", "0.12.0", &windows(&ARCHES[..1]), false);
@@ -1735,8 +1742,8 @@ mod tests {
             .collect();
         let table = download_table("Koimsurai/Arke", "0.12.0", &exes, false);
         assert_eq!(table.lines().count(), 3, "{table}");
-        assert!(!table.contains("Installer"), "{table}");
-        assert!(table.lines().nth(2).unwrap().starts_with("| **Portable** |"));
+        assert!(!table.contains("安装包"), "{table}");
+        assert!(table.lines().nth(2).unwrap().starts_with("| **便携版** |"));
         // A release with Linux files has a row for them.
         let mut packaged = windows(&ARCHES);
         let tarball = linux_names("0.12.0", LINUX_ARCHES[0]).swap_remove(0);
