@@ -390,10 +390,10 @@ const LICENSES: &str = "THIRD_PARTY_LICENSES.md";
 /// names.
 const PRODUCT: &str = "资源管理";
 
-/// What the files a release ships are named after: ASCII, because GitHub drops every non-ASCII
-/// character from an asset name (`资源管理-0.1.0.exe` arrived as `-0.1.0.exe`, `资源管理.exe` as
-/// `default.exe`), so the product's name goes in as its pinyin.
-const ASSET: &str = "ziyuanguanli";
+/// What the files a release ships are named after: the product's English name, `PCExplorer`. ASCII
+/// because GitHub drops every non-ASCII character from an asset name (`资源管理-0.1.0.exe` arrived
+/// as `-0.1.0.exe`, `资源管理.exe` as `default.exe`).
+const ASSET: &str = "PCExplorer";
 
 /// Regenerates `THIRD_PARTY_LICENSES.md` for the crates in arke.exe, and after them those only
 /// Linux's video host `arke-video-host` has (offline: only the license files in the local
@@ -865,12 +865,8 @@ fn linux_names(version: &str, arch: Arch) -> Vec<String> {
         .collect()
 }
 
-/// The per-user Linux installer (`packaging/linux/install.sh`), published with each release, so
-/// `releases/latest/download/install.sh` is the latest one.
-const INSTALL_SCRIPT: &str = "install.sh";
-
 /// Packages the Linux `program` for `arch` into `dist` with `packaging/linux/bundle.sh`, each file
-/// with a .sha256, and puts install.sh next to them. Returns the files, the tarball first.
+/// with a .sha256. Returns the files, the tarball first.
 fn package_linux(version: &str, arch: Arch, program: &Path, dist: &Path) -> Result<Vec<PathBuf>> {
     let status = Command::new("sh")
         .arg(root().join("packaging").join("linux").join("bundle.sh"))
@@ -901,82 +897,24 @@ fn package_linux(version: &str, arch: Arch, program: &Path, dist: &Path) -> Resu
         "{} was not made",
         tarball.display()
     );
-    let script = dist.join(INSTALL_SCRIPT);
-    std::fs::copy(
-        root().join("packaging").join("linux").join(INSTALL_SCRIPT),
-        &script,
-    )
-    .with_context(|| format!("copying install.sh to {}", script.display()))?;
-    write_sha256(&script)?;
-    made.push(script);
     Ok(made)
 }
 
 /// Release asset name of the exe for `arch`.
 fn exe_name(version: &str, arch: Arch) -> String {
-    format!("{ASSET}-{version}{}.exe", arch.suffix)
+    format!("{ASSET}_V{version}{}.exe", arch.suffix)
 }
 
 /// Release asset name of the symbols (PDB) of the exe for `arch`: the function names that turn a
 /// crash log's `arke.exe+0x…` offsets into code (#1356). Public symbols only (`strip =
 /// "debuginfo"`): names, no source lines.
 fn pdb_name(version: &str, arch: Arch) -> String {
-    format!("{ASSET}-{version}{}.pdb", arch.suffix)
+    format!("{ASSET}_V{version}{}.pdb", arch.suffix)
 }
 
 /// Release asset name of the installer for `arch`.
 fn setup_name(version: &str, arch: Arch) -> String {
-    format!("{ASSET}-{version}{}-setup.exe", arch.suffix)
-}
-
-/// The exes and installers of a stable release by the name without a version that the README's
-/// `https://github.com/<repo>/releases/latest/download/<name>` links use: (name with the version,
-/// name without it), `ziyuanguanli-0.12.0-setup.exe` and `ziyuanguanli-setup.exe`,
-/// `ziyuanguanli-0.12.0-arm64.exe` and `ziyuanguanli-arm64.exe`. GitHub's `latest` link needs one
-/// name that stays the same from release to release. The Linux tarballs too
-/// (`arke-linux-x86_64.tar.gz`), for install.sh.
-fn latest_names(version: &str) -> Vec<(String, String)> {
-    let windows = ARCHES.iter().flat_map(|arch| {
-        [
-            (
-                setup_name(version, *arch),
-                format!("{ASSET}{}-setup.exe", arch.suffix),
-            ),
-            (
-                exe_name(version, *arch),
-                format!("{ASSET}{}.exe", arch.suffix),
-            ),
-        ]
-    });
-    let linux = LINUX_ARCHES.iter().map(|arch| {
-        (
-            linux_names(version, *arch).swap_remove(0),
-            format!("arke{}.tar.gz", arch.suffix),
-        )
-    });
-    windows.chain(linux).collect()
-}
-
-/// Makes the fixed-name copies ([`latest_names`]) of a stable release's files next to them, each
-/// with its own `.sha256` naming the fixed file, so they go through the same signing and upload
-/// as the versioned files. Returns the copies; a name whose versioned file wasn't packaged (no
-/// Inno Setup) is skipped.
-fn make_latest_copies(packaged: &[PathBuf], version: &str) -> Result<Vec<PathBuf>> {
-    let mut copies = Vec::new();
-    for (versioned, fixed) in latest_names(version) {
-        let made = packaged.iter().find(|f| {
-            f.file_name()
-                .is_some_and(|n| n.to_string_lossy() == versioned)
-        });
-        if let Some(file) = made {
-            let copy = file.with_file_name(&fixed);
-            std::fs::copy(file, &copy)
-                .with_context(|| format!("copying {} to {}", file.display(), copy.display()))?;
-            write_sha256(&copy)?;
-            copies.push(copy);
-        }
-    }
-    Ok(copies)
+    format!("{ASSET}_V{version}{}-setup.exe", arch.suffix)
 }
 
 /// The release page: the download table, then the notes. Arke's own notes file stays the list.
@@ -1234,9 +1172,9 @@ fn arke_keys() -> Result<Vec<minisign::PublicKey>> {
 /// another language (Arke shows the new version's part of it before updating).
 fn notes_asset(version: &str, lang: &str) -> String {
     if lang == "en" {
-        format!("{ASSET}-{version}-notes.md")
+        format!("{ASSET}_V{version}-notes.md")
     } else {
-        format!("{ASSET}-{version}-changelog.{lang}.md")
+        format!("{ASSET}_V{version}-changelog.{lang}.md")
     }
 }
 
@@ -1267,7 +1205,7 @@ fn cmd_build(args: &[String]) -> Result<(String, Vec<PathBuf>)> {
     cmd_licenses()?;
     let commit = git(&["rev-parse", "--short=8", "HEAD"]).unwrap_or_default();
     let repo = releases_repo();
-    println!("building Arke {version} ({channel})...");
+    println!("building {PRODUCT} {version} ({channel})...");
     let linux = cfg!(target_os = "linux");
     let arches = if linux {
         vec![linux_arch(args)?]
@@ -1407,7 +1345,8 @@ fn prebuilt(args: &[String]) -> Result<(String, Vec<PathBuf>)> {
     Ok((version, packaged))
 }
 
-/// The Linux files in `dist` for `version`, and install.sh (the repo's when there are none).
+/// The Linux files in `dist` for `version`: none in a release for Windows alone, which this
+/// fork's releases are.
 fn prebuilt_linux(dist: &Path, version: &str) -> Result<Vec<PathBuf>> {
     let required = std::env::var_os("ARKE_REQUIRE_LINUX").is_some();
     let mut found = Vec::new();
@@ -1427,17 +1366,6 @@ fn prebuilt_linux(dist: &Path, version: &str) -> Result<Vec<PathBuf>> {
             }
         }
     }
-    // In every release, Linux files or not: `releases/latest/download/install.sh` must work while
-    // the stable releases are for Windows alone (it then installs the newest RC).
-    let script = dist.join(INSTALL_SCRIPT);
-    if found.is_empty() {
-        let own = root().join("packaging").join("linux").join(INSTALL_SCRIPT);
-        std::fs::copy(&own, &script)
-            .with_context(|| format!("copying {} to {}", own.display(), script.display()))?;
-        write_sha256(&script)?;
-    }
-    ensure!(script.is_file(), "{} not found", script.display());
-    found.push(script);
     Ok(found)
 }
 
@@ -1480,10 +1408,9 @@ fn missing_uploads(
 }
 
 /// Publishes to GitHub Releases: creates the v<version> release (RC and nightly marked as
-/// pre-release) and uploads each exe with its .sha256 and .minisig, then the license texts. The
-/// page opens on the download table ([`download_table`]); a stable release also has the exes and
-/// installers under names without a version ([`make_latest_copies`]), each with its own .sha256
-/// and .minisig, for the README's links.
+/// pre-release) and uploads each exe with its `.minisig` — nothing else. The page opens on the
+/// download table ([`download_table`]) and the notes, which go in the release's body; the source
+/// archives GitHub adds by itself are the other downloads.
 ///
 /// The release is a draft until every file is up, so a step that fails leaves nothing half
 /// published (0.13.0 was out without its fixed-name files, and the README's links were dead).
@@ -1517,49 +1444,17 @@ fn cmd_publish(args: &[String]) -> Result<()> {
         let _ = std::fs::write(&notes_path, &notes);
         notes
     });
-    // The README's `latest/download` links: the same files under names without the version. Only
-    // a stable release is "latest". Arke itself takes the files with the version in their name;
-    // these get a checksum and a signature too, so a download through the links can be verified.
-    let fixed = if channel == "stable" {
-        make_latest_copies(&packaged, &version)?
-    } else {
-        Vec::new()
-    };
-    // Every file Arke downloads, with its name on the release and its signature.
+    // The release ships the program and the one file the update needs to vouch for it: no
+    // checksum file (the signature covers the bytes), no symbols, no notes or license text and no
+    // Linux installer — the source archives GitHub adds are the source.
     let mut uploads: Vec<(PathBuf, String)> = Vec::new();
-    for file in packaged.iter().chain(&fixed) {
+    for file in &packaged {
         let name = file
             .file_name()
             .map_or_default(|n| n.to_string_lossy().into_owned());
-        let sha = file.with_file_name(format!("{name}.sha256"));
         let sig = sign(file, &name, &version, &key)?;
         uploads.push((file.clone(), name.clone()));
-        uploads.push((sha, format!("{name}.sha256")));
         uploads.push((sig, format!("{name}.minisig")));
-    }
-    for lang in LANGS {
-        let file = if lang == "en" {
-            notes_path.clone()
-        } else {
-            root().join(notes::changelog_file(lang))
-        };
-        let name = notes_asset(&version, lang);
-        let sig = sign(&file, &name, &version, &key)?;
-        uploads.push((file, name.clone()));
-        uploads.push((sig, format!("{name}.minisig")));
-    }
-    uploads.push((root().join("dist").join(LICENSES), LICENSES.to_owned()));
-    // Each Windows exe's symbols, for reading crash logs (#1356). Not signed: Arke never downloads
-    // them, and a PDB that doesn't belong to the exe simply matches nothing.
-    for arch in arches(args)? {
-        let exe = root().join("dist").join(exe_name(&version, arch));
-        if !packaged.contains(&exe) {
-            continue;
-        }
-        let name = pdb_name(&version, arch);
-        let pdb = root().join("dist").join(&name);
-        ensure!(pdb.is_file(), "{} not found", pdb.display());
-        uploads.push((pdb, name));
     }
     for (file, name) in &uploads {
         ensure!(file.is_file(), "{} not found for {name}", file.display());
@@ -1720,43 +1615,14 @@ mod tests {
         let args = |a: &[&str]| a.iter().map(ToString::to_string).collect::<Vec<_>>();
         let all = arches(&args(&["nightly"])).unwrap();
         let names: Vec<String> = all.iter().map(|a| exe_name("0.3.0-rc.1", *a)).collect();
-        assert_eq!(names, ["arke-0.3.0-rc.1.exe", "arke-0.3.0-rc.1-arm64.exe"]);
+        assert_eq!(
+            names,
+            ["PCExplorer_V0.3.0-rc.1.exe", "PCExplorer_V0.3.0-rc.1-arm64.exe"]
+        );
         let arm = arches(&args(&["stable", "--arch", "arm64"])).unwrap();
         let targets: Vec<&str> = arm.iter().map(|a| a.target).collect();
         assert_eq!(targets, ["aarch64-pc-windows-msvc"]);
         assert!(arches(&args(&["stable", "--arch", "x86"])).is_err());
-    }
-
-    /// The README's `latest/download` links name these files; each is the versioned file of
-    /// the release under a name that stays the same.
-    #[test]
-    fn the_latest_release_has_fixed_names_for_its_downloads() {
-        assert_eq!(
-            latest_names("0.12.0"),
-            [
-                (
-                    "arke-0.12.0-setup.exe".to_owned(),
-                    "arke-setup.exe".to_owned()
-                ),
-                ("arke-0.12.0.exe".to_owned(), "arke.exe".to_owned()),
-                (
-                    "arke-0.12.0-arm64-setup.exe".to_owned(),
-                    "arke-arm64-setup.exe".to_owned()
-                ),
-                (
-                    "arke-0.12.0-arm64.exe".to_owned(),
-                    "arke-arm64.exe".to_owned()
-                ),
-                (
-                    "arke-0.12.0-linux-x86_64.tar.gz".to_owned(),
-                    "arke-linux-x86_64.tar.gz".to_owned()
-                ),
-                (
-                    "arke-0.12.0-linux-aarch64.tar.gz".to_owned(),
-                    "arke-linux-aarch64.tar.gz".to_owned()
-                ),
-            ]
-        );
     }
 
     /// A Linux build has a tarball and three packages per architecture, all named after it.
@@ -1777,21 +1643,13 @@ mod tests {
         assert!(linux_arch(&args(&["stable", "--arch", "x64"])).is_err());
     }
 
-    /// `publish --prebuilt` takes the Linux files the Linux jobs left in dist/, and install.sh.
+    /// `publish --prebuilt` takes the Linux files the Linux jobs left in dist/, and nothing when
+    /// the release is for Windows alone (this fork's are: no install.sh either).
     #[test]
-    fn prebuilt_linux_files_are_published_with_install_sh() {
+    fn prebuilt_linux_takes_the_linux_files_there_are() {
         let dir = tempfile::tempdir().unwrap();
-        // A release for Windows alone still has install.sh, the repo's.
-        assert_eq!(
-            prebuilt_linux(dir.path(), "0.13.0").unwrap(),
-            [dir.path().join(INSTALL_SCRIPT)]
-        );
-        // With its checksum, which is uploaded beside it (0.13.0 stopped there).
-        assert!(dir.path().join("install.sh.sha256").is_file());
-        for name in linux_names("0.13.0", LINUX_ARCHES[0])
-            .into_iter()
-            .chain([INSTALL_SCRIPT.to_owned()])
-        {
+        assert!(prebuilt_linux(dir.path(), "0.13.0").unwrap().is_empty());
+        for name in linux_names("0.13.0", LINUX_ARCHES[0]) {
             std::fs::write(dir.path().join(name), b"x").unwrap();
         }
         let found = prebuilt_linux(dir.path(), "0.13.0").unwrap();
@@ -1806,7 +1664,6 @@ mod tests {
                 "arke-0.13.0-linux-x86_64.deb",
                 "arke-0.13.0-linux-x86_64.rpm",
                 "arke-0.13.0-linux-x86_64.pkg.tar.zst",
-                "install.sh",
             ]
         );
     }
@@ -1843,45 +1700,6 @@ mod tests {
         assert!(names(&assets).unwrap_err().to_string().contains("a.exe"));
     }
 
-    /// The fixed-name copies are the same bytes as the versioned files, and each has a checksum
-    /// file that names the fixed file, in the format of the versioned ones.
-    #[test]
-    fn fixed_name_copies_get_their_own_checksums() {
-        let dir = std::env::temp_dir().join(format!("xtask-latest-{}", std::process::id()));
-        std::fs::create_dir_all(&dir).unwrap();
-        let packaged: Vec<PathBuf> = latest_names("0.12.0")
-            .into_iter()
-            .map(|(versioned, _)| {
-                let file = dir.join(&versioned);
-                std::fs::write(&file, format!("bytes of {versioned}")).unwrap();
-                file
-            })
-            .collect();
-        let copies = make_latest_copies(&packaged, "0.12.0");
-        let copies = copies.unwrap();
-        assert_eq!(copies.len(), 6);
-        for ((versioned, fixed), copy) in latest_names("0.12.0").iter().zip(&copies) {
-            assert_eq!(copy, &dir.join(fixed));
-            assert_eq!(
-                std::fs::read(copy).unwrap(),
-                std::fs::read(dir.join(versioned)).unwrap()
-            );
-            let (hash, _) = write_sha256(&dir.join(versioned)).unwrap();
-            let sha = std::fs::read_to_string(dir.join(format!("{fixed}.sha256"))).unwrap();
-            assert_eq!(sha, format!("{hash}  {fixed}\n"));
-        }
-        // An installer that wasn't built (no Inno Setup) has no fixed copy either, nor does a
-        // Linux tarball a release doesn't have.
-        let exes: Vec<PathBuf> = packaged
-            .iter()
-            .filter(|f| !f.to_string_lossy().contains("setup"))
-            .filter(|f| !f.to_string_lossy().contains("linux"))
-            .cloned()
-            .collect();
-        assert_eq!(make_latest_copies(&exes, "0.12.0").unwrap().len(), 2);
-        let _ = std::fs::remove_dir_all(&dir);
-    }
-
     #[test]
     fn the_release_page_opens_on_a_download_table() {
         // The Windows files of the given architectures, as `build` leaves them in `dist`.
@@ -1900,12 +1718,12 @@ mod tests {
         assert_eq!(
             lines[2],
             format!(
-                "| **Installer** | [arke-0.12.0-setup.exe]({base}/arke-0.12.0-setup.exe) | \
-                 [arke-0.12.0-arm64-setup.exe]({base}/arke-0.12.0-arm64-setup.exe) |"
+                "| **Installer** | [PCExplorer_V0.12.0-setup.exe]({base}/PCExplorer_V0.12.0-setup.exe) | \
+                 [PCExplorer_V0.12.0-arm64-setup.exe]({base}/PCExplorer_V0.12.0-arm64-setup.exe) |"
             )
         );
-        assert!(lines[3].starts_with("| **Portable** | [arke-0.12.0.exe]("));
-        assert!(lines[3].contains("[arke-0.12.0-arm64.exe]("));
+        assert!(lines[3].starts_with("| **Portable** | [PCExplorer_V0.12.0.exe]("));
+        assert!(lines[3].contains("[PCExplorer_V0.12.0-arm64.exe]("));
         // A release for x64 alone has one column: no link to a file it doesn't have.
         let table = download_table("Koimsurai/Arke", "0.12.0", &windows(&ARCHES[..1]), false);
         assert_eq!(table.lines().next().unwrap(), "| | x64 |");
@@ -2239,14 +2057,14 @@ mod tests {
 
     #[test]
     fn notes_have_an_asset_per_language() {
-        assert_eq!(notes_asset("0.9.0", "en"), "arke-0.9.0-notes.md");
+        assert_eq!(notes_asset("0.9.0", "en"), "PCExplorer_V0.9.0-notes.md");
         assert_eq!(
             notes_asset("0.9.0", "zh-CN"),
-            "arke-0.9.0-changelog.zh-CN.md"
+            "PCExplorer_V0.9.0-changelog.zh-CN.md"
         );
         assert_eq!(
-            trusted_comment("arke-0.9.0.exe", "0.9.0"),
-            "file:arke-0.9.0.exe version:0.9.0"
+            trusted_comment("PCExplorer_V0.9.0.exe", "0.9.0"),
+            "file:PCExplorer_V0.9.0.exe version:0.9.0"
         );
     }
 }

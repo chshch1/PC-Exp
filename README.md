@@ -2,6 +2,8 @@
 
 <h1 align="center">资源管理</h1>
 
+<p align="center">英文名 <b>PCExplorer</b>：下载的文件叫 <code>PCExplorer_V&lt;版本&gt;.exe</code>。</p>
+
 <p align="center"><b>永远不卡的 Windows 文件管理器。</b><br>
 GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 
@@ -23,16 +25,16 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 
 | | x64 |
 | --- | --- |
-| **便携版** | [ziyuanguanli.exe](https://github.com/chshch1/PC-Exp/releases/latest/download/ziyuanguanli.exe) |
+| **便携版** | [PCExplorer_V*.exe](https://github.com/chshch1/PC-Exp/releases/latest) |
 
-只有一个 exe，免安装。这一份构建只有 x64 的 Windows 版本。
+一个 exe 加一个签名，免安装，只有 x64 的 Windows 版本。
 
 [所有版本](https://github.com/chshch1/PC-Exp/releases)
 
 </div>
 
 > [!IMPORTANT]
-> 这是 [Arke](https://github.com/Koimsurai/Arke)（AGPL-3.0）的简体中文构建：界面只保留简体中文，只发 x64 的 Windows 便携版（一个 exe，没有安装程序），更新也从本仓库的 [GitHub Releases](https://github.com/chshch1/PC-Exp/releases) 获取。每个文件都附有 SHA-256 校验值和 minisign 签名，程序只安装用本项目密钥签名过的文件。第一次启动不会要求管理员权限。
+> 这是 [Arke](https://github.com/Koimsurai/Arke)（AGPL-3.0）的简体中文构建，英文名 **PCExplorer**：界面只保留简体中文，只发 x64 的 Windows 便携版，更新也从本仓库的 [GitHub Releases](https://github.com/chshch1/PC-Exp/releases) 获取。每个版本就是两个文件：`PCExplorer_V<版本>.exe` 和它的 `.minisig` 签名，程序只安装用本项目密钥签名过的文件。第一次启动不会要求管理员权限。
 
 <table align="center">
   <tr>
@@ -112,7 +114,7 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 
 ## 使用
 
-下载的 `ziyuanguanli.exe` 就是完整的资源管理，免安装：放到任意文件夹（或 U 盘）双击运行，想固定下来自己建个快捷方式，重命名成 `资源管理.exe` 也不影响使用。
+下载的 `PCExplorer_V<版本>.exe` 就是完整的资源管理，免安装：放到任意文件夹（或 U 盘）双击运行，想固定下来自己建个快捷方式，重命名成 `资源管理.exe` 也不影响使用。旁边那个 `PCExplorer_V<版本>.exe.minisig` 是它的签名，更新时要对，别删。
 
 要删除：先 设置 › 关于与更新 › **从这台电脑卸载资源管理**（还原可选的搜索服务与“用资源管理打开文件夹”），再删掉这个 exe。
 
@@ -137,7 +139,7 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 <details>
 <summary><b>为什么 SmartScreen 或杀毒软件会警告？</b></summary>
 
-exe 没有代码签名，新的未签名 exe 在 SmartScreen 那里没有信誉。每个版本都附 SHA-256 校验值和 minisign 签名，签名用的公钥内置在程序里，程序自己也只接受这个密钥签过名的更新。想自己核对签名：`minisign -Vm ziyuanguanli-<版本>.exe -P RWSXL6NQbARdf5OVwPaA+PR5+3Strph1poJEPAdcU0iCWln36NRU1pDT`；也可以从源代码自己编译。
+exe 没有代码签名，新的未签名 exe 在 SmartScreen 那里没有信誉。每个版本都附 minisign 签名，公钥内置在程序里，程序自己也只接受这个密钥签过名的更新。想自己核对：把 `PCExplorer_V<版本>.exe` 和它的 `.minisig` 放在一起，运行 `minisign -Vm PCExplorer_V<版本>.exe -P RWSXL6NQbARdf5OVwPaA+PR5+3Strph1poJEPAdcU0iCWln36NRU1pDT`；也可以从源代码自己编译。
 
 有些杀毒软件会拦截每个新版本，直到你允许为止。如果更新后新版本被拦截，资源管理会换回你原来的版本并告诉你；允许 `资源管理.exe` 后再更新一次即可。
 

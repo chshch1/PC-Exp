@@ -6,11 +6,11 @@
 # smaller: the build job has a read-only token, and only the publish job can write to the repo,
 # uploading what the build job made.
 #
-# What a release has: ziyuanguanli-<version>.exe (the name is ASCII because GitHub drops every
-# non-ASCII character from an asset name), ziyuanguanli-<version>.pdb, THIRD_PARTY_LICENSES.md, the
-# notes in both languages (ziyuanguanli-<version>-changelog.{en,zh-CN}.md), and a .sha256 and a
-# .minisig beside every file Arke downloads. A stable release also has the exe under the name
-# without the version, which the README's /releases/latest/download/ link uses.
+# What a release has: two files, PCExplorer_V<version>.exe and its .minisig (the name is ASCII
+# because GitHub drops every non-ASCII character from an asset name; the program in it is
+# 资源管理.exe). GitHub adds the source archives by itself, and they are the source. No installer, no
+# symbols, no checksum or notes files: the signature vouches for the bytes, the notes are the
+# release's body.
 #
 # Arke's updater trusts only the key built into it (crates/app/src/update_sig.rs), so
 # MINISIGN_SECRET_KEY must be the secret half of that key: `minisign -G -W -p arke.pub -s arke.key`

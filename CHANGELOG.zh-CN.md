@@ -6,8 +6,9 @@
 
 ### 重大变更
 
-- 只发便携版：一个 `ziyuanguanli.exe`，没有安装程序。`ziyuanguanli-<版本>-setup.exe` 不再提供，安装版（含 0.14.2 那个）请改用便携版；更新由程序自己下载新的 exe 换上，签名照样校验。
-- 下载与更新地址都指向本仓库：`https://github.com/chshch1/PC-Exp/releases`，固定名 `ziyuanguanli.exe` 随每个版本更新。
+- 只发便携版：没有安装程序，以前那种 `…-setup.exe` 不再提供，安装版（含 0.14.2 那个）请改用便携版；更新由程序自己下载新的 exe 换上，签名照样校验。
+- 英文名是 `PCExplorer`，发行的文件叫 `PCExplorer_V<版本>.exe`。每个版本只有两个文件：这个 exe 和它的 `.minisig` 签名；源代码由 GitHub 自动附加，不再发 pdb、SHA-256、说明和许可清单文件。签名是更新时唯一的凭据，删了它程序会拒绝安装新版本。
+- 下载与更新地址都指向本仓库：`https://github.com/chshch1/PC-Exp/releases`。
 
 ## 0.1.0 (2026-12-22)
 
