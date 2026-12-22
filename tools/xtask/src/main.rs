@@ -1612,7 +1612,7 @@ fn cmd_publish(args: &[String]) -> Result<()> {
             &format!("@{}", file.display()),
             &format!(
                 "https://uploads.github.com/repos/{repo}/releases/{id}/assets?name={}",
-                url_encode(name)
+                url_encode(&name)
             ),
         ])
         .with_context(|| format!("uploading {}", file.display()))?;
