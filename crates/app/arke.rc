@@ -1,6 +1,9 @@
 // Windows resources: icon (GPUI uses resource 1 for the window and taskbar) and version info.
 // Template: build.rs fills in @...@ and compiles the result from OUT_DIR.
 #include <winver.h>
+// The product's name is Chinese: the file is read as UTF-8 (rc.exe would take the ANSI code
+// page otherwise and put garbled text in Properties › Details).
+#pragma code_page(65001)
 
 1 ICON "@ICON@"
 
@@ -15,11 +18,11 @@ BEGIN
     BLOCK "040904B0"
     BEGIN
       VALUE "CompanyName", "Arke contributors"
-      VALUE "FileDescription", "Arke"
+      VALUE "FileDescription", "资源管理"
       VALUE "FileVersion", "@VERSION@"
-      VALUE "InternalName", "arke"
-      VALUE "OriginalFilename", "arke.exe"
-      VALUE "ProductName", "Arke"
+      VALUE "InternalName", "资源管理"
+      VALUE "OriginalFilename", "资源管理.exe"
+      VALUE "ProductName", "资源管理"
       VALUE "ProductVersion", "@VERSION@"
     END
   END

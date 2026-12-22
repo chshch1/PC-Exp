@@ -88,7 +88,7 @@ impl Explorer {
                 .place_name(p)
                 .unwrap_or_else(|| tab_title_for(p))
                 .into(),
-            None => "Arke".into(),
+            None => crate::build_info::APP_NAME.into(),
         }
     }
 
@@ -96,8 +96,13 @@ impl Explorer {
     /// known folder's (Desktop, Downloads...), where the user keeps it. Every place that names a
     /// folder (tab, window title, path bar, columns) asks here (#1820).
     pub(crate) fn place_name(&self, path: &Path) -> Option<String> {
-        crate::place_names::shown_name(&self.display.place_names, path)
-            .or_else(|| self.known.name_of(path).map(str::to_owned))
+        crate::place_names::shown_name(&self.display.place_names, path).or_else(|| {
+            // The switch: a known folder is shown by the name it has on disk too.
+            if self.display.show_real_names {
+                return None;
+            }
+            self.known.name_of(path).map(str::to_owned)
+        })
     }
 
     /// What a folder is called: [`Self::place_name`], else as [`crate::place_names::folder_name`].

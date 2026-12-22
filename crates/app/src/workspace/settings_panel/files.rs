@@ -75,6 +75,14 @@ on_off_row!(
     "show-extensions",
     show_extensions
 );
+on_off_row!(
+    show_real_names,
+    Icon::Folder,
+    t!("settings.show_real_names"),
+    Some(t!("settings.show_real_names_desc")),
+    "show-real-names",
+    show_real_names
+);
 on_off_line!(
     network_thumbnails,
     t!("settings.network_thumbnails"),

@@ -603,7 +603,7 @@ list.blank_disc:
   zh-CN: 这张光盘是空白的
 list.blank_disc_hint:
   en: Arke can't burn discs yet.
-  zh-CN: Arke 暂时还不能刻录光盘。
+  zh-CN: 资源管理暂时还不能刻录光盘。
 list.burn_in_explorer:
   en: Burn with File Explorer
   zh-CN: 用文件资源管理器刻录
@@ -985,7 +985,7 @@ search.index_live:
   zh-CN: 整台电脑 %{count} 项 · 实时更新
 search.service_install:
   en: "Live updates: install a background service so changes made while Arke is closed are picked up too (needs administrator approval)"
-  zh-CN: "实时更新：安装后台服务，Arke 关闭期间的更改也能补上（需要管理员批准）"
+  zh-CN: "实时更新：安装后台服务，资源管理关闭期间的更改也能补上（需要管理员批准）"
 search.service_live:
   en: "Updating live. Click to remove the background service."
   zh-CN: "正在实时更新。单击可卸载后台服务。"

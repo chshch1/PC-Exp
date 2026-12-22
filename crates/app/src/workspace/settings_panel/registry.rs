@@ -726,6 +726,14 @@ pub(super) static ROWS: &[Row] = &[
     )
     .holds(on_off!(show_extensions)),
     Row::new(
+        (P::Browsing, G::Shown, 45),
+        "show-real-names",
+        "settings.show_real_names",
+        files::show_real_names,
+    )
+    .words(&["desktop.ini", "localized", "known folder", "sidebar name"])
+    .holds(on_off!(show_real_names)),
+    Row::new(
         (P::Browsing, G::Shown, 50),
         "show-thumbnails",
         "settings.show_thumbnails",

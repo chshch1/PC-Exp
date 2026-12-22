@@ -240,9 +240,17 @@ fn running_copies() -> Vec<PathBuf> {
             let stem = path
                 .file_stem()
                 .map_or_default(|n| n.to_string_lossy().to_lowercase());
-            is_exe && stem.starts_with("arke") && stem != "arke-indexd"
+            is_exe && is_own_program(&stem) && stem != "arke-indexd"
         })
         .collect()
+}
+
+/// Whether an exe's file name (without `.exe`, in lower case) is one this program has had: `arke`
+/// and its variants (the portable copies, the benchmark), or the product's own name since it was
+/// renamed. The search service (`arke-indexd`) is excepted by the caller.
+fn is_own_program(stem: &str) -> bool {
+    let product = crate::build_info::APP_NAME.to_lowercase();
+    stem.starts_with("arke") || stem.starts_with(&product)
 }
 
 /// Which shortcut a step deletes.
@@ -695,7 +703,7 @@ fn message_box(text: &str, ask: bool, warning: bool) -> bool {
     };
     use windows::core::PCWSTR;
     let text = arke_core::wide(text);
-    let title = arke_core::wide("Arke");
+    let title = arke_core::wide(crate::build_info::APP_NAME);
     let mut style = MB_SETFOREGROUND;
     style |= if ask { MB_YESNO | MB_DEFBUTTON2 } else { MB_OK };
     style |= if ask || warning {
@@ -868,13 +876,13 @@ mod tests {
                 Step::DeleteShortcut(
                     Shortcut::StartMenu,
                     PathBuf::from(
-                        r"C:\Users\me\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Arke.lnk"
+                        r"C:\Users\me\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\资源管理.lnk"
                     )
                 ),
                 Step::DeleteShortcut(
                     Shortcut::Startup,
                     PathBuf::from(
-                        r"C:\Users\me\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Arke.lnk"
+                        r"C:\Users\me\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\资源管理.lnk"
                     )
                 ),
                 Step::ForgetPasswords,
@@ -910,13 +918,13 @@ mod tests {
                     Step::DeleteShortcut(
                         Shortcut::StartMenu,
                         PathBuf::from(
-                            r"C:\Users\me\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Arke.lnk"
+                            r"C:\Users\me\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\资源管理.lnk"
                         )
                     ),
                     Step::DeleteShortcut(
                         Shortcut::Startup,
                         PathBuf::from(
-                            r"C:\Users\me\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Arke.lnk"
+                            r"C:\Users\me\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\资源管理.lnk"
                         )
                     ),
                     Step::DeleteExe(PathBuf::from(r"C:\Users\me\AppData\Tools\arke.exe")),

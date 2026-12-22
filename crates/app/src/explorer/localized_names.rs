@@ -45,6 +45,15 @@ impl Explorer {
             self.localized.names.clear();
         }
         self.localized.at = Some(at.clone());
+        // The switch: every folder is shown by the name it has on disk, so no name is read and the
+        // ones already put on the entries come off.
+        if self.display.show_real_names {
+            if !self.localized.names.is_empty() {
+                self.localized.names.clear();
+                self.put_localized_names(cx);
+            }
+            return;
+        }
         if arke_core::site::off_disk(&at.0) {
             self.localized.names.clear();
             return;
@@ -94,6 +103,16 @@ impl Explorer {
             });
         })
         .detach();
+    }
+
+    /// Takes the localized names off the entries and has them read again: the switch for the names
+    /// on disk was flipped, so the next frame follows this listing once more.
+    pub(super) fn reset_localized_names(&mut self, cx: &mut Context<Self>) {
+        self.localized.at = None;
+        if !self.localized.names.is_empty() {
+            self.localized.names.clear();
+            self.put_localized_names(cx);
+        }
     }
 
     /// Takes the sidebar's places, and the map of known folders made from them (#1820): the names

@@ -5,9 +5,9 @@
 # repository variables. The same split is kept, smaller: the build job has a read-only token, and
 # only the publish job can write to the repo, uploading what the build job made.
 #
-# What a release has: arke-<version>.exe, arke-<version>-setup.exe, its symbols
-# arke-<version>.pdb, THIRD_PARTY_LICENSES.md, the notes in both languages
-# (arke-<version>-changelog.{en,zh-CN}.md), install.sh, and a .sha256 and a .minisig beside every
+# What a release has: 资源管理-<version>.exe, 资源管理-<version>-setup.exe, its symbols
+# 资源管理-<version>.pdb, THIRD_PARTY_LICENSES.md, the notes in both languages
+# (资源管理-<version>-changelog.{en,zh-CN}.md), install.sh, and a .sha256 and a .minisig beside every
 # file Arke downloads. A stable release also has the two exes under names without the version,
 # which the README's /releases/latest/download/ links use.
 #

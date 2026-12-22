@@ -1129,6 +1129,10 @@ pub(crate) struct Settings {
     pub(crate) sidebar_split: f32,
     /// Show hidden items (Ctrl+H, applies to all tabs).
     pub(crate) show_hidden: bool,
+    /// Folders are shown by the name they have on disk: not the one their `desktop.ini` gives them
+    /// (#370), and not the sidebar's name for a known folder (Desktop, Videos...) wherever it was
+    /// moved to (#1820). Off by default, as File Explorer shows them.
+    pub(crate) show_real_names: bool,
     pub(crate) start_location: StartLocation,
     /// Show file extensions. When off the list shows only the stem; rename still edits the full name.
     pub(crate) show_extensions: bool,
@@ -1350,7 +1354,7 @@ pub(crate) struct Settings {
     pub(crate) open_with_extra: Vec<PathBuf>,
     /// Start in the background at Windows sign-in, via a shortcut in the Startup folder (no registry).
     pub(crate) autostart: bool,
-    /// A shortcut in the Start menu (`%APPDATA%\Microsoft\Windows\Start Menu\Programs\Arke.lnk`),
+    /// A shortcut in the Start menu (`%APPDATA%\Microsoft\Windows\Start Menu\Programs\资源管理.lnk`),
     /// rewritten at every start so it follows a moved exe. No registry.
     pub(crate) start_menu: bool,
     /// The first-run card offering the Start menu shortcut was answered or dismissed.
@@ -1444,6 +1448,7 @@ impl Default for Settings {
             sidebar_width: 0.,
             sidebar_split: 0.,
             show_hidden: false,
+            show_real_names: false,
             start_location: StartLocation::default(),
             show_extensions: true,
             show_thumbnails: true,

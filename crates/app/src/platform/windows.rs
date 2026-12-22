@@ -150,12 +150,12 @@ fn start_menu_programs(appdata: &std::path::Path) -> PathBuf {
 pub(crate) fn autostart_shortcut(appdata: &std::path::Path) -> PathBuf {
     start_menu_programs(appdata)
         .join("Startup")
-        .join("Arke.lnk")
+        .join(crate::build_info::SHORTCUT_NAME)
 }
 
 /// Path of Arke's Start menu shortcut.
 pub(crate) fn start_menu_shortcut(appdata: &std::path::Path) -> PathBuf {
-    start_menu_programs(appdata).join("Arke.lnk")
+    start_menu_programs(appdata).join(crate::build_info::SHORTCUT_NAME)
 }
 
 fn appdata() -> Result<PathBuf, ShellError> {

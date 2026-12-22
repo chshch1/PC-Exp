@@ -1313,6 +1313,9 @@ pub(crate) struct DisplayPrefs {
     /// Language currently used for input placeholders.
     language: crate::settings::Language,
     show_hidden: bool,
+    /// Folders are shown by their own name on disk (settings): no `desktop.ini` name (#370), no
+    /// sidebar name for a known folder (#1820).
+    pub(crate) show_real_names: bool,
     /// Hidden-rules version the list was built with.
     hidden_rules: u32,
     /// List density (settings, shared by all tabs).
@@ -1338,6 +1341,7 @@ impl DisplayPrefs {
             place_names: settings.place_names.clone(),
             language: crate::settings::Language::System,
             show_hidden: settings.show_hidden,
+            show_real_names: settings.show_real_names,
             hidden_rules: arke_core::entry::hidden_rules_version(),
             density: settings.density,
             preview_pane: settings.preview_pane,
@@ -1790,6 +1794,12 @@ impl Explorer {
             }
         }
         let show_hidden = settings.show_hidden;
+        // The names on disk switch: the names read for this listing are taken off and read again.
+        if settings.show_real_names != self.display.show_real_names {
+            self.display.show_real_names = settings.show_real_names;
+            self.reset_localized_names(cx);
+            self.follow_localized(cx);
+        }
         // Hidden rules (dotfiles, protected system files) live in core; set them and check whether
         // they changed.
         arke_core::entry::set_hidden_rules(settings.hide_dotfiles, settings.show_protected);

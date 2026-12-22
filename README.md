@@ -1,6 +1,6 @@
-<p align="center"><img src="crates/app/assets/brand/arke.svg" width="96" alt="Arke 标志"></p>
+<p align="center"><img src="crates/app/assets/brand/arke.svg" width="96" alt="资源管理标志"></p>
 
-<h1 align="center">Arke</h1>
+<h1 align="center">资源管理</h1>
 
 <p align="center"><b>永远不卡的 Windows 文件管理器。</b><br>
 GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
@@ -14,7 +14,7 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.webp">
-  <img src=".github/assets/hero.webp" alt="Arke 显示一个文件夹，带预览窗格和右键菜单">
+  <img src=".github/assets/hero.webp" alt="资源管理显示一个文件夹，带预览窗格和右键菜单">
 </picture>
 
 <div align="center">
@@ -23,8 +23,8 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 
 | | x64 |
 | --- | --- |
-| **安装版** | [arke-setup.exe](https://github.com/chshch1/PC-Exp/releases/latest/download/arke-setup.exe) |
-| **便携版** | [arke.exe](https://github.com/chshch1/PC-Exp/releases/latest/download/arke.exe) |
+| **安装版** | [资源管理-setup.exe](https://github.com/chshch1/PC-Exp/releases/latest/download/%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86-setup.exe) |
+| **便携版** | [资源管理.exe](https://github.com/chshch1/PC-Exp/releases/latest/download/%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86.exe) |
 
 这一份构建只有 x64 的 Windows 版本。
 
@@ -44,15 +44,15 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
   </tr>
 </table>
 
-## 为什么用 Arke
+## 为什么用资源管理
 
 - **不会卡住。** 列目录、排序、缩略图、搜索和文件操作全都不在界面线程上运行。离线的网络共享、十万个文件的文件夹，都不会让你滚动、打字或切换标签页时停住。
 - **处理文件也很快。** 复制时会同时处理好几个文件，整个文件夹不管有多少文件，都一次放进回收站。
-- **什么都找得到，而且马上。** Arke 为本地磁盘维护一份文件名索引，打开时就是最新的。
+- **什么都找得到，而且马上。** 资源管理为本地磁盘维护一份文件名索引，打开时就是最新的。
 - **同时开很多文件夹也顺手。** 标签页放在竖排侧边栏里，可以存成工作区；两个窗格能同步浏览，或比较两边的内容。
-- **不乱动你的系统。** 你没要求就不会更改 Windows（[会改动什么、怎么还原](docs/system-changes.md)，英文）。其他程序的 Shell 扩展在独立进程里运行，出问题的扩展不会让 Arke 崩溃。
+- **不乱动你的系统。** 你没要求就不会更改 Windows（[会改动什么、怎么还原](docs/system-changes.md)，英文）。其他程序的 Shell 扩展在独立进程里运行，出问题的扩展不会让资源管理崩溃。
 
-如果 Arke 对你有帮助，在 GitHub 点个 ⭐，能让更多人找到它。
+如果资源管理对你有帮助，在 GitHub 点个 ⭐，能让更多人找到它。
 
 ## 功能
 
@@ -66,7 +66,7 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
     <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/quick-look-dark.webp"><img src=".github/assets/quick-look.webp" alt="快速预览 Markdown 文件"></picture><br><b>快速预览</b><br>按空格键就能查看图片、相机 RAW 文件、PDF、Office、Markdown、代码、压缩包、视频和音频。</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/context-menu-dark.webp"><img src=".github/assets/context-menu.webp" alt="Arke 的右键菜单"></picture><br><b>快速的右键菜单</b><br>Arke 自己的菜单；完整的 Windows 菜单也只差一次点击。</td>
+    <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/context-menu-dark.webp"><img src=".github/assets/context-menu.webp" alt="资源管理的右键菜单"></picture><br><b>快速的右键菜单</b><br>资源管理自己的菜单；完整的 Windows 菜单也只差一次点击。</td>
     <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/themes-dark.webp"><img src=".github/assets/themes.webp" alt="浅色与深色的主题和强调色设置"></picture><br><b>自己的配色</b><br>浅色、深色、深灰三种主题，可以换强调色、背景色调或背景图片。</td>
   </tr>
 </table>
@@ -75,24 +75,24 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 - **视图**：详细信息、列表、图标、分栏和照片；每个文件夹会记住自己的视图、排序、分组和列。
 - **文件操作**：每个任务都能单独暂停，能撤销和重做；批量重命名；用暂存架收集文件。
 - **位置**：网络共享离线时马上告诉你，大量小文件会同时传输；也支持 OneDrive 状态、手机、SFTP 和 WebDAV（实验性），以及 zip、7z、tar、RAR 压缩包。
-- **Windows 集成**：可以选择让文件夹改用 Arke 打开；启动器和脚本也能跟它交互（[集成说明](docs/integration.md)，英文）。
+- **Windows 集成**：可以选择让文件夹改用资源管理打开；启动器和脚本也能跟它交互（[集成说明](docs/integration.md)，英文）。
 - **键盘与屏幕阅读器**：所有操作都能用键盘完成，快捷键都能更改（[键盘指南](docs/keyboard.md)，英文）；支持屏幕阅读器，已用 NVDA 检查过。
 
 [完整功能](docs/features.md)（英文）· [更新日志](CHANGELOG.zh-CN.md)
 
 ## 性能
 
-<p align="center"><img src=".github/assets/responsive.gif" alt="Arke 面对十万个文件的文件夹：列出文件的同时滚动、反向排序、打开搜索；接着报告离线的服务器，浏览则照常进行（真实速度）"></p>
+<p align="center"><img src=".github/assets/responsive.gif" alt="资源管理面对十万个文件的文件夹：列出文件的同时滚动、反向排序、打开搜索；接着报告离线的服务器，浏览则照常进行（真实速度）"></p>
 
 在同一台电脑、同样的文件上并排比较，从按下按键开始计时（计时器是真实秒数）：
 
-<p align="center"><img src=".github/assets/copy-compare.gif" alt="把一个有 20,011 个文件（154 MB）的文件夹复制到另一个文件夹：Arke 22.2 秒，文件资源管理器 208.1 秒（8 倍速，计时器是真实秒数）"><br><sub>复制 20,011 个文件（154 MB）到另一个文件夹 · 8 倍速</sub></p>
+<p align="center"><img src=".github/assets/copy-compare.gif" alt="把一个有 20,011 个文件（154 MB）的文件夹复制到另一个文件夹：资源管理 22.2 秒，文件资源管理器 208.1 秒（8 倍速，计时器是真实秒数）"><br><sub>复制 20,011 个文件（154 MB）到另一个文件夹 · 8 倍速</sub></p>
 
-<p align="center"><img src=".github/assets/delete-compare.gif" alt="把一个有 20,011 个文件的文件夹删除到回收站：Arke 0.2 秒，文件资源管理器 22.0 秒（2 倍速，计时器是真实秒数）"><br><sub>把那个文件夹删除到回收站 · 2 倍速</sub></p>
+<p align="center"><img src=".github/assets/delete-compare.gif" alt="把一个有 20,011 个文件的文件夹删除到回收站：资源管理 0.2 秒，文件资源管理器 22.0 秒（2 倍速，计时器是真实秒数）"><br><sub>把那个文件夹删除到回收站 · 2 倍速</sub></p>
 
-<p align="center"><img src=".github/assets/search-compare.gif" alt="在 Windows Search 没有建立索引的位置，搜索整个 C 盘里的 mintty.exe：Arke 3.4 秒找到，文件资源管理器 90 秒后仍没有结果（6 倍速，计时器是真实秒数）"><br><sub>在整个 C 盘找一个文件 · 6 倍速</sub></p>
+<p align="center"><img src=".github/assets/search-compare.gif" alt="在 Windows Search 没有建立索引的位置，搜索整个 C 盘里的 mintty.exe：资源管理 3.4 秒找到，文件资源管理器 90 秒后仍没有结果（6 倍速，计时器是真实秒数）"><br><sub>在整个 C 盘找一个文件 · 6 倍速</sub></p>
 
-| | Arke 0.14 | 对照 |
+| | 资源管理 | 对照 |
 | --- | --- | --- |
 | 复制 20,011 个文件（154 MB）到另一个文件夹 | 22.2 秒 | 文件资源管理器：208.1 秒 |
 | 把有 20,011 个文件的文件夹删除到回收站 | 0.2 秒 | 文件资源管理器：22.0 秒 |
@@ -107,41 +107,41 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 
 以上都在同一台装有公司统一管理的杀毒软件的电脑上测得，杀毒软件会拖慢每个程序。只有 Microsoft Defender 时差距较小：[另一台电脑的数据](docs/benchmarks.md#with-microsoft-defender-alone)（英文）。<br>
 \* 文件放在 Windows Search 没有建立索引的位置；在有索引的文件夹里，文件资源管理器会快很多。<br>
-† 每次启动时，杀毒软件检查期间 Arke 的窗口要 2 到 4 秒才会出现。从窗口出现到完整列出：Arke 0.3 秒，File Pilot 2.7 秒，文件资源管理器 5.3 秒。<br>
-‡ 笔记本电脑通过 Wi-Fi（约 20 MB/s）连到 Windows 共享文件夹。Arke 会同时复制好几个文件，并请求 SMB 压缩，对文本文件帮助最大；已经压缩过的文件提升较小。<br>
+† 每次启动时，杀毒软件检查期间资源管理的窗口要 2 到 4 秒才会出现。从窗口出现到完整列出：资源管理 0.3 秒，File Pilot 2.7 秒，文件资源管理器 5.3 秒。<br>
+‡ 笔记本电脑通过 Wi-Fi（约 20 MB/s）连到 Windows 共享文件夹。资源管理会同时复制好几个文件，并请求 SMB 压缩，对文本文件帮助最大；已经压缩过的文件提升较小。<br>
 [测量方式](docs/benchmarks.md)（英文）
 
 ## 安装
 
-两种下载是同一个 Arke，功能和更新方式都一样：
+两种下载是同一个资源管理，功能和更新方式都一样：
 
 - **安装版**：添加到开始菜单和“设置 › 应用”。装给自己的账户不需要管理员批准，也可以装给所有用户。
-- **便携版**：只有一个 exe，放在哪个文件夹都能运行。要删除就用 设置 › 关于与更新 › **从这台电脑卸载 Arke**。
+- **便携版**：只有一个 exe，放在哪个文件夹都能运行。要删除就用 设置 › 关于与更新 › **从这台电脑卸载资源管理**。
 
-Arke 大约每小时向 GitHub 检查一次新版本，而且只安装用自己密钥签名过的文件。exe 没有 Windows 的代码签名，第一次运行时 SmartScreen 可能会让你确认。
+资源管理大约每小时向 GitHub 检查一次新版本，而且只安装用自己密钥签名过的文件。exe 没有 Windows 的代码签名，第一次运行时 SmartScreen 可能会让你确认。
 
 ## 常见问题
 
 <details>
 <summary><b>AGPL 对我有影响吗？我只是在家里或公司里用。</b></summary>
 
-没有。许可证只在你分发修改过的 Arke（或通过网络提供它）时才有义务；单纯使用，包括在公司内部使用，都没有任何义务。
+没有。许可证只在你分发修改过的资源管理（或通过网络提供它）时才有义务；单纯使用，包括在公司内部使用，都没有任何义务。
 
 </details>
 
 <details>
 <summary><b>它会改动我的系统吗？怎么移除？</b></summary>
 
-你不要求就不会。安装程序、可选的搜索服务和可选的“用 Arke 打开文件夹”设置会写注册表，移除或关掉时都会还原。每个注册表项和文件都列在 [What Arke changes on your system](docs/system-changes.md)（英文）。用 设置 › 关于与更新 › **从这台电脑卸载 Arke** 就能全部移除。
+你不要求就不会。安装程序、可选的搜索服务和可选的“用资源管理打开文件夹”设置会写注册表，移除或关掉时都会还原。每个注册表项和文件都列在 [What 资源管理 changes on your system](docs/system-changes.md)（英文）。用 设置 › 关于与更新 › **从这台电脑卸载资源管理** 就能全部移除。
 
 </details>
 
 <details>
 <summary><b>为什么 SmartScreen 或杀毒软件会警告？</b></summary>
 
-exe 没有代码签名，新的未签名 exe 在 SmartScreen 那里没有信誉。每个版本都附 SHA-256 校验值和 minisign 签名，签名用的公钥内置在程序里，程序自己也只接受这个密钥签过名的更新。想自己核对签名：`minisign -Vm arke-<版本>.exe -P RWSXL6NQbARdf5OVwPaA+PR5+3Strph1poJEPAdcU0iCWln36NRU1pDT`；也可以从源代码自己编译。
+exe 没有代码签名，新的未签名 exe 在 SmartScreen 那里没有信誉。每个版本都附 SHA-256 校验值和 minisign 签名，签名用的公钥内置在程序里，程序自己也只接受这个密钥签过名的更新。想自己核对签名：`minisign -Vm 资源管理-<版本>.exe -P RWSXL6NQbARdf5OVwPaA+PR5+3Strph1poJEPAdcU0iCWln36NRU1pDT`；也可以从源代码自己编译。
 
-有些杀毒软件会拦截每个新版本，直到你允许为止。如果更新后新版本被拦截，Arke 会换回你原来的版本并告诉你；允许 `arke.exe` 后再更新一次即可。
+有些杀毒软件会拦截每个新版本，直到你允许为止。如果更新后新版本被拦截，资源管理会换回你原来的版本并告诉你；允许 `资源管理.exe` 后再更新一次即可。
 
 </details>
 
@@ -152,27 +152,27 @@ exe 没有代码签名，新的未签名 exe 在 SmartScreen 那里没有信誉�
 
 </details>
 
-## Arke 不会做的事
+## 资源管理不会做的事
 
 这些需求经常被提出，答案也已经确定；[原因和替代做法](docs/what-arke-wont-do.md)（英文）。
 
-- **在 Arke 里运行的插件。** 其他程序通过[集成 API](docs/integration.md)（英文）与它配合。
+- **在资源管理里运行的插件。** 其他程序通过[集成 API](docs/integration.md)（英文）与它配合。
 - **默认把代码放进其他程序。** 替换它们的“打开”和“保存”对话框就得这么做，[目前的情况看这里](https://github.com/Koimsurai/Arke/discussions/1288)。
 - **自己以管理员身份运行。** 只有需要权限的那项操作才会询问。
 - **为单个程序做专门支持。**
-- **换成 Windows 原生的右键菜单。** 其他程序的项目在 Arke 的菜单里也有，想全部放在第一层，打开 设置 › 右键菜单 ›“直接在菜单中显示‘更多选项’的项目”。
+- **换成 Windows 原生的右键菜单。** 其他程序的项目在资源管理的菜单里也有，想全部放在第一层，打开 设置 › 右键菜单 ›“直接在菜单中显示‘更多选项’的项目”。
 - **你没要求的网络连接**，或遥测。
 - **网页浏览器**。
-- **每个偏好都有设置**，或**任何让 Arke 变慢的东西**。
+- **每个偏好都有设置**，或**任何让资源管理变慢的东西**。
 - **Pull request**，大约到 1.0 才会开放。
 
 ## 反馈
 
 **设置 › 关于与更新 › 反馈问题** 会填好版本信息、主要设置和最近的日志，账户、计算机、服务器和文件名都会先去掉。另外也会附上 Arke 的安装方式（文件夹名称去掉）和内存用量、Windows 安全中心列出的杀毒软件及是否开启、杀毒的文件系统筛选器，以及每个磁盘的类型、文件系统、是否为 Dev Drive、BitLocker 是否锁定和剩余空间（卷标去掉）。发送前会先看到完整内容。如果 Arke 打不开，日志文件在 `%LOCALAPPDATA%\Arke\arke.log`（Linux 上是 `~/.local/state/arke/arke.log`）。想法和翻译用词的指正也欢迎提交 [issue](https://github.com/Koimsurai/Arke/issues)。
 
-## 支持 Arke
+## 支持资源管理
 
-Arke 免费、开源，没有付费版，所有功能每个人都能用。如果想表达感谢，可以通过[爱发电](https://afdian.com/a/koimsurai)（微信支付、支付宝）或 [Ko-fi](https://ko-fi.com/koimsurai) 支持。收到的钱只会花在开发用的 AI 工具和测试用的机器上。赞助不会解锁任何东西，不赞助也完全没关系。
+资源管理免费、开源，没有付费版，所有功能每个人都能用。如果想表达感谢，可以通过[爱发电](https://afdian.com/a/koimsurai)（微信支付、支付宝）或 [Ko-fi](https://ko-fi.com/koimsurai) 支持。收到的钱只会花在开发用的 AI 工具和测试用的机器上。赞助不会解锁任何东西，不赞助也完全没关系。
 
 ## 从源代码编译
 
@@ -187,21 +187,21 @@ cargo nextest run --workspace  # tests
 
 ## 代码签名政策
 
-这份构建没有代码签名证书：exe 由本仓库的 GitHub Actions 从 tag 构建，附 SHA-256 与 minisign 签名，不经过 Windows 的 Authenticode 签名。上游 Arke 的签名由 [SignPath.io](https://about.signpath.io/) / [SignPath Foundation](https://signpath.org/) 提供，与这份构建无关。
+这份构建没有代码签名证书：exe 由本仓库的 GitHub Actions 从 tag 构建，附 SHA-256 与 minisign 签名，不经过 Windows 的 Authenticode 签名。上游资源管理的签名由 [SignPath.io](https://about.signpath.io/) / [SignPath Foundation](https://signpath.org/) 提供，与这份构建无关。
 
 ## 隐私
 
-Arke 不会收集或发送任何关于你或你的文件的数据。它只会在这些时候联网：到 GitHub 检查新版本（可以关闭）、下载新版，以及连接到你自己打开的网络位置（[详细说明](docs/system-changes.md#network-access)，英文）。
+资源管理不会收集或发送任何关于你或你的文件的数据。它只会在这些时候联网：到 GitHub 检查新版本（可以关闭）、下载新版，以及连接到你自己打开的网络位置（[详细说明](docs/system-changes.md#network-access)，英文）。
 
 ## 致谢
 
-Arke 基于 Zed 编辑器的界面框架 [GPUI](https://github.com/zed-industries/zed/tree/main/crates/gpui)。搜索语法参考了 [Everything](https://www.voidtools.com/)，外观深受 [Files](https://files.community/) 影响，标签页侧边栏则致敬了 Arc 浏览器。感谢 [LINUX DO](https://linux.do) 社区。
+资源管理基于 Zed 编辑器的界面框架 [GPUI](https://github.com/zed-industries/zed/tree/main/crates/gpui)。搜索语法参考了 [Everything](https://www.voidtools.com/)，外观深受 [Files](https://files.community/) 影响，标签页侧边栏则致敬了 Arc 浏览器。感谢 [LINUX DO](https://linux.do) 社区。
 
 Arke 是播客 [Windows Weekly 第 1013 期](https://twit.tv/shows/windows-weekly/episodes/1013)的推荐应用，登上了[阮一峰《科技爱好者周刊》第 420 期](https://www.ruanyifeng.com/blog/2026/11/weekly-issue-420.html)，[Thurrott](https://www.thurrott.com/windows/windows-11/344630/tip-get-this-free-rust-based-file-explorer-replacement)、[Neowin](https://www.neowin.net/news/all-new-windows-11-file-explorer-shows-insane-speed-feats-vs-official-microsoft-app/)、[Wccftech](https://wccftech.com/this-free-rust-based-windows-11-file-explorer-alternative-sends-20000-files-to-the-recycle-bin-in-just-0-2-seconds-over-200x-faster-than-microsofts-own/)、日本的[窗之杜](https://forest.watch.impress.co.jp/docs/review/2163895.html)、德国的 [WinFuture](https://winfuture.de/news,163197.html) 和法国的 [IT-Connect](https://www.it-connect.fr/arke-alternative-explorateur-fichiers-windows/) 也介绍过它。Arke 还收录在 [awesome-rust](https://github.com/rust-unofficial/awesome-rust)、[awesome-gpui](https://github.com/zed-industries/awesome-gpui) 和 [AlternativeTo](https://alternativeto.net/software/arke/about/)。
 
 ## 名字的由来
 
-在希腊神话里，Arke（读作 AR-kee）是彩虹女神、众神信使 Iris 的双胞胎姐妹。我一开始想叫它 Iris：快、漂亮，总是把东西从一个地方带到另一个地方。但 Iris 大家都认识了。Arke 原本也有闪着虹光的翅膀，后来她站到了泰坦那一边，翅膀被宙斯收走。也有人说，她就是姐妹身旁那道比较淡的第二道彩虹，下次看到双彩虹，不妨找找她。这个名字也是在向 Arc 浏览器致敬。
+在希腊神话里，资源管理（读作 AR-kee）是彩虹女神、众神信使 Iris 的双胞胎姐妹。我一开始想叫它 Iris：快、漂亮，总是把东西从一个地方带到另一个地方。但 Iris 大家都认识了。资源管理原本也有闪着虹光的翅膀，后来她站到了泰坦那一边，翅膀被宙斯收走。也有人说，她就是姐妹身旁那道比较淡的第二道彩虹，下次看到双彩虹，不妨找找她。这个名字也是在向 Arc 浏览器致敬。
 
 ## Star 趋势
 

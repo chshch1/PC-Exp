@@ -31,7 +31,7 @@ remote.host_unknown:
   zh-CN: "第一次连接到此服务器，请确认它的密钥指纹是 %{fingerprint}"
 remote.host_changed:
   en: "The key of %{host} has changed. Someone may be intercepting the connection; Arke did not connect"
-  zh-CN: "%{host} 的密钥变了，可能有人在拦截连接，Arke 没有连接"
+  zh-CN: "%{host} 的密钥变了，可能有人在拦截连接，资源管理没有连接"
 remote.insecure:
   en: "This connection would not be encrypted; sign in to allow it"
   zh-CN: "此连接不会加密，登录时可选择允许"

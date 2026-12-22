@@ -13,7 +13,7 @@ update.desc_short:
   zh-CN: "更新渠道、自动检查与安装新版本"
 update.desc:
   en: "Current version: Arke %{version}"
-  zh-CN: "当前版本：Arke %{version}"
+  zh-CN: "当前版本：资源管理 %{version}"
 update.channel:
   en: Channel
   zh-CN: 更新通道
@@ -25,7 +25,7 @@ update.auto:
   zh-CN: 自动更新
 update.auto_desc:
   en: "Checks about once an hour and downloads in the background; installs the next time Arke restarts"
-  zh-CN: "大约每小时检查一次并在后台下载，下次 Arke 重启时安装"
+  zh-CN: "大约每小时检查一次并在后台下载，下次资源管理重启时安装"
 update.check:
   en: Check now
   zh-CN: 立即检查
@@ -40,7 +40,7 @@ update.up_to_date:
   zh-CN: 已是最新版本
 update.available:
   en: "Arke %{version} is available"
-  zh-CN: 有新版本：Arke %{version}
+  zh-CN: 有新版本：资源管理 %{version}
 update.notes:
   en: What's new
   zh-CN: 查看更新内容
@@ -55,7 +55,7 @@ update.downloading_short:
   zh-CN: 正在下载…
 update.ready:
   en: "%{version} downloaded; restart Arke to update"
-  zh-CN: "%{version} 已下载，重启 Arke 后生效"
+  zh-CN: "%{version} 已下载，重启资源管理后生效"
 update.ready_short:
   en: Restart to update
   zh-CN: "重启以更新"
@@ -76,22 +76,22 @@ update.last_checked:
   zh-CN: 上次检查：%{when}
 update.ahead_of_stable:
   en: "This test version is newer than the stable release; Arke switches to the stable channel when %{version} is released"
-  zh-CN: 此测试版比正式版新；%{version} 正式版发布时，Arke 会自动切换到正式版通道
+  zh-CN: 此测试版比正式版新；%{version} 正式版发布时，资源管理会自动切换到正式版通道
 update.failed:
   en: "Couldn't update: %{error}"
   zh-CN: 无法更新：%{error}
 update.rolled_back:
   en: "the new version couldn't start (antivirus software may have blocked it), so Arke stays on this version. Allow arke.exe in your antivirus and update again. (%{error})"
-  zh-CN: 新版本无法启动（可能被杀毒软件拦截），Arke 保持在当前版本。请在杀毒软件中允许 arke.exe 后再更新一次。（%{error}）
+  zh-CN: 新版本无法启动（可能被杀毒软件拦截），资源管理保持在当前版本。请在杀毒软件中允许资源管理.exe 后再更新一次。（%{error}）
 update.setup_canceled:
   en: "the installer stopped before installing (for example, the Windows approval prompt was declined), so Arke stays on this version. Update again to retry."
-  zh-CN: 安装程序在安装前就退出了（例如在 Windows 的权限确认窗口点了“否”），Arke 保持在当前版本。再更新一次即可重试。
+  zh-CN: 安装程序在安装前就退出了（例如在 Windows 的权限确认窗口点了“否”），资源管理保持在当前版本。再更新一次即可重试。
 update.canceled_short:
   en: Not updated
   zh-CN: 未更新
 update.canceled:
   en: "%{version} wasn't installed: the installer stopped before installing (for example, the Windows approval prompt was declined). Arke stays on this version."
-  zh-CN: 没有安装 %{version}：安装程序在安装前就退出了（例如在 Windows 的权限确认窗口点了“否”）。Arke 保持在当前版本。
+  zh-CN: 没有安装 %{version}：安装程序在安装前就退出了（例如在 Windows 的权限确认窗口点了“否”）。资源管理保持在当前版本。
 update.retry:
   en: Try again
   zh-CN: 再试一次
@@ -103,7 +103,7 @@ update.managed:
   zh-CN: "更新由 %{manager} 管理，请运行“%{command}”更新。"
 update.repository:
   en: "%{manager} sees new versions of Arke once Arke's package repository is added."
-  zh-CN: "添加 Arke 的软件源后，%{manager} 才会收到 Arke 的新版本。"
+  zh-CN: "添加资源管理的软件源后，%{manager} 才会收到资源管理的新版本。"
 update.repository_how:
   en: "How to add it"
   zh-CN: "如何添加"
@@ -115,7 +115,7 @@ update.bad_hash:
   zh-CN: 下载的文件与校验和不符
 update.bad_signature:
   en: the download isn't signed by Arke, so it wasn't installed
-  zh-CN: 下载的文件没有 Arke 的签名，所以没有安装
+  zh-CN: 下载的文件没有资源管理的签名，所以没有安装
 update.route:
   en: Download route
   zh-CN: 下载线路
@@ -142,13 +142,13 @@ update.route_fell_back:
   zh-CN: "%{host} 连不上（%{error}），已改为直接连接 GitHub"
 update.cannot_replace:
   en: "couldn't replace arke.exe (%{error}); download it from the release page instead"
-  zh-CN: 无法替换 arke.exe（%{error}）；请从发布页面手动下载
+  zh-CN: 无法替换资源管理.exe（%{error}）；请从发布页面手动下载
 update.badge:
   en: Update
   zh-CN: 有更新
 update.notice_body:
   en: "Nothing changes until you choose to update; the new version starts when Arke restarts"
-  zh-CN: "点击更新之前不会有任何变化；Arke 重启后才会换成新版本"
+  zh-CN: "点击更新之前不会有任何变化；资源管理重启后才会换成新版本"
 whats_new.title:
   en: "What's new"
   zh-CN: "新功能"
@@ -163,7 +163,7 @@ whats_new.auto_desc:
   zh-CN: "更新后若新版本有亮点，第一次启动时打开一个标签页（只打开一次）；其他更新只显示通知"
 whats_new.updated:
   en: "Arke is now %{version}"
-  zh-CN: "Arke 已更新到 %{version}"
+  zh-CN: "资源管理已更新到 %{version}"
 whats_new.since:
   en: "What changed since %{version}"
   zh-CN: "自 %{version} 以来的改动"
@@ -187,7 +187,7 @@ whats_new.changelog:
   zh-CN: "完整更新日志"
 whats_new.star:
   en: "If Arke is useful to you, a ⭐ on GitHub helps other people find it."
-  zh-CN: "觉得 Arke 好用的话，到 GitHub 点个 ⭐，能让更多人找到它。"
+  zh-CN: "觉得资源管理好用的话，到 GitHub 点个 ⭐，能让更多人找到它。"
 whats_new.others:
   en: "Other new features and fixes"
   zh-CN: "其他新功能与修复"
@@ -206,13 +206,13 @@ welcome.later_hint:
 # ─── Welcome page sections (first run, Settings > About, command palette)
 onboarding.welcome:
   en: "Welcome to Arke"
-  zh-CN: "欢迎使用 Arke"
+  zh-CN: "欢迎使用资源管理"
 onboarding.source_title:
   en: "Where are you coming from?"
   zh-CN: "你之前用哪个文件管理器？"
 onboarding.source_desc:
   en: "Arke can work the way you're used to. Everything can be changed later in Settings."
-  zh-CN: "Arke 可以按你习惯的方式工作。之后都能在设置中更改。"
+  zh-CN: "资源管理可以按你习惯的方式工作。之后都能在设置中更改。"
 onboarding.from_explorer:
   en: "Windows File Explorer"
   zh-CN: "Windows 文件资源管理器"
@@ -221,7 +221,7 @@ onboarding.changes:
   zh-CN: "点击“开始使用”后会更改："
 onboarding.no_changes:
   en: "Arke already works this way."
-  zh-CN: "Arke 已经是这样设置的。"
+  zh-CN: "资源管理已经是这样设置的。"
 onboarding.column:
   en: "%{name} column"
   zh-CN: "“%{name}”列"
@@ -239,10 +239,10 @@ onboarding.look_desc:
   zh-CN: "选择后立即生效。"
 onboarding.connect_title:
   en: "Open folders in Arke?"
-  zh-CN: "要用 Arke 打开文件夹吗？"
+  zh-CN: "要用资源管理打开文件夹吗？"
 onboarding.connect_desc:
   en: "Choose how much of File Explorer's work Arke takes on."
-  zh-CN: "选择让 Arke 接手多少文件资源管理器的工作。"
+  zh-CN: "选择让资源管理接手多少文件资源管理器的工作。"
 onboarding.takeover_off:
   en: "Keep File Explorer"
   zh-CN: "继续使用文件资源管理器"
@@ -253,25 +253,25 @@ onboarding.takeover_off_linux:
   zh-CN: "继续使用当前的文件管理器"
 onboarding.takeover_off_desc:
   en: "Arke opens only when you start it"
-  zh-CN: "只有你自己启动时才打开 Arke"
+  zh-CN: "只有你自己启动时才打开资源管理"
 onboarding.takeover_folders_desc:
   en: "Folders from other apps open in Arke"
-  zh-CN: "其他程序打开的文件夹改用 Arke 打开"
+  zh-CN: "其他程序打开的文件夹改用资源管理打开"
 onboarding.takeover_all:
   en: "Also Win+E"
   zh-CN: "包括 Win+E"
 onboarding.takeover_all_desc:
   en: "Win+E and the File Explorer icon open Arke too"
-  zh-CN: "Win+E 和文件资源管理器图标也打开 Arke"
+  zh-CN: "Win+E 和文件资源管理器图标也打开资源管理"
 onboarding.registry_note:
   en: "Arke registers itself for your account only, under HKEY_CURRENT_USER\\Software\\Classes. Turning it off puts back exactly what was there."
-  zh-CN: "Arke 只为你的账户注册，位置在 HKEY_CURRENT_USER\\Software\\Classes。关闭时会原样还原。"
+  zh-CN: "资源管理只为你的账户注册，位置在 HKEY_CURRENT_USER\\Software\\Classes。关闭时会原样还原。"
 onboarding.registry_none:
   en: "Nothing changes in Windows."
   zh-CN: "不会更改 Windows 的任何设置。"
 onboarding.background_needed:
   en: "Needed to open folders in Arke"
-  zh-CN: "用 Arke 打开文件夹时必须开启"
+  zh-CN: "用资源管理打开文件夹时必须开启"
 onboarding.pins_title:
   en: "Bring your Quick access folders"
   zh-CN: "导入快速访问中的文件夹"
@@ -306,7 +306,7 @@ onboarding.whats_new_title:
   zh-CN: "新功能：欢迎页"
 onboarding.whats_new_body:
   en: "Tell Arke which file manager you used before, pick a look and where the tabs go, and choose whether Arke opens your folders."
-  zh-CN: "告诉 Arke 你之前用的文件管理器、选择外观与标签页位置，并决定是否用 Arke 打开文件夹。"
+  zh-CN: "告诉资源管理你之前用的文件管理器、选择外观与标签页位置，并决定是否用资源管理打开文件夹。"
 onboarding.whats_new_open:
   en: "Open the welcome page"
   zh-CN: "打开欢迎页"
@@ -315,7 +315,7 @@ onboarding.settings_title:
   zh-CN: "欢迎页"
 onboarding.settings_desc:
   en: "Where you're coming from, the look, and how Arke opens folders"
-  zh-CN: "之前用的工具、外观，以及 Arke 如何打开文件夹"
+  zh-CN: "之前用的工具、外观，以及资源管理如何打开文件夹"
 onboarding.settings_open:
   en: "Reopen"
   zh-CN: "重新打开"
@@ -343,10 +343,10 @@ welcome.sum_pins:
   zh-CN: "快速访问"
 welcome.source_arke:
   en: "Arke as it is"
-  zh-CN: "保持 Arke 的设置"
+  zh-CN: "保持资源管理的设置"
 welcome.source_keep:
   en: "Arke's settings stay as they are."
-  zh-CN: "Arke 的设置保持不变。"
+  zh-CN: "资源管理的设置保持不变。"
 welcome.source_sub_one:
   en: "1 setting is set the way it works there"
   zh-CN: "%{count} 项设置改为那边的习惯"

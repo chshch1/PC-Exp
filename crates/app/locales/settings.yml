@@ -103,7 +103,7 @@ material.solid:
   zh-CN: 纯色
 accent.arke:
   en: Arke orange
-  zh-CN: Arke 橙
+  zh-CN: 资源管理橙
 accent.blue:
   en: Blue
   zh-CN: "蓝色"
@@ -136,7 +136,7 @@ settings.font:
   zh-CN: 字体
 settings.font_sample:
   en: "Arke File Explorer Aa 123"
-  zh-CN: "Arke 文件管理器 Aa 123"
+  zh-CN: "资源管理文件管理器 Aa 123"
 settings.font_default:
   en: Default
   zh-CN: 默认
@@ -175,7 +175,7 @@ settings.background_preview:
   zh-CN: "左边是预览：文件列表叠在这个不透明度的图片上"
 settings.background_hint:
   en: "You can also right-click an image › Set as Arke background"
-  zh-CN: "也可以右键单击图片 →“设为 Arke 背景”"
+  zh-CN: "也可以右键单击图片 →“设为资源管理背景”"
 settings.checkboxes:
   en: Item check boxes
   zh-CN: 显示复选框
@@ -325,7 +325,7 @@ report.saved:
   zh-CN: 已保存：%{path}
 report.file_stem:
   en: Arke problem report
-  zh-CN: Arke 问题反馈
+  zh-CN: 资源管理问题反馈
 report.environment:
   en: Environment
   zh-CN: 环境
@@ -334,7 +334,7 @@ report.settings:
   zh-CN: 设置
 report.shell:
   en: "Open folders in Arke and Win+E"
-  zh-CN: "用 Arke 打开文件夹与 Win+E"
+  zh-CN: "用资源管理打开文件夹与 Win+E"
 report.security:
   en: Security software
   zh-CN: 安全软件
@@ -382,28 +382,28 @@ backup.import_title:
   zh-CN: 导入
 backup.import_desc:
   en: "Browse for a .json file or paste its path and press Enter. You can also right-click the file › Import as Arke settings"
-  zh-CN: "浏览选择 .json 文件，或粘贴路径后按 Enter；也可以右键单击该文件 →“导入 Arke 设置”"
+  zh-CN: "浏览选择 .json 文件，或粘贴路径后按 Enter；也可以右键单击该文件 →“导入资源管理设置”"
 backup.pick_title:
   en: Choose an Arke settings file
-  zh-CN: 选择 Arke 设置文件
+  zh-CN: 选择资源管理设置文件
 backup.filter:
   en: Arke settings (JSON)
-  zh-CN: Arke 设置（JSON）
+  zh-CN: 资源管理设置（JSON）
 backup.import_placeholder:
   en: Path to the .json file
   zh-CN: .json 文件的路径
 backup.file_stem:
   en: Arke settings
-  zh-CN: Arke 设置
+  zh-CN: 资源管理设置
 backup.file_stem_dated:
   en: Arke settings %{date}
-  zh-CN: Arke 设置 %{date}
+  zh-CN: 资源管理设置 %{date}
 backup.exported:
   en: "Exported: %{path}"
   zh-CN: 已导出：%{path}
 backup.reveal:
   en: Show in Arke
-  zh-CN: 在 Arke 中显示
+  zh-CN: 在资源管理中显示
 backup.imported:
   en: Imported settings from “%{name}”
   zh-CN: 已从“%{name}”导入设置
@@ -430,7 +430,7 @@ backup.not_json:
   zh-CN: 这不是 JSON 文件
 backup.not_arke:
   en: this isn't an Arke settings backup
-  zh-CN: 这不是 Arke 的设置备份
+  zh-CN: 这不是资源管理的设置备份
 backup.broken:
   en: "the backup is damaged (%{error})"
   zh-CN: 备份内容有问题（%{error}）
@@ -490,7 +490,7 @@ settings.last_tab_home:
   zh-CN: 打开主页
 settings.portable:
   en: "Portable mode: everything stays in the data folder next to arke.exe, so the options that would write to Windows (Start menu, startup, folder handling, the search service) are off."
-  zh-CN: "便携模式：所有文件都放在 arke.exe 旁的 data 文件夹，所以会写入 Windows 的选项（开始菜单、开机启动、文件夹接管、搜索服务）都已关闭。"
+  zh-CN: "便携模式：所有文件都放在资源管理.exe 旁的 data 文件夹，所以会写入 Windows 的选项（开始菜单、开机启动、文件夹接管、搜索服务）都已关闭。"
 settings.sidebar_peek:
   en: Open the collapsed sidebar when the pointer rests at the window's left edge
   zh-CN: 鼠标停在窗口左边缘时展开收起的侧边栏
@@ -503,6 +503,12 @@ settings.list:
 settings.show_hidden:
   en: Show hidden items
   zh-CN: 显示隐藏的项目
+settings.show_real_names:
+  en: Show the names the folders have on disk
+  zh-CN: 显示文件夹的真实名称
+settings.show_real_names_desc:
+  en: "Instead of the name their desktop.ini gives them, or the sidebar's name for Desktop, Videos and the like"
+  zh-CN: "而不是 desktop.ini 给的名字，也不是侧边栏给桌面、视频这类文件夹的名字"
 settings.show_protected:
   en: "Show protected system files"
   zh-CN: "显示受保护的系统文件"
@@ -724,7 +730,7 @@ settings.autostart_linux:
   zh-CN: "登录时启动"
 settings.start_menu_linux:
   en: "Show Arke in the application menu"
-  zh-CN: "在应用程序菜单中显示 Arke"
+  zh-CN: "在应用程序菜单中显示资源管理"
 # Arke's entry in the Linux application menu (its desktop file): what kind of program it is, what
 # it does, and the action that opens a new window.
 settings.menu_entry_kind:
@@ -747,16 +753,16 @@ settings.keep_running:
   zh-CN: "关闭窗口后继续在后台运行"
 settings.keep_running_takeover:
   en: "Turning this off also stops opening folders in Arke"
-  zh-CN: "关闭后，也会停止用 Arke 打开文件夹"
+  zh-CN: "关闭后，也会停止用资源管理打开文件夹"
 settings.keep_running_desc:
   en: "Opens faster next time"
   zh-CN: "下次打开更快"
 settings.takeover:
   en: "Open folders in Arke"
-  zh-CN: "用 Arke 打开文件夹"
+  zh-CN: "用资源管理打开文件夹"
 settings.takeover_desc:
   en: "Folders other apps open, \"Show in folder\" included, open in Arke; turn it off to undo it"
-  zh-CN: "其他程序打开的文件夹（含“在文件夹中显示”）也用 Arke；关闭即还原"
+  zh-CN: "其他程序打开的文件夹（含“在文件夹中显示”）也用资源管理；关闭即还原"
 settings.takeover_admin:
   en: "Programs run as administrator, like Task Manager, still open File Explorer"
   zh-CN: "任务管理器等以管理员身份运行的程序仍会用文件资源管理器打开"
@@ -765,7 +771,7 @@ settings.takeover_admin_fix:
   zh-CN: "修复"
 settings.takeover_icon:
   en: "On this PC the taskbar's File Explorer icon still opens File Explorer; unpin it and pin Arke instead"
-  zh-CN: "这台电脑任务栏上的文件资源管理器图标仍会打开文件资源管理器；可取消固定它，改把 Arke 固定到任务栏"
+  zh-CN: "这台电脑任务栏上的文件资源管理器图标仍会打开文件资源管理器；可取消固定它，改把资源管理固定到任务栏"
 settings.single_window:
   en: "Single window"
   zh-CN: "单一窗口"
@@ -774,7 +780,7 @@ settings.single_window_desc:
   zh-CN: "从别处打开的文件夹加为标签页，不另开窗口"
 settings.win_e:
   en: "Win+E and the File Explorer icon open Arke too"
-  zh-CN: "Win+E 和文件资源管理器图标也打开 Arke"
+  zh-CN: "Win+E 和文件资源管理器图标也打开资源管理"
 settings.win_e_desc:
   en: "Off: File Explorer you start yourself stays File Explorer"
   zh-CN: "关闭时，自己打开的文件资源管理器仍是文件资源管理器"
@@ -853,7 +859,7 @@ settings.version_line:
   zh-CN: "版本 %{version}"
 settings.about_legal:
   en: "Arke is free software under the AGPL-3.0 and comes with no warranty."
-  zh-CN: "Arke 是采用 AGPL-3.0 许可证的自由软件，不提供任何担保。"
+  zh-CN: "资源管理是采用 AGPL-3.0 许可证的自由软件，不提供任何担保。"
 settings.source_code:
   en: "Source code"
   zh-CN: "源代码"
@@ -862,13 +868,13 @@ settings.licenses:
   zh-CN: "许可证"
 settings.star_on_github:
   en: "Star Arke on GitHub"
-  zh-CN: "到 GitHub 给 Arke 点星"
+  zh-CN: "到 GitHub 给资源管理点星"
 settings.settings_file:
   en: Settings file
   zh-CN: 设置文件
 settings.version:
   en: "Arke %{version}"
-  zh-CN: "Arke %{version}"
+  zh-CN: "资源管理 %{version}"
 settings.open_folder:
   en: Show settings file
   zh-CN: 打开设置文件位置
@@ -877,13 +883,13 @@ settings.service:
   zh-CN: 实时更新（后台服务）
 settings.service_desc:
   en: "Changes made while Arke is closed are caught up too; needs administrator approval"
-  zh-CN: "Arke 关闭时的更改也会补上；需要管理员批准"
+  zh-CN: "资源管理关闭时的更改也会补上；需要管理员批准"
 settings.service_outdated:
   en: "Installed with another version of Arke, so it misses this version's improvements. Update it to match; needs administrator approval."
-  zh-CN: "是用另一个版本的 Arke 安装的，没有这个版本的改进。请更新成相同版本；需要管理员批准。"
+  zh-CN: "是用另一个版本的资源管理安装的，没有这个版本的改进。请更新成相同版本；需要管理员批准。"
 settings.service_from_config:
   en: "On NixOS, your system's configuration turns this on: import the NixOS module of Arke's flake (github:Koimsurai/arke-packages) and set programs.arke.searchService.enable = true."
-  zh-CN: "在 NixOS 上，这要在系统配置里开启：导入 Arke 的 flake（github:Koimsurai/arke-packages）的 NixOS 模块，并设置 programs.arke.searchService.enable = true。"
+  zh-CN: "在 NixOS 上，这要在系统配置里开启：导入资源管理的 flake（github:Koimsurai/arke-packages）的 NixOS 模块，并设置 programs.arke.searchService.enable = true。"
 settings.service_by_config:
   en: Set in your system's configuration
   zh-CN: 由系统配置决定
@@ -1032,11 +1038,11 @@ settings.copy_path_slash:
 # ─── Start menu (Settings > Startup, first-run card)
 settings.start_menu:
   en: "Show Arke in the Start menu"
-  zh-CN: "在开始菜单中显示 Arke"
+  zh-CN: "在开始菜单中显示资源管理"
 # ─── Uninstall (Settings > About, arke --uninstall)
 uninstall.title:
   en: "Remove Arke from this PC"
-  zh-CN: "从这台电脑卸载 Arke"
+  zh-CN: "从这台电脑卸载资源管理"
 uninstall.desc:
   en: "Removes the program, its shortcuts and everything it saved"
   zh-CN: "删除程序、快捷方式和它保存的所有数据"
@@ -1045,7 +1051,7 @@ uninstall.button:
   zh-CN: "卸载…"
 uninstall.confirm_title:
   en: "Remove Arke from this PC?"
-  zh-CN: "要从这台电脑卸载 Arke 吗？"
+  zh-CN: "要从这台电脑卸载资源管理吗？"
 uninstall.intro:
   en: "This removes:"
   zh-CN: "将删除："
@@ -1060,28 +1066,28 @@ uninstall.uac_note:
   zh-CN: "卸载搜索服务时，Windows 会请求管理员批准。"
 uninstall.closes_note:
   en: "Arke closes now, finishes in the background and then shows what was removed."
-  zh-CN: "Arke 会先关闭，在后台完成后显示删除了哪些内容。"
+  zh-CN: "资源管理会先关闭，在后台完成后显示删除了哪些内容。"
 uninstall.ok:
   en: "Remove Arke"
-  zh-CN: "卸载 Arke"
+  zh-CN: "卸载资源管理"
 uninstall.start_failed:
   en: "Couldn't start the removal: %{error}"
   zh-CN: "无法开始卸载：%{error}"
 uninstall.step_quit:
   en: "Close Arke"
-  zh-CN: "关闭 Arke"
+  zh-CN: "关闭资源管理"
 uninstall.step_service:
   en: "The search service"
   zh-CN: "搜索服务"
 uninstall.step_takeover:
   en: "\"Open folders in Arke\" (folders open in File Explorer again)"
-  zh-CN: "“在 Arke 中打开文件夹”（文件夹改回由文件资源管理器打开）"
+  zh-CN: "“在资源管理中打开文件夹”（文件夹改回由文件资源管理器打开）"
 uninstall.step_start_menu:
   en: "The Start menu shortcut"
   zh-CN: "开始菜单快捷方式"
 uninstall.step_startup:
   en: "The shortcut that starts Arke when you sign in"
-  zh-CN: "登录时启动 Arke 的快捷方式"
+  zh-CN: "登录时启动资源管理的快捷方式"
 uninstall.step_passwords:
   en: "Saved SFTP, WebDAV and FTP passwords"
   zh-CN: "记住的 SFTP、WebDAV 和 FTP 密码"
@@ -1111,13 +1117,13 @@ uninstall.step_keep_exe:
   zh-CN: "程序本身由 %{manager} 管理，会保留：请用 %{command} 卸载"
 uninstall.step_leave_to_setup:
   en: "The program files, Start menu shortcut and entry in Settings › Apps go with Arke's uninstaller"
-  zh-CN: "程序文件、开始菜单快捷方式和“设置 › 应用”中的条目，由 Arke 的卸载程序移除"
+  zh-CN: "程序文件、开始菜单快捷方式和“设置 › 应用”中的条目，由资源管理的卸载程序移除"
 uninstall.step_keep_shared:
   en: "Another Arke stays at %{path}, so the search service, settings, saved passwords and index are kept for it"
-  zh-CN: "另一份 Arke 还在（%{path}），所以搜索服务、设置、保存的密码和索引都留给它"
+  zh-CN: "另一份资源管理还在（%{path}），所以搜索服务、设置、保存的密码和索引都留给它"
 uninstall.other_running:
   en: "the Arke running now is another copy (%{path}), left open"
-  zh-CN: "正在运行的是另一份 Arke（%{path}），保持打开"
+  zh-CN: "正在运行的是另一份资源管理（%{path}），保持打开"
 uninstall.none:
   en: "nothing to remove"
   zh-CN: "没有需要删除的"
@@ -1129,10 +1135,10 @@ uninstall.passwords_removed_other:
   zh-CN: "删除了 %{count} 个"
 uninstall.exe_later:
   en: "deleted as soon as Arke has closed"
-  zh-CN: "Arke 关闭后即删除"
+  zh-CN: "资源管理关闭后即删除"
 uninstall.still_running:
   en: "Arke is still running; close it and try again"
-  zh-CN: "Arke 仍在运行，请关闭后再试一次"
+  zh-CN: "资源管理仍在运行，请关闭后再试一次"
 uninstall.exit_code:
   en: "not removed (exit code %{code})"
   zh-CN: "未卸载（退出代码 %{code}）"
@@ -1141,13 +1147,13 @@ uninstall.settings_unreadable:
   zh-CN: "读不到设置文件，这个设置保持原样"
 uninstall.refused:
   en: "not deleted, %{path} is not Arke's own folder"
-  zh-CN: "未删除，%{path} 不是 Arke 自己的文件夹"
+  zh-CN: "未删除，%{path} 不是资源管理自己的文件夹"
 uninstall.summary_ok:
   en: "Arke was removed from this PC."
-  zh-CN: "已从这台电脑卸载 Arke。"
+  zh-CN: "已从这台电脑卸载资源管理。"
 uninstall.summary_failed:
   en: "Arke was removed, but some steps didn't go through:"
-  zh-CN: "Arke 已卸载，但有些步骤没有完成："
+  zh-CN: "资源管理已卸载，但有些步骤没有完成："
 # ─── Report a problem: privacy
 report.mask_names:
   en: "Hide file and folder names"
@@ -1393,4 +1399,4 @@ settings.index_hot_exclude_checked:
   zh-CN: "排除所选（%{count}）"
 settings.search_default_arke:
   en: Arke's own files
-  zh-CN: Arke 自己的文件
+  zh-CN: 资源管理自己的文件

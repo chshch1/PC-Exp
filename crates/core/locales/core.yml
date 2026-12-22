@@ -206,7 +206,7 @@ archive.wrong_password:
   zh-CN: 密码不正确
 archive.unsupported_method:
   en: "Compressed with %{method}, which Arke can't read"
-  zh-CN: "以 %{method} 压缩，Arke 无法读取"
+  zh-CN: "以 %{method} 压缩，资源管理无法读取"
 archive.system_missing:
   en: "Opening %{format} files needs Windows 11 version 23H2 or later"
   zh-CN: "打开 %{format} 文件需要 Windows 11 23H2 或更高版本"
@@ -260,7 +260,7 @@ archive.fixed_signed:
   zh-CN: 此 zip 文件有签名，更改它会使签名失效
 archive.fixed_unknown:
   en: This zip file has something in it that Arke doesn't know and could lose, so it can't be changed
-  zh-CN: 此 zip 文件里有 Arke 不认识、可能会丢失的内容，所以无法更改
+  zh-CN: 此 zip 文件里有资源管理不认识、可能会丢失的内容，所以无法更改
 archive.fixed_nested:
   en: This archive is inside another one, so it can't be changed. Items can still be copied out of it.
   zh-CN: 此压缩文件在另一个压缩文件里，所以无法更改。里面的项目仍然可以复制出来。

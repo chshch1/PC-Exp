@@ -62,10 +62,11 @@ pub(crate) fn print_version() -> std::process::ExitCode {
 }
 
 fn version_line(version: &str, commit: &str) -> String {
+    let name = crate::build_info::APP_NAME;
     if commit.is_empty() {
-        format!("arke {version}\n")
+        format!("{name} {version}\n")
     } else {
-        format!("arke {version} ({commit})\n")
+        format!("{name} {version} ({commit})\n")
     }
 }
 
@@ -289,9 +290,12 @@ mod arg_tests {
     fn the_version_line_names_the_commit_when_known() {
         assert_eq!(
             version_line("0.12.2", "1a2b3c4d"),
-            "arke 0.12.2 (1a2b3c4d)\n"
+            format!("{} 0.12.2 (1a2b3c4d)\n", crate::build_info::APP_NAME)
         );
-        assert_eq!(version_line("0.13.0-rc.1", ""), "arke 0.13.0-rc.1\n");
+        assert_eq!(
+            version_line("0.13.0-rc.1", ""),
+            format!("{} 0.13.0-rc.1\n", crate::build_info::APP_NAME)
+        );
     }
 
     #[test]

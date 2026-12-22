@@ -163,9 +163,30 @@ pub(crate) const ARCH_SUFFIX: &str = if cfg!(target_arch = "aarch64") {
 };
 
 /// Whether `name` is the release asset for `version` that ends in `suffix` (what follows
-/// `arke-<version>`: `.exe`, `-arm64-setup.exe`, `-linux-x86_64.tar.gz`, see [`asset_suffix`]).
+/// `<product>-<version>`: `.exe`, `-arm64-setup.exe`, `-linux-x86_64.tar.gz`, see [`asset_suffix`]).
 fn is_exe_for(name: &str, version: &str, suffix: &str) -> bool {
-    name.eq_ignore_ascii_case(&format!("arke-{version}{suffix}"))
+    name.eq_ignore_ascii_case(&format!("{}-{version}{suffix}", build_info::APP_NAME))
+}
+
+/// A release asset name as it goes into a URL's path: the files are named in Chinese
+/// (`资源管理-0.1.0.exe`), which a URI cannot carry as it is.
+pub(crate) fn url_path(asset: &str) -> String {
+    /// What a path keeps as it is: everything but these, control characters included.
+    const PATH: &percent_encoding::AsciiSet = &percent_encoding::CONTROLS
+        .add(b' ')
+        .add(b'"')
+        .add(b'#')
+        .add(b'<')
+        .add(b'>')
+        .add(b'?')
+        .add(b'`')
+        .add(b'{')
+        .add(b'}')
+        .add(b'%')
+        .add(b'\\')
+        .add(b'^')
+        .add(b'|');
+    percent_encoding::utf8_percent_encode(asset, PATH).to_string()
 }
 
 /// The end of a Linux release tarball's name; the program in it is [`TARBALL_PROGRAM`].
@@ -298,7 +319,7 @@ pub(crate) fn check(channel: Channel) -> Result<Option<Release>, UpdateError> {
 
 /// Release asset name of the notes Arke shows about `version` (`cargo xtask publish` signs it).
 fn notes_asset(version: &str) -> String {
-    format!("arke-{version}-notes.md")
+    format!("{}-{version}-notes.md", build_info::APP_NAME)
 }
 
 /// `release` with the notes from the signed notes file instead of the release's text, which
@@ -306,8 +327,9 @@ fn notes_asset(version: &str) -> String {
 fn with_signed_notes(mut release: Release, repo: &str) -> Release {
     let asset = notes_asset(&release.version);
     let url = format!(
-        "https://github.com/{repo}/releases/download/v{}/{asset}",
-        release.version
+        "https://github.com/{repo}/releases/download/v{}/{}",
+        release.version,
+        url_path(&asset)
     );
     release.notes = match signed_text(&url, &asset, &release.version) {
         Ok(notes) => notes,
@@ -391,8 +413,9 @@ fn pick_from_feed_for(
             continue;
         }
         let number = tag.strip_prefix('v').unwrap_or(tag);
-        let exe_name = format!("arke-{number}{suffix}");
-        let exe_url = format!("https://github.com/{repo}/releases/download/{tag}/{exe_name}");
+        let exe_name = format!("{}-{number}{suffix}", build_info::APP_NAME);
+        let exe_url =
+            format!("https://github.com/{repo}/releases/download/{tag}/{}", url_path(&exe_name));
         let content = entry
             .split_once("<content type=\"html\">")
             .and_then(|(_, rest)| rest.split_once("</content>"))
@@ -982,8 +1005,11 @@ pub(crate) fn downloaded_version(name: &str, suffix: &str) -> Option<Version> {
 
 /// [`downloaded_version`] as written in the name (`0.4.0-rc.2`).
 pub(crate) fn downloaded_number<'a>(name: &'a str, suffix: &str) -> Option<&'a str> {
-    let version = name.strip_prefix("arke-")?.strip_suffix(suffix)?;
-    // `arke-0.4.0-setup.exe` is no single exe of a version `0.4.0-setup`.
+    let version = name
+        .strip_prefix(build_info::APP_NAME)?
+        .strip_prefix('-')?
+        .strip_suffix(suffix)?;
+    // `<product>-0.4.0-setup.exe` is no single exe of a version `0.4.0-setup`.
     if version.ends_with(SETUP_SUFFIX) || version.ends_with("-arm64") {
         return None;
     }

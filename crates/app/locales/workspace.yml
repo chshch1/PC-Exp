@@ -454,7 +454,7 @@ cmd.focus_computer_search:
   zh-CN: 搜索这台电脑
 cmd.global_search:
   en: Bring Arke forward and search this PC
-  zh-CN: 调出 Arke 并搜索这台电脑
+  zh-CN: 调出资源管理并搜索这台电脑
 cmd.refresh:
   en: Refresh
   zh-CN: 刷新

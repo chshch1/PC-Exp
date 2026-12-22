@@ -1,5 +1,13 @@
 //! Version, channel and update source of this build (baked in by `build.rs` from env vars).
 
+/// The product's name, as Windows shows it (window titles, Settings › About, the installer) and as
+/// its files are named (`资源管理-0.1.0.exe`, `资源管理.exe`). The crate names stay as they are.
+pub(crate) const APP_NAME: &str = "资源管理";
+
+/// The Start menu and Startup shortcuts' file name: the product's, as the installer writes it
+/// (`{autoprograms}\资源管理`), so the two don't show up as two entries.
+pub(crate) const SHORTCUT_NAME: &str = "资源管理.lnk";
+
 /// Full version: `0.2.0`, `0.2.0-rc.1`, `0.2.0-nightly.20261110`
 pub(crate) const VERSION: &str = env!("ARKE_VERSION");
 /// Short commit hash (empty when built outside git)

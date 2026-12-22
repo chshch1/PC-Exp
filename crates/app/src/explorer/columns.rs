@@ -675,7 +675,11 @@ impl Explorer {
                 // in the current column (#1820). Only such a row pays for a copy.
                 let named;
                 let entry = match self.known.name_of(&path) {
-                    Some(label) if is_dir && entry.shown.is_none() => {
+                    Some(label)
+                        if is_dir
+                            && entry.shown.is_none()
+                            && !self.display.show_real_names =>
+                    {
                         named = entry.with_shown(Some(Arc::from(label)));
                         &named
                     }

@@ -384,6 +384,11 @@ fn value_of(args: &[String], name: &str) -> Option<String> {
 /// `about.hbs`. The exe embeds it (Settings › About › Licenses) and each release carries it.
 const LICENSES: &str = "THIRD_PARTY_LICENSES.md";
 
+/// The product's name: every file a release ships is named after it
+/// (`资源管理-0.1.0.exe`, `资源管理-0.1.0-setup.exe`), and the installer puts the program down as
+/// `资源管理.exe`. The crates and the build's own binary keep their names.
+const PRODUCT: &str = "资源管理";
+
 /// Regenerates `THIRD_PARTY_LICENSES.md` for the crates in arke.exe, and after them those only
 /// Linux's video host `arke-video-host` has (offline: only the license files in the local
 /// registry, so the output depends on nothing but `Cargo.lock`).
@@ -903,19 +908,19 @@ fn package_linux(version: &str, arch: Arch, program: &Path, dist: &Path) -> Resu
 
 /// Release asset name of the exe for `arch`.
 fn exe_name(version: &str, arch: Arch) -> String {
-    format!("arke-{version}{}.exe", arch.suffix)
+    format!("{PRODUCT}-{version}{}.exe", arch.suffix)
 }
 
 /// Release asset name of the symbols (PDB) of the exe for `arch`: the function names that turn a
 /// crash log's `arke.exe+0x…` offsets into code (#1356). Public symbols only (`strip =
 /// "debuginfo"`): names, no source lines.
 fn pdb_name(version: &str, arch: Arch) -> String {
-    format!("arke-{version}{}.pdb", arch.suffix)
+    format!("{PRODUCT}-{version}{}.pdb", arch.suffix)
 }
 
 /// Release asset name of the installer for `arch`.
 fn setup_name(version: &str, arch: Arch) -> String {
-    format!("arke-{version}{}-setup.exe", arch.suffix)
+    format!("{PRODUCT}-{version}{}-setup.exe", arch.suffix)
 }
 
 /// The exes and installers of a stable release by the name without a version that the README's
@@ -928,9 +933,12 @@ fn latest_names(version: &str) -> Vec<(String, String)> {
         [
             (
                 setup_name(version, *arch),
-                format!("arke{}-setup.exe", arch.suffix),
+                format!("{PRODUCT}{}-setup.exe", arch.suffix),
             ),
-            (exe_name(version, *arch), format!("arke{}.exe", arch.suffix)),
+            (
+                exe_name(version, *arch),
+                format!("{PRODUCT}{}.exe", arch.suffix),
+            ),
         ]
     });
     let linux = LINUX_ARCHES.iter().map(|arch| {
@@ -986,7 +994,10 @@ fn column_name(arch: Arch) -> &'static str {
 /// `linux`, a row with the Linux tarball and packages too (x86_64 under x64, aarch64 under ARM64).
 fn download_table(repo: &str, version: &str, packaged: &[PathBuf], linux: bool) -> String {
     let link = |file: &str, label: &str| {
-        format!("[{label}](https://github.com/{repo}/releases/download/v{version}/{file})")
+        format!(
+            "[{label}](https://github.com/{repo}/releases/download/v{version}/{})",
+            url_encode(file)
+        )
     };
     // Only the architectures this release has: a link to a file that isn't there is worse than
     // no column (a release for x64 alone, as this fork's are).
@@ -1041,6 +1052,20 @@ fn download_table(repo: &str, version: &str, packaged: &[PathBuf], linux: bool) 
         let _ = write!(table, "\n| **Linux** | {} |", cells.join(" | "));
     }
     table
+}
+
+/// `text` escaped for a URL's path or query: GitHub's files are named in Chinese
+/// (`资源管理-0.1.0.exe`), which neither a URI nor curl's request line can carry as it is.
+fn url_encode(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for byte in text.bytes() {
+        if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
+            out.push(char::from(byte));
+        } else {
+            let _ = write!(out, "%{byte:02X}");
+        }
+    }
+    out
 }
 
 /// Inno Setup's compiler: `ISCC`, or where its installer puts it.
@@ -1202,9 +1227,9 @@ fn arke_keys() -> Result<Vec<minisign::PublicKey>> {
 /// another language (Arke shows the new version's part of it before updating).
 fn notes_asset(version: &str, lang: &str) -> String {
     if lang == "en" {
-        format!("arke-{version}-notes.md")
+        format!("{PRODUCT}-{version}-notes.md")
     } else {
-        format!("arke-{version}-changelog.{lang}.md")
+        format!("{PRODUCT}-{version}-changelog.{lang}.md")
     }
 }
 
@@ -1320,7 +1345,7 @@ fn cmd_build(args: &[String]) -> Result<(String, Vec<PathBuf>)> {
             None => println!("(Inno Setup not found: no installer)"),
         }
     }
-    let notes_path = dist.join(format!("arke-{version}.md"));
+    let notes_path = dist.join(format!("{PRODUCT}-{version}.md"));
     std::fs::write(&notes_path, release_notes(channel, &version))
         .with_context(|| format!("writing {}", notes_path.display()))?;
     std::fs::copy(root().join(LICENSES), dist.join(LICENSES))
@@ -1472,7 +1497,7 @@ fn cmd_publish(args: &[String]) -> Result<()> {
         cmd_build(args)?
     };
     // The notes written with the build, so a prebuilt dist/ publishes what it was built with.
-    let notes_path = root().join("dist").join(format!("arke-{version}.md"));
+    let notes_path = root().join("dist").join(format!("{PRODUCT}-{version}.md"));
     let notes = std::fs::read_to_string(&notes_path).unwrap_or_else(|_| {
         let notes = release_notes(&channel, &version);
         let _ = std::fs::write(&notes_path, &notes);
@@ -1564,7 +1589,7 @@ fn cmd_publish(args: &[String]) -> Result<()> {
             "releases",
             Some(&serde_json::json!({
                 "tag_name": tag,
-                "name": format!("Arke {version}"),
+                "name": format!("{PRODUCT} {version}"),
                 "body": release_page(&repo, &version, &packaged, &notes),
                 "prerelease": channel != "stable",
                 "draft": true,
@@ -1585,7 +1610,10 @@ fn cmd_publish(args: &[String]) -> Result<()> {
             "Content-Type: application/octet-stream",
             "--data-binary",
             &format!("@{}", file.display()),
-            &format!("https://uploads.github.com/repos/{repo}/releases/{id}/assets?name={name}"),
+            &format!(
+                "https://uploads.github.com/repos/{repo}/releases/{id}/assets?name={}",
+                url_encode(name)
+            ),
         ])
         .with_context(|| format!("uploading {}", file.display()))?;
         // GitHub's refusal is an answer too, not an error of curl's.

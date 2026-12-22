@@ -54,10 +54,10 @@ ctx.split_off:
   zh-CN: "取消拆分"
 menu.set_background:
   en: Set as Arke background
-  zh-CN: 设为 Arke 背景
+  zh-CN: 设为资源管理背景
 menu.import_settings:
   en: Import as Arke settings
-  zh-CN: 导入 Arke 设置
+  zh-CN: 导入资源管理设置
 openwith.title:
   en: Open with
   zh-CN: “打开方式”中的程序
@@ -283,13 +283,13 @@ tray.open:
   zh-CN: 新建窗口
 tray.takeover:
   en: Open folders in Arke
-  zh-CN: 用 Arke 打开文件夹
+  zh-CN: 用资源管理打开文件夹
 tray.quit:
   en: Quit Arke
-  zh-CN: 退出 Arke
+  zh-CN: 退出资源管理
 tray.update:
   en: "Update to Arke %{version}"
-  zh-CN: "更新到 Arke %{version}"
+  zh-CN: "更新到资源管理 %{version}"
 menu.host_blocked:
   en: "The Windows menu was blocked (usually by antivirus)"
   zh-CN: "Windows 菜单被拦截了（通常是杀毒软件）"

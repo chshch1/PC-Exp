@@ -169,7 +169,7 @@ net.key_changed_title:
   zh-CN: 警告：服务器的密钥变了
 net.key_changed_body:
   en: "%{host} no longer has the key Arke saw before. Someone may be intercepting the connection. Only continue if you know the server was reinstalled or its key replaced."
-  zh-CN: "%{host} 的密钥与 Arke 之前看到的不同，可能有人在拦截连接。只有确定服务器重装或更换过密钥时才继续。"
+  zh-CN: "%{host} 的密钥与资源管理之前看到的不同，可能有人在拦截连接。只有确定服务器重装或更换过密钥时才继续。"
 net.key_replace:
   en: Replace key and connect
   zh-CN: 替换密钥并连接
@@ -190,7 +190,7 @@ redirect.body:
   zh-CN: "服务器把「%{name}」转到 %{host}。前往时不会带上你的账号密码，此位置之后不会再问。"
 redirect.sign_in_body:
   en: "This location sends Arke on to %{host}. Arke goes there without your user name and password, and won't ask again for this location."
-  zh-CN: "此位置把 Arke 转到 %{host}。前往时不会带上你的账号密码，此位置之后不会再问。"
+  zh-CN: "此位置把资源管理转到 %{host}。前往时不会带上你的账号密码，此位置之后不会再问。"
 redirect.go:
   en: "Go there"
   zh-CN: "前往"

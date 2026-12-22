@@ -319,7 +319,7 @@ ops.virtual_failed:
   zh-CN: "无法从来源程序获取“%{name}”：%{error}"
 ops.crashed:
   en: "Something went wrong inside Arke; nothing more was done"
-  zh-CN: "Arke 内部出错，已停止此操作"
+  zh-CN: "资源管理内部出错，已停止此操作"
 error.command_failed:
   en: "Couldn't run “%{name}”: %{error}"
   zh-CN: 无法运行“%{name}”：%{error}
@@ -353,7 +353,7 @@ error.open_blocked:
 # A file whose type Windows opens with Arke itself (#913): opening it would only start Arke again.
 error.opens_with_arke:
   en: "Windows opens this type of file with Arke. Choose another app under Open with"
-  zh-CN: "Windows 设置为用 Arke 打开这类文件。请在“打开方式”中选择其他应用"
+  zh-CN: "Windows 设置为用资源管理打开这类文件。请在“打开方式”中选择其他应用"
 error.no_app:
   en: "No app is set to open this type of file"
   zh-CN: "没有设置打开此类文件的应用"
@@ -408,7 +408,7 @@ clip.empty:
   zh-CN: 剪贴板中没有文件
 clip.remote_too_large:
   en: More than 512 MB can't be downloaded for the clipboard. Drag the items into a folder in Arke instead
-  zh-CN: 超过 512 MB 无法下载到剪贴板，请改为把项目拖动到 Arke 中的文件夹
+  zh-CN: 超过 512 MB 无法下载到剪贴板，请改为把项目拖动到资源管理中的文件夹
 clip.busy:
   en: The clipboard is being used by another program
   zh-CN: 剪贴板正被其他程序使用
@@ -675,7 +675,7 @@ recycle.confirm_restore_all_other:
   zh-CN: "%{count} 个项目将放回原位置。"
 title.admin:
   en: "Running as administrator: folders opened by other programs each get their own window. Start Arke normally to avoid this."
-  zh-CN: "正以管理员身份运行：其他程序打开的文件夹会各开一个窗口。以普通方式启动 Arke 就不会这样。"
+  zh-CN: "正以管理员身份运行：其他程序打开的文件夹会各开一个窗口。以普通方式启动资源管理就不会这样。"
 ops.center_title:
   en: "File operations"
   zh-CN: "文件操作"
@@ -1019,10 +1019,10 @@ elevate.not_here:
   zh-CN: "管理员权限无法用于此处：它位于网络共享或已挂载的远程位置，或其中挂载了此类位置"
 elevate.abandoned:
   en: "The operation running as administrator didn't stop when cancelled; Arke stopped waiting for it, and it may still finish"
-  zh-CN: "以管理员身份运行的操作在取消后没有停止；Arke 已不再等待，它仍可能完成"
+  zh-CN: "以管理员身份运行的操作在取消后没有停止；资源管理已不再等待，它仍可能完成"
 elevate.polkit_description:
   en: "Change files as administrator in Arke"
-  zh-CN: "在 Arke 中以管理员身份更改文件"
+  zh-CN: "在资源管理中以管理员身份更改文件"
 elevate.polkit_message:
   en: "Arke needs administrator permission to change files that only an administrator may change"
-  zh-CN: "Arke 需要管理员权限，才能更改只有管理员可以更改的文件"
+  zh-CN: "资源管理需要管理员权限，才能更改只有管理员可以更改的文件"
