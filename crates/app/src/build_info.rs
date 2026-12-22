@@ -1,8 +1,14 @@
 //! Version, channel and update source of this build (baked in by `build.rs` from env vars).
 
 /// The product's name, as Windows shows it (window titles, Settings › About, the installer) and as
-/// its files are named (`资源管理-0.1.0.exe`, `资源管理.exe`). The crate names stay as they are.
+/// the installed program is named (`资源管理.exe`). The crates, and the files a release ships
+/// ([`ASSET_PREFIX`]), keep theirs.
 pub(crate) const APP_NAME: &str = "资源管理";
+
+/// The release assets' names start with this: ASCII, since GitHub drops every non-ASCII character
+/// from an asset name (`资源管理-0.1.0.exe` arrived as `-0.1.0.exe`), so the product's name goes in
+/// as its pinyin. The program on disk is [`APP_NAME`]'s, `资源管理.exe`.
+pub(crate) const ASSET_PREFIX: &str = "ziyuanguanli";
 
 /// The Start menu and Startup shortcuts' file name: the product's, as the installer writes it
 /// (`{autoprograms}\资源管理`), so the two don't show up as two entries.

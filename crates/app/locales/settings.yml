@@ -490,7 +490,7 @@ settings.last_tab_home:
   zh-CN: 打开主页
 settings.portable:
   en: "Portable mode: everything stays in the data folder next to arke.exe, so the options that would write to Windows (Start menu, startup, folder handling, the search service) are off."
-  zh-CN: "便携模式：所有文件都放在资源管理.exe 旁的 data 文件夹，所以会写入 Windows 的选项（开始菜单、开机启动、文件夹接管、搜索服务）都已关闭。"
+  zh-CN: "便携模式：所有文件都放在程序旁的 data 文件夹，所以会写入 Windows 的选项（开始菜单、开机启动、文件夹接管、搜索服务）都已关闭。"
 settings.sidebar_peek:
   en: Open the collapsed sidebar when the pointer rests at the window's left edge
   zh-CN: 鼠标停在窗口左边缘时展开收起的侧边栏

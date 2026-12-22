@@ -81,7 +81,9 @@ PrivilegesRequiredOverridesAllowed=dialog
 ArchitecturesAllowed={#ArchAllowed}
 ArchitecturesInstallIn64BitMode={#ArchAllowed}
 MinVersion=10.0.17763
-OutputBaseFilename=资源管理-{#AppVersion}{#ArchSuffix}-setup
+; ASCII, as GitHub drops every non-ASCII character from an asset name: the download is
+; `ziyuanguanli-<version>-setup.exe`, the program it installs `资源管理.exe`.
+OutputBaseFilename=ziyuanguanli-{#AppVersion}{#ArchSuffix}-setup
 SetupIconFile=..\crates\app\assets\brand\arke.ico
 UninstallDisplayIcon={app}\资源管理.exe
 UninstallDisplayName=资源管理
@@ -121,9 +123,9 @@ en.SelectTasksLabel2=Select the additional tasks you would like Setup to perform
 #if Arch == "arm64"
 ; What Setup says on a PC `ArchitecturesAllowed` leaves out (a Windows too old has a message of its
 ; own). Its usual text blames the version of Windows (#1507).
-en.WindowsVersionNotSupported=This is the ARM64 version of 资源管理, for Windows PCs with an ARM processor. This PC needs the other one: 资源管理-setup.exe, on the same download page.
+en.WindowsVersionNotSupported=This is the ARM64 version of 资源管理, for Windows PCs with an ARM processor. This PC needs the other one: ziyuanguanli-setup.exe, on the same download page.
 #if ZhCn
-zhcn.WindowsVersionNotSupported=这是资源管理的 ARM64 版，给使用 ARM 处理器的 Windows 电脑。这台电脑要用另一个安装包：同一个下载页的 资源管理-setup.exe。
+zhcn.WindowsVersionNotSupported=这是资源管理的 ARM64 版，给使用 ARM 处理器的 Windows 电脑。这台电脑要用另一个安装包：同一个下载页的 ziyuanguanli-setup.exe。
 #endif
 #endif
 

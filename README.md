@@ -23,8 +23,8 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 
 | | x64 |
 | --- | --- |
-| **安装版** | [资源管理-setup.exe](https://github.com/chshch1/PC-Exp/releases/latest/download/%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86-setup.exe) |
-| **便携版** | [资源管理.exe](https://github.com/chshch1/PC-Exp/releases/latest/download/%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86.exe) |
+| **安装版** | [ziyuanguanli-setup.exe](https://github.com/chshch1/PC-Exp/releases/latest/download/ziyuanguanli-setup.exe) |
+| **便携版** | [ziyuanguanli.exe](https://github.com/chshch1/PC-Exp/releases/latest/download/ziyuanguanli.exe) |
 
 这一份构建只有 x64 的 Windows 版本。
 
@@ -139,7 +139,7 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 <details>
 <summary><b>为什么 SmartScreen 或杀毒软件会警告？</b></summary>
 
-exe 没有代码签名，新的未签名 exe 在 SmartScreen 那里没有信誉。每个版本都附 SHA-256 校验值和 minisign 签名，签名用的公钥内置在程序里，程序自己也只接受这个密钥签过名的更新。想自己核对签名：`minisign -Vm 资源管理-<版本>.exe -P RWSXL6NQbARdf5OVwPaA+PR5+3Strph1poJEPAdcU0iCWln36NRU1pDT`；也可以从源代码自己编译。
+exe 没有代码签名，新的未签名 exe 在 SmartScreen 那里没有信誉。每个版本都附 SHA-256 校验值和 minisign 签名，签名用的公钥内置在程序里，程序自己也只接受这个密钥签过名的更新。想自己核对签名：`minisign -Vm ziyuanguanli-<版本>.exe -P RWSXL6NQbARdf5OVwPaA+PR5+3Strph1poJEPAdcU0iCWln36NRU1pDT`；也可以从源代码自己编译。
 
 有些杀毒软件会拦截每个新版本，直到你允许为止。如果更新后新版本被拦截，资源管理会换回你原来的版本并告诉你；允许 `资源管理.exe` 后再更新一次即可。
 

@@ -384,10 +384,15 @@ fn value_of(args: &[String], name: &str) -> Option<String> {
 /// `about.hbs`. The exe embeds it (Settings › About › Licenses) and each release carries it.
 const LICENSES: &str = "THIRD_PARTY_LICENSES.md";
 
-/// The product's name: every file a release ships is named after it
-/// (`资源管理-0.1.0.exe`, `资源管理-0.1.0-setup.exe`), and the installer puts the program down as
-/// `资源管理.exe`. The crates and the build's own binary keep their names.
+/// The product's name, as the release page and the installer show it (`资源管理 0.1.0`), and as the
+/// installed program is called (`资源管理.exe`). The crates and the build's own binary keep their
+/// names.
 const PRODUCT: &str = "资源管理";
+
+/// What the files a release ships are named after: ASCII, because GitHub drops every non-ASCII
+/// character from an asset name (`资源管理-0.1.0.exe` arrived as `-0.1.0.exe`, `资源管理.exe` as
+/// `default.exe`), so the product's name goes in as its pinyin.
+const ASSET: &str = "ziyuanguanli";
 
 /// Regenerates `THIRD_PARTY_LICENSES.md` for the crates in arke.exe, and after them those only
 /// Linux's video host `arke-video-host` has (offline: only the license files in the local
@@ -908,36 +913,37 @@ fn package_linux(version: &str, arch: Arch, program: &Path, dist: &Path) -> Resu
 
 /// Release asset name of the exe for `arch`.
 fn exe_name(version: &str, arch: Arch) -> String {
-    format!("{PRODUCT}-{version}{}.exe", arch.suffix)
+    format!("{ASSET}-{version}{}.exe", arch.suffix)
 }
 
 /// Release asset name of the symbols (PDB) of the exe for `arch`: the function names that turn a
 /// crash log's `arke.exe+0x…` offsets into code (#1356). Public symbols only (`strip =
 /// "debuginfo"`): names, no source lines.
 fn pdb_name(version: &str, arch: Arch) -> String {
-    format!("{PRODUCT}-{version}{}.pdb", arch.suffix)
+    format!("{ASSET}-{version}{}.pdb", arch.suffix)
 }
 
 /// Release asset name of the installer for `arch`.
 fn setup_name(version: &str, arch: Arch) -> String {
-    format!("{PRODUCT}-{version}{}-setup.exe", arch.suffix)
+    format!("{ASSET}-{version}{}-setup.exe", arch.suffix)
 }
 
 /// The exes and installers of a stable release by the name without a version that the README's
 /// `https://github.com/<repo>/releases/latest/download/<name>` links use: (name with the version,
-/// name without it), `arke-0.12.0-setup.exe` and `arke-setup.exe`, `arke-0.12.0-arm64.exe` and
-/// `arke-arm64.exe`. GitHub's `latest` link needs one name that stays the same from release to
-/// release. The Linux tarballs too (`arke-linux-x86_64.tar.gz`), for install.sh.
+/// name without it), `ziyuanguanli-0.12.0-setup.exe` and `ziyuanguanli-setup.exe`,
+/// `ziyuanguanli-0.12.0-arm64.exe` and `ziyuanguanli-arm64.exe`. GitHub's `latest` link needs one
+/// name that stays the same from release to release. The Linux tarballs too
+/// (`arke-linux-x86_64.tar.gz`), for install.sh.
 fn latest_names(version: &str) -> Vec<(String, String)> {
     let windows = ARCHES.iter().flat_map(|arch| {
         [
             (
                 setup_name(version, *arch),
-                format!("{PRODUCT}{}-setup.exe", arch.suffix),
+                format!("{ASSET}{}-setup.exe", arch.suffix),
             ),
             (
                 exe_name(version, *arch),
-                format!("{PRODUCT}{}.exe", arch.suffix),
+                format!("{ASSET}{}.exe", arch.suffix),
             ),
         ]
     });
@@ -1054,8 +1060,8 @@ fn download_table(repo: &str, version: &str, packaged: &[PathBuf], linux: bool) 
     table
 }
 
-/// `text` escaped for a URL's path or query: GitHub's files are named in Chinese
-/// (`资源管理-0.1.0.exe`), which neither a URI nor curl's request line can carry as it is.
+/// `text` escaped for a URL's path or query: a URI carries ASCII as it is and nothing else, so
+/// what a name grows into one day goes in escaped.
 fn url_encode(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for byte in text.bytes() {
@@ -1227,9 +1233,9 @@ fn arke_keys() -> Result<Vec<minisign::PublicKey>> {
 /// another language (Arke shows the new version's part of it before updating).
 fn notes_asset(version: &str, lang: &str) -> String {
     if lang == "en" {
-        format!("{PRODUCT}-{version}-notes.md")
+        format!("{ASSET}-{version}-notes.md")
     } else {
-        format!("{PRODUCT}-{version}-changelog.{lang}.md")
+        format!("{ASSET}-{version}-changelog.{lang}.md")
     }
 }
 
@@ -1345,7 +1351,7 @@ fn cmd_build(args: &[String]) -> Result<(String, Vec<PathBuf>)> {
             None => println!("(Inno Setup not found: no installer)"),
         }
     }
-    let notes_path = dist.join(format!("{PRODUCT}-{version}.md"));
+    let notes_path = dist.join(format!("{ASSET}-{version}.md"));
     std::fs::write(&notes_path, release_notes(channel, &version))
         .with_context(|| format!("writing {}", notes_path.display()))?;
     std::fs::copy(root().join(LICENSES), dist.join(LICENSES))
@@ -1497,7 +1503,7 @@ fn cmd_publish(args: &[String]) -> Result<()> {
         cmd_build(args)?
     };
     // The notes written with the build, so a prebuilt dist/ publishes what it was built with.
-    let notes_path = root().join("dist").join(format!("{PRODUCT}-{version}.md"));
+    let notes_path = root().join("dist").join(format!("{ASSET}-{version}.md"));
     let notes = std::fs::read_to_string(&notes_path).unwrap_or_else(|_| {
         let notes = release_notes(&channel, &version);
         let _ = std::fs::write(&notes_path, &notes);
