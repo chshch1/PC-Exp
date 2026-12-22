@@ -6,16 +6,10 @@
 GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 
 <p align="center">
-  <a href="https://github.com/Koimsurai/Arke/releases"><img src="https://img.shields.io/github/v/release/Koimsurai/Arke?label=version&color=c2410c" alt="最新版本"></a>
-  <a href="https://github.com/Koimsurai/Arke/stargazers"><img src="https://img.shields.io/github/stars/Koimsurai/Arke?style=flat&label=stars&color=c2410c" alt="GitHub 星标数"></a>
+  <a href="https://github.com/chshch1/PC-Exp/releases"><img src="https://img.shields.io/github/v/release/chshch1/PC-Exp?label=version&color=c2410c" alt="最新版本"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-c2410c" alt="Windows 10 和 11">
-  <a href="#linux-预览版"><img src="https://img.shields.io/badge/Linux-beta-c2410c" alt="Linux 测试版"></a>
+  <img src="https://img.shields.io/badge/语言-简体中文-c2410c" alt="简体中文">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-c2410c" alt="AGPL-3.0"></a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/358399"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/358399/daily?language=Rust&theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/358399/daily?language=Rust" width="250" height="55" alt="Trendshift：Rust 项目日榜第 1"></picture></a>
-  <a href="https://upstar.dev/r/Koimsurai/Arke"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Koimsurai/Arke/award/windows-dark.svg"><img src="https://upstar.dev/badge/Koimsurai/Arke/award/windows.svg" width="250" height="55" alt="Upstar：Windows 类别上升最快周榜第 1"></picture></a>
 </p>
 
 <picture>
@@ -27,19 +21,19 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 
 ### 下载
 
-| | x64 | ARM64 |
-| --- | --- | --- |
-| **安装版** | [arke-setup.exe](https://github.com/Koimsurai/Arke/releases/latest/download/arke-setup.exe) | [arke-arm64-setup.exe](https://github.com/Koimsurai/Arke/releases/latest/download/arke-arm64-setup.exe) |
-| **便携版** | [arke.exe](https://github.com/Koimsurai/Arke/releases/latest/download/arke.exe) | [arke-arm64.exe](https://github.com/Koimsurai/Arke/releases/latest/download/arke-arm64.exe) |
+| | x64 |
+| --- | --- |
+| **安装版** | [arke-setup.exe](https://github.com/chshch1/PC-Exp/releases/latest/download/arke-setup.exe) |
+| **便携版** | [arke.exe](https://github.com/chshch1/PC-Exp/releases/latest/download/arke.exe) |
 
-不确定选哪个？大多数电脑是 x64。
+这一份构建只有 x64 的 Windows 版本。
 
-[所有版本](https://github.com/Koimsurai/Arke/releases) · [Scoop](#安装) · [Linux 预览版](#linux-预览版)
+[所有版本](https://github.com/chshch1/PC-Exp/releases)
 
 </div>
 
 > [!IMPORTANT]
-> Arke 只在 [GitHub Releases](https://github.com/Koimsurai/Arke/releases) 和 [Scoop bucket](https://github.com/Koimsurai/scoop-bucket) 发布，[SourceForge](https://sourceforge.net/projects/arke/) 上有镜像。其他下载站都不是我经营的，上面的文件也和官方版本不一致；`arke-explorer.com` 和 `github.com/arke-file-explorer` [提供的文件带有木马](https://github.com/Koimsurai/Arke/issues/1034)。每个版本都附有 SHA-256 校验值可以核对；官方的 Arke 第一次启动时也不会要求管理员权限。
+> 这是 [Arke](https://github.com/Koimsurai/Arke)（AGPL-3.0）的简体中文构建：界面只保留简体中文，只发布 x64 的 Windows 版本，更新也从本仓库的 [GitHub Releases](https://github.com/chshch1/PC-Exp/releases) 获取。每个文件都附有 SHA-256 校验值和 minisign 签名，程序只安装用本项目密钥签名过的文件。第一次启动不会要求管理员权限。
 
 <table align="center">
   <tr>
@@ -124,24 +118,7 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 - **安装版**：添加到开始菜单和“设置 › 应用”。装给自己的账户不需要管理员批准，也可以装给所有用户。
 - **便携版**：只有一个 exe，放在哪个文件夹都能运行。要删除就用 设置 › 关于与更新 › **从这台电脑卸载 Arke**。
 
-用 [Scoop](https://scoop.sh) 安装，之后也由它负责更新：
-
-```bash
-scoop bucket add arke https://github.com/Koimsurai/scoop-bucket
-scoop install arke/arke
-```
-
 Arke 大约每小时向 GitHub 检查一次新版本，而且只安装用自己密钥签名过的文件。exe 没有 Windows 的代码签名，第一次运行时 SmartScreen 可能会让你确认。
-
-### Linux 预览版
-
-Arke 也能在 Linux 上运行，目前是随候选版（RC）发布的预览版，支持 X11 和 Wayland、x86_64 和 ARM64。下面的命令会装到你的主目录，不需要 root：
-
-```bash
-curl -fsSL https://github.com/Koimsurai/Arke/releases/latest/download/install.sh | sh
-```
-
-[安装包、支持的发行版和目前可用的功能](https://github.com/Koimsurai/Arke/issues/65)（英文）
 
 ## 常见问题
 
@@ -162,7 +139,7 @@ curl -fsSL https://github.com/Koimsurai/Arke/releases/latest/download/install.sh
 <details>
 <summary><b>为什么 SmartScreen 或杀毒软件会警告？</b></summary>
 
-exe 没有代码签名，新的未签名 exe 在 SmartScreen 那里没有信誉。每个版本都附 SHA-256 校验值和 VirusTotal 扫描结果；`gh attestation verify arke-<版本>.exe -R Koimsurai/Arke` 可以确认 exe 是由这个仓库的发布流程构建的，你也可以从源代码自己编译。
+exe 没有代码签名，新的未签名 exe 在 SmartScreen 那里没有信誉。每个版本都附 SHA-256 校验值和 minisign 签名，签名用的公钥内置在程序里，程序自己也只接受这个密钥签过名的更新。想自己核对签名：`minisign -Vm arke-<版本>.exe -P RWSXL6NQbARdf5OVwPaA+PR5+3Strph1poJEPAdcU0iCWln36NRU1pDT`；也可以从源代码自己编译。
 
 有些杀毒软件会拦截每个新版本，直到你允许为止。如果更新后新版本被拦截，Arke 会换回你原来的版本并告诉你；允许 `arke.exe` 后再更新一次即可。
 
@@ -171,7 +148,7 @@ exe 没有代码签名，新的未签名 exe 在 SmartScreen 那里没有信誉�
 <details>
 <summary><b>会有 Linux 或 macOS 版吗？</b></summary>
 
-Linux 已经有[预览版](#linux-预览版)。macOS 版会晚一些：第一轮研究确认 Arke 能在 Mac 上运行，但还没有时间表（[目前进展](https://github.com/Koimsurai/Arke/discussions/1314)）。
+这份构建只有 Windows x64 版，Linux 和 macOS 都没有。上游的 [Arke](https://github.com/Koimsurai/Arke) 有 Linux 预览版，需要 Linux 版可以从那里取。
 
 </details>
 
@@ -210,8 +187,7 @@ cargo nextest run --workspace  # tests
 
 ## 代码签名政策
 
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
-[SignPath Foundation](https://signpath.org/)（由 SignPath.io 免费提供代码签名，证书由 SignPath Foundation 颁发）。提交、审查与批准：[Koimsurai](https://github.com/Koimsurai)。只有本仓库的 GitHub Actions 发版流程从 tag 构建出的 exe 会被签名，并且每个版本签名前都经过人工批准。
+这份构建没有代码签名证书：exe 由本仓库的 GitHub Actions 从 tag 构建，附 SHA-256 与 minisign 签名，不经过 Windows 的 Authenticode 签名。上游 Arke 的签名由 [SignPath.io](https://about.signpath.io/) / [SignPath Foundation](https://signpath.org/) 提供，与这份构建无关。
 
 ## 隐私
 
