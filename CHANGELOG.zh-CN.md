@@ -2,6 +2,13 @@
 
 由 `cargo xtask version` 根据 `.changeset/` 中的文件生成；英文版是 [CHANGELOG.md](CHANGELOG.md)。
 
+## 0.1.1 (2026-12-22)
+
+### 重大变更
+
+- 只发便携版：一个 `ziyuanguanli.exe`，没有安装程序。`ziyuanguanli-<版本>-setup.exe` 不再提供，安装版（含 0.14.2 那个）请改用便携版；更新由程序自己下载新的 exe 换上，签名照样校验。
+- 下载与更新地址都指向本仓库：`https://github.com/chshch1/PC-Exp/releases`，固定名 `ziyuanguanli.exe` 随每个版本更新。
+
 ## 0.1.0 (2026-12-22)
 
 ### 重大变更

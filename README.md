@@ -23,17 +23,16 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 
 | | x64 |
 | --- | --- |
-| **安装版** | [ziyuanguanli-setup.exe](https://github.com/chshch1/PC-Exp/releases/latest/download/ziyuanguanli-setup.exe) |
 | **便携版** | [ziyuanguanli.exe](https://github.com/chshch1/PC-Exp/releases/latest/download/ziyuanguanli.exe) |
 
-这一份构建只有 x64 的 Windows 版本。
+只有一个 exe，免安装。这一份构建只有 x64 的 Windows 版本。
 
 [所有版本](https://github.com/chshch1/PC-Exp/releases)
 
 </div>
 
 > [!IMPORTANT]
-> 这是 [Arke](https://github.com/Koimsurai/Arke)（AGPL-3.0）的简体中文构建：界面只保留简体中文，只发布 x64 的 Windows 版本，更新也从本仓库的 [GitHub Releases](https://github.com/chshch1/PC-Exp/releases) 获取。每个文件都附有 SHA-256 校验值和 minisign 签名，程序只安装用本项目密钥签名过的文件。第一次启动不会要求管理员权限。
+> 这是 [Arke](https://github.com/Koimsurai/Arke)（AGPL-3.0）的简体中文构建：界面只保留简体中文，只发 x64 的 Windows 便携版（一个 exe，没有安装程序），更新也从本仓库的 [GitHub Releases](https://github.com/chshch1/PC-Exp/releases) 获取。每个文件都附有 SHA-256 校验值和 minisign 签名，程序只安装用本项目密钥签名过的文件。第一次启动不会要求管理员权限。
 
 <table align="center">
   <tr>
@@ -111,14 +110,13 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 ‡ 笔记本电脑通过 Wi-Fi（约 20 MB/s）连到 Windows 共享文件夹。资源管理会同时复制好几个文件，并请求 SMB 压缩，对文本文件帮助最大；已经压缩过的文件提升较小。<br>
 [测量方式](docs/benchmarks.md)（英文）
 
-## 安装
+## 使用
 
-两种下载是同一个资源管理，功能和更新方式都一样：
+下载的 `ziyuanguanli.exe` 就是完整的资源管理，免安装：放到任意文件夹（或 U 盘）双击运行，想固定下来自己建个快捷方式，重命名成 `资源管理.exe` 也不影响使用。
 
-- **安装版**：添加到开始菜单和“设置 › 应用”。装给自己的账户不需要管理员批准，也可以装给所有用户。
-- **便携版**：只有一个 exe，放在哪个文件夹都能运行。要删除就用 设置 › 关于与更新 › **从这台电脑卸载资源管理**。
+要删除：先 设置 › 关于与更新 › **从这台电脑卸载资源管理**（还原可选的搜索服务与“用资源管理打开文件夹”），再删掉这个 exe。
 
-资源管理大约每小时向 GitHub 检查一次新版本，而且只安装用自己密钥签名过的文件。exe 没有 Windows 的代码签名，第一次运行时 SmartScreen 可能会让你确认。
+资源管理大约每小时向 GitHub 检查一次新版本（本仓库的 Releases），下载的也是本仓库的文件，而且只装用自己密钥签名过的。exe 没有 Windows 的代码签名，第一次运行时 SmartScreen 可能会让你确认。
 
 ## 常见问题
 
@@ -132,7 +130,7 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 <details>
 <summary><b>它会改动我的系统吗？怎么移除？</b></summary>
 
-你不要求就不会。安装程序、可选的搜索服务和可选的“用资源管理打开文件夹”设置会写注册表，移除或关掉时都会还原。每个注册表项和文件都列在 [What 资源管理 changes on your system](docs/system-changes.md)（英文）。用 设置 › 关于与更新 › **从这台电脑卸载资源管理** 就能全部移除。
+你不要求就不会。可选的搜索服务和可选的“用资源管理打开文件夹”设置会写注册表，关掉或卸载时都会还原。每个注册表项和文件都列在 [What 资源管理 changes on your system](docs/system-changes.md)（英文）。用 设置 › 关于与更新 › **从这台电脑卸载资源管理** 就能全部移除。
 
 </details>
 

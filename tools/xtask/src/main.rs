@@ -48,8 +48,9 @@
 //!
 //! Both architectures are built unless `--arch` picks one: `arke-<version>.exe` (x64) and
 //! `arke-<version>-arm64.exe`, and with Inno Setup 6.7.4+ installed (or `ISCC` pointing at
-//! `ISCC.exe`) their installers `arke-<version>[-arm64]-setup.exe` (`installer/arke.iss`).
-//! `ARKE_REQUIRE_SETUP` makes a missing Inno Setup an error, as the release workflow wants. ARM64 needs the MSVC ARM64 build tools (Visual Studio component
+//! `ISCC.exe`) their installers `arke-<version>[-arm64]-setup.exe` (`installer/arke.iss`) — unless
+//! `--no-setup` asks for the program alone, as this fork's releases do.
+//! `ARKE_REQUIRE_SETUP` makes a missing Inno Setup an error. ARM64 needs the MSVC ARM64 build tools (Visual Studio component
 //! "MSVC ARM64/ARM64EC build tools") and `rustup target add aarch64-pc-windows-msvc`.
 //!
 //! Versions: stable is the `Cargo.toml` version; RC is the version the pending changesets lead to
@@ -1035,12 +1036,12 @@ fn download_table(repo: &str, version: &str, packaged: &[PathBuf], linux: bool) 
     for _ in &columns {
         table.push_str(" --- |");
     }
-    let _ = write!(
-        table,
-        "\n{}\n{}",
-        row("Installer", setup_name),
-        row("Portable", exe_name)
-    );
+    let mut rows: Vec<String> = Vec::new();
+    if arches.iter().any(|arch| there(&setup_name(version, *arch))) {
+        rows.push(row("Installer", setup_name));
+    }
+    rows.push(row("Portable", exe_name));
+    let _ = write!(table, "\n{}", rows.join("\n"));
     if linux {
         let cells: Vec<String> = LINUX_ARCHES
             .iter()
@@ -1278,6 +1279,9 @@ fn cmd_build(args: &[String]) -> Result<(String, Vec<PathBuf>)> {
     // than the fat-LTO release. Its exes go to dist-fast/, so `publish --prebuilt` never finds
     // them; release builds, size budgets and performance numbers stay on `release`.
     let fast = args.iter().any(|a| a == "--fast");
+    // `--no-setup`: the program alone, with its symbols — what this fork ships. Inno Setup isn't
+    // needed then, and the release has no installer.
+    let no_setup = args.iter().any(|a| a == "--no-setup");
     let profile = if fast { "release-fast" } else { "release" };
     let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".into());
     let mut command = Command::new(&cargo);
@@ -1334,21 +1338,25 @@ fn cmd_build(args: &[String]) -> Result<(String, Vec<PathBuf>)> {
         let built_pdb = built.with_extension("pdb");
         std::fs::copy(&built_pdb, &pdb)
             .with_context(|| format!("copying {} to {}", built_pdb.display(), pdb.display()))?;
-        match iscc() {
-            Some(iscc) => {
-                let setup = build_setup(&iscc, &version, arch, &exe, &dist)?;
-                let (hash, len) = write_sha256(&setup)?;
-                println!(
-                    "done: {} ({:.1} MB, SHA-256 {hash})",
-                    setup.display(),
-                    len as f64 / 1_048_576.0
-                );
-                packaged.push(setup);
+        if no_setup {
+            println!("portable only: no installer");
+        } else {
+            match iscc() {
+                Some(iscc) => {
+                    let setup = build_setup(&iscc, &version, arch, &exe, &dist)?;
+                    let (hash, len) = write_sha256(&setup)?;
+                    println!(
+                        "done: {} ({:.1} MB, SHA-256 {hash})",
+                        setup.display(),
+                        len as f64 / 1_048_576.0
+                    );
+                    packaged.push(setup);
+                }
+                None if std::env::var_os("ARKE_REQUIRE_SETUP").is_some() => {
+                    bail!("Inno Setup not found (install it or set ISCC)")
+                }
+                None => println!("(Inno Setup not found: no installer)"),
             }
-            None if std::env::var_os("ARKE_REQUIRE_SETUP").is_some() => {
-                bail!("Inno Setup not found (install it or set ISCC)")
-            }
-            None => println!("(Inno Setup not found: no installer)"),
         }
     }
     let notes_path = dist.join(format!("{ASSET}-{version}.md"));
@@ -1902,6 +1910,15 @@ mod tests {
         let table = download_table("Koimsurai/Arke", "0.12.0", &windows(&ARCHES[..1]), false);
         assert_eq!(table.lines().next().unwrap(), "| | x64 |");
         assert!(!table.contains("arm64"), "{table}");
+        // Without an installer there is no row for one: the release is the program alone.
+        let exes: Vec<PathBuf> = ARCHES
+            .iter()
+            .map(|arch| PathBuf::from(exe_name("0.12.0", *arch)))
+            .collect();
+        let table = download_table("Koimsurai/Arke", "0.12.0", &exes, false);
+        assert_eq!(table.lines().count(), 3, "{table}");
+        assert!(!table.contains("Installer"), "{table}");
+        assert!(table.lines().nth(2).unwrap().starts_with("| **Portable** |"));
         // A release with Linux files has a row for them.
         let mut packaged = windows(&ARCHES);
         let tarball = linux_names("0.12.0", LINUX_ARCHES[0]).swap_remove(0);

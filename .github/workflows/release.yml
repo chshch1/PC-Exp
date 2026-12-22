@@ -1,15 +1,16 @@
 # Pushing a v* tag publishes a release: v1.2.3-rc.N is an RC, v1.2.3 is stable.
 #
-# This fork (chshch1/PC-Exp) ships one Windows x64 build. The upstream workflow could not run
-# here: it builds ARM64 and Linux next to x64, signs with upstream's key and reads its other
-# repository variables. The same split is kept, smaller: the build job has a read-only token, and
-# only the publish job can write to the repo, uploading what the build job made.
+# This fork (chshch1/PC-Exp) ships one Windows x64 build, the portable program alone: no installer,
+# no ARM64, no Linux. The upstream workflow could not run here: it builds ARM64 and Linux next to
+# x64, signs with upstream's key and reads its other repository variables. The same split is kept,
+# smaller: the build job has a read-only token, and only the publish job can write to the repo,
+# uploading what the build job made.
 #
-# What a release has: 资源管理-<version>.exe, 资源管理-<version>-setup.exe, its symbols
-# 资源管理-<version>.pdb, THIRD_PARTY_LICENSES.md, the notes in both languages
-# (资源管理-<version>-changelog.{en,zh-CN}.md), install.sh, and a .sha256 and a .minisig beside every
-# file Arke downloads. A stable release also has the two exes under names without the version,
-# which the README's /releases/latest/download/ links use.
+# What a release has: ziyuanguanli-<version>.exe (the name is ASCII because GitHub drops every
+# non-ASCII character from an asset name), ziyuanguanli-<version>.pdb, THIRD_PARTY_LICENSES.md, the
+# notes in both languages (ziyuanguanli-<version>-changelog.{en,zh-CN}.md), and a .sha256 and a
+# .minisig beside every file Arke downloads. A stable release also has the exe under the name
+# without the version, which the README's /releases/latest/download/ link uses.
 #
 # Arke's updater trusts only the key built into it (crates/app/src/update_sig.rs), so
 # MINISIGN_SECRET_KEY must be the secret half of that key: `minisign -G -W -p arke.pub -s arke.key`
@@ -45,8 +46,6 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-about
-      - name: install Inno Setup
-        uses: ./.github/actions/install-inno-setup
       - name: tag matches the version
         id: version
         shell: bash
@@ -61,9 +60,8 @@ jobs:
         env:
           CHANNEL: ${{ steps.version.outputs.channel }}
           NUMBER: ${{ steps.version.outputs.number }}
-          ARKE_REQUIRE_SETUP: "1"
         run: |
-          args=("$CHANNEL" --arch x64)
+          args=("$CHANNEL" --arch x64 --no-setup)
           if [ -n "$NUMBER" ]; then args+=(--number "$NUMBER"); fi
           cargo xtask build "${args[@]}"
           ls -l dist
@@ -107,6 +105,6 @@ jobs:
           CHANNEL: ${{ needs.build.outputs.channel }}
           NUMBER: ${{ needs.build.outputs.number }}
         run: |
-          args=("$CHANNEL" --arch x64)
+          args=("$CHANNEL" --arch x64 --no-setup)
           if [ -n "$NUMBER" ]; then args+=(--number "$NUMBER"); fi
           xtask-bin/xtask.exe publish "${args[@]}" --prebuilt
