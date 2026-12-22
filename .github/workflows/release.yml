@@ -34,7 +34,7 @@ jobs:
         with:
           shared-key: test
           save-if: false # zizmor: ignore[cache-poisoning] restore only; caches are saved from main only
-      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+      - uses: taiki-e/install-action@17db32337b3715288dea8304bf85edea507ed2df # v2.91.4
         with:
           tool: cargo-nextest
       - name: tag matches the version
@@ -68,7 +68,7 @@ jobs:
           shared-key: release-${{ matrix.arch }}
           workspaces: ". -> target/dist"
           save-if: false # zizmor: ignore[cache-poisoning] restore only; caches are saved from main only
-      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+      - uses: taiki-e/install-action@17db32337b3715288dea8304bf85edea507ed2df # v2.91.4
         with:
           tool: cargo-about
       - name: add ARM64 target
@@ -159,7 +159,7 @@ jobs:
           shared-key: release-linux-${{ matrix.arch }}
           workspaces: ". -> target/dist"
           save-if: false # zizmor: ignore[cache-poisoning] restore only; caches are saved from main only
-      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+      - uses: taiki-e/install-action@17db32337b3715288dea8304bf85edea507ed2df # v2.91.4
         with:
           tool: cargo-about
       - name: tag matches the version
