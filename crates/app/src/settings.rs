@@ -1,6 +1,8 @@
 //! User settings: pins, favorite tiles, recent folders, tab layout, density, and the Settings page toggles.
 //!
-//! Stored in `%APPDATA%\Arke\settings.json`, never the registry. Reads and writes happen on background
+//! Stored in `settings.json` beside the exe (this fork's default: the settings travel with the
+//! program) — or where `settings-location.txt` beside it, `ARKE_SETTINGS_FILE`, a portable `data`
+//! folder or `%APPDATA%\Arke` puts it — never the registry. Reads and writes happen on background
 //! threads. Startup renders with defaults and updates once the file is read. Writes are debounced to
 //! coalesce bursts, and go to a temp file that is then renamed so a crash cannot leave a broken file.
 //!
@@ -2247,9 +2249,42 @@ fn save_change(path: &Path, settings: &Settings, change: u64, written: &parking_
     }
 }
 
-/// `%APPDATA%\Arke\settings.json` (string handling only).
+/// The settings file: beside the exe by default (this fork keeps them with the program), or where
+/// `settings-location.txt` beside the exe, `ARKE_SETTINGS_FILE`, the portable `data` folder or the
+/// roaming folder says (`paths::settings_file`). String handling only.
 pub(crate) fn default_path() -> Option<PathBuf> {
     crate::paths::settings_file()
+}
+
+/// Copies the roaming folder's `settings.json` to this copy's own place (beside the exe by
+/// default) the first time it looks there, so a copy that moves to another folder starts with the
+/// settings the user had. A copy, not a move: the roaming one, and another copy of the program,
+/// keep theirs. Runs before anything reads the settings.
+pub(crate) fn adopt_existing_file() {
+    let Some(target) = default_path() else { return };
+    if target.is_file() {
+        return;
+    }
+    let Some(old) = crate::paths::roaming_file("settings.json") else {
+        return;
+    };
+    if old == target || !old.is_file() {
+        return;
+    }
+    if let Some(dir) = target.parent() {
+        if let Err(err) = std::fs::create_dir_all(dir) {
+            log::warn!("settings folder {}: {err}", dir.display());
+            return;
+        }
+    }
+    match std::fs::copy(&old, &target) {
+        Ok(_) => log::info!(
+            "settings taken over from {} to {}",
+            old.display(),
+            target.display()
+        ),
+        Err(err) => log::warn!("copying settings to {}: {err}", target.display()),
+    }
 }
 
 /// Turns "Open folders in Arke" off in the settings file (for `--restore-explorer`, which runs

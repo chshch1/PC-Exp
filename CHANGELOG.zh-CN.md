@@ -2,6 +2,16 @@
 
 由 `cargo xtask version` 根据 `.changeset/` 中的文件生成；英文版是 [CHANGELOG.md](CHANGELOG.md)。
 
+## 0.1.2 (2026-12-22)
+
+### 新增
+
+- 设置文件默认跟程序走：`settings.json` 放在 `PCExplorer_V<版本>.exe` 旁边，不再进 `%APPDATA%\Arke`。程序目录写不进去（例如放在 Program Files）时仍回退到 `%APPDATA%\Arke`。
+- 设置文件的位置可以改，两种办法，任选其一：
+  - 在程序目录放一个 `settings-location.txt`，里面写一行目标文件夹（或一个以 `.json` 结尾的文件路径）；相对路径算作相对程序目录。
+  - 或者用环境变量 `ARKE_SETTINGS_FILE` 指定同样的东西。
+- 第一次在新位置运行时，会把 `%APPDATA%\Arke\settings.json` 复制过来，原有设置不丢；原文件留着不动，别的副本还能用自己的。
+
 ## 0.1.1 (2026-12-22)
 
 ### 重大变更

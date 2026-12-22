@@ -118,6 +118,13 @@ GPU 渲染，用 Rust 写成，只有一个小小的 exe。</p>
 
 要删除：先 设置 › 关于与更新 › **从这台电脑卸载资源管理**（还原可选的搜索服务与“用资源管理打开文件夹”），再删掉这个 exe。
 
+**设置文件在哪**：默认就是程序旁边，`PCExplorer_V<版本>.exe` 同目录的 `settings.json`，不进 `%APPDATA%`。要换个地方，任选一种：
+
+- 在程序目录放一个 `settings-location.txt`，里面写一行目标文件夹（写一个以 `.json` 结尾的路径也行；相对路径算相对程序目录）；
+- 或者用环境变量 `ARKE_SETTINGS_FILE` 指同样的位置。
+
+下次启动生效，第一次在新位置运行会把原来的 `%APPDATA%\Arke\settings.json` 复制过去，设置不丢。程序目录写不进去时（例如放在 Program Files），仍退回 `%APPDATA%\Arke`。
+
 资源管理大约每小时向 GitHub 检查一次新版本（本仓库的 Releases），下载的也是本仓库的文件，而且只装用自己密钥签名过的。exe 没有 Windows 的代码签名，第一次运行时 SmartScreen 可能会让你确认。
 
 ## 常见问题

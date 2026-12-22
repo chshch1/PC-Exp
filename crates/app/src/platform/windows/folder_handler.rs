@@ -331,11 +331,18 @@ pub(crate) fn restore_cli() -> bool {
     let (Ok(exe), Some(roaming)) = (std::env::current_exe(), crate::paths::roaming_root()) else {
         return false;
     };
-    restore_from(
+    let own = crate::settings::default_path();
+    let restored = restore_from(
         Arc::new(super::registry::UserRegistry),
         &roaming.join(crate::paths::APP_DIR),
         exe,
-    )
+    );
+    // This copy's own settings may sit beside its exe rather than in `%APPDATA%\Arke`: turning the
+    // setting off there too is what keeps the next start from registering again.
+    let own_off = own
+        .as_deref()
+        .is_none_or(|file| crate::settings::turn_off_takeover(file));
+    own_off && restored
 }
 
 /// Undoes the registration by the backup in the settings folder `dir`, and turns the setting

@@ -230,6 +230,9 @@ pub fn run() -> std::process::ExitCode {
     if args.get(1).map(String::as_str) == Some(cli::VERSION_ARG) {
         return cli::print_version();
     }
+    // Before anything reads or writes the settings: a copy that keeps them beside its exe takes
+    // over the roaming file's the first time (`settings::adopt_existing_file`).
+    settings::adopt_existing_file();
     #[cfg(any(windows, target_os = "linux"))]
     if args.get(1).map(String::as_str) == Some(INDEXD_ARG) {
         return arke_indexd::cli::run(args[2..].to_vec(), Some(INDEXD_ARG));

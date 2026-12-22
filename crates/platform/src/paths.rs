@@ -197,9 +197,91 @@ fn cache_file(name: &str) -> Option<PathBuf> {
     cache_dir().map(|dir| dir.join(name))
 }
 
-/// `settings.json` in the roaming folder.
+/// The variable that names where `settings.json` goes: a folder, or a file ending in `.json`. For
+/// a copy of the program that keeps its settings somewhere of its own.
+pub const SETTINGS_FILE_ENV: &str = "ARKE_SETTINGS_FILE";
+
+/// The file beside the exe that names where `settings.json` goes: one line, a folder (or a `.json`
+/// file); relative to the exe's folder when it is not absolute. Read once per process, so a copy
+/// that keeps its settings elsewhere says so where it can never be moved: next to itself.
+pub const SETTINGS_POINTER: &str = "settings-location.txt";
+
+/// `settings.json`: the path `ARKE_SETTINGS_FILE` or [`SETTINGS_POINTER`] names; else the portable
+/// `data` folder; else beside the exe when that folder takes writes (this fork's default: the
+/// settings travel with the program, no profile folder needed); else the roaming folder. Found on
+/// the first call, and that try-and-remove probe is the only file Arke makes here.
 pub fn settings_file() -> Option<PathBuf> {
+    static FOUND: OnceLock<Option<PathBuf>> = OnceLock::new();
+    FOUND.get_or_init(settings_file_now).clone()
+}
+
+fn settings_file_now() -> Option<PathBuf> {
+    let exe_dir = std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(Path::to_path_buf));
+    if let (Some(named), Some(dir)) = (named_settings_path(), exe_dir.as_deref()) {
+        return Some(resolve_settings_path(named, dir));
+    }
+    if let Some(data) = portable_dir() {
+        return Some(data.join("settings.json"));
+    }
+    // Tests keep to the roaming folder: a test binary's folder is not someone's copy of Arke.
+    if !cfg!(test) {
+        if let Some(dir) = exe_dir.filter(|dir| takes_files(dir)) {
+            return Some(dir.join("settings.json"));
+        }
+    }
     roaming_file("settings.json")
+}
+
+/// What `ARKE_SETTINGS_FILE` or [`SETTINGS_POINTER`] beside the exe names, as written: a folder or
+/// a `.json` file. Blank lines and `#` comments are skipped in the file.
+fn named_settings_path() -> Option<PathBuf> {
+    if let Some(value) = std::env::var_os(SETTINGS_FILE_ENV) {
+        let path = PathBuf::from(value);
+        if !path.as_os_str().is_empty() {
+            return Some(path);
+        }
+    }
+    let exe = std::env::current_exe().ok()?;
+    let text = std::fs::read_to_string(exe.parent()?.join(SETTINGS_POINTER)).ok()?;
+    let line = text
+        .lines()
+        .map(str::trim)
+        .find(|line| !line.is_empty() && !line.starts_with('#'))?;
+    Some(PathBuf::from(line.trim_matches('"')))
+}
+
+/// The settings file `named` stands for: the file itself when it ends in `.json`, else
+/// `settings.json` inside that folder. A relative folder counts from the exe's folder.
+fn resolve_settings_path(named: PathBuf, exe_dir: &Path) -> PathBuf {
+    let path = if named.is_absolute() {
+        named
+    } else {
+        exe_dir.join(named)
+    };
+    let is_file = path
+        .extension()
+        .is_some_and(|ext| ext.eq_ignore_ascii_case("json"));
+    if is_file {
+        path
+    } else {
+        path.join("settings.json")
+    }
+}
+
+/// Whether `dir` takes a file: a probe of Arke's own is made there and removed at once. Its own
+/// folder being a read-only place (Program Files) is why the roaming folder is still the fallback.
+fn takes_files(dir: &Path) -> bool {
+    let probe = dir.join(format!(".arke-write-test-{}", std::process::id()));
+    match std::fs::File::create(&probe) {
+        Ok(file) => {
+            drop(file);
+            let _ = std::fs::remove_file(&probe);
+            true
+        }
+        Err(_) => false,
+    }
 }
 
 /// `known_hosts` in the roaming folder: the SFTP host keys the user trusted.
@@ -302,6 +384,25 @@ mod tests {
         if cfg!(windows) {
             assert_eq!(cache_dir(), local_dir());
         }
+    }
+
+    /// A named place is a folder to put `settings.json` in, or a `.json` file itself; a relative
+    /// folder counts from the exe's folder.
+    #[test]
+    fn a_named_settings_place_is_a_folder_or_a_json_file() {
+        let exe = Path::new(r"D:\tool");
+        assert_eq!(
+            resolve_settings_path(PathBuf::from(r"D:\conf"), exe),
+            PathBuf::from(r"D:\conf").join("settings.json")
+        );
+        assert_eq!(
+            resolve_settings_path(PathBuf::from("data"), exe),
+            exe.join("data").join("settings.json")
+        );
+        assert_eq!(
+            resolve_settings_path(PathBuf::from(r"D:\conf\mine.json"), exe),
+            PathBuf::from(r"D:\conf\mine.json")
+        );
     }
 
     /// Portable mode is a `data` folder or a marker file next to the exe; nothing is created.
