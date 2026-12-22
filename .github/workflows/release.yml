@@ -51,7 +51,7 @@ jobs:
         shell: bash
         run: bash .github/release-tag.sh
       # The language files and the places that list the languages (README, .typos.toml, the
-      # changelogs, the installer): a release that fails these would ship a wrong build.
+      # changelogs): a release that fails these would ship a wrong build.
       - name: i18n check
         shell: bash
         run: cargo xtask i18n check
