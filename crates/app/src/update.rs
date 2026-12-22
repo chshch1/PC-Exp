@@ -509,8 +509,8 @@ fn asset_extension(name: &str) -> &'static str {
     }
 }
 
-/// Where `target` downloads to until it is complete: `arke-0.5.0.part` for `arke-0.5.0.exe`,
-/// `arke-0.5.0-linux-x86_64.part` for `arke-0.5.0-linux-x86_64.tar.gz`.
+/// Where `target` downloads to until it is complete: `资源管理-0.5.0.part` for `资源管理-0.5.0.exe`,
+/// `资源管理-0.5.0-linux-x86_64.part` for `资源管理-0.5.0-linux-x86_64.tar.gz`.
 fn part_path(target: &Path) -> PathBuf {
     let name = target
         .file_name()
@@ -1990,14 +1990,14 @@ mod tests {
     fn picks_the_newest_release_the_channel_can_see() {
         let json = r#"[
           {"tag_name":"v0.3.0-nightly.20261112","draft":false,"body":"n","html_url":"p3",
-           "assets":[{"name":"arke-0.3.0-nightly.20261112.exe","browser_download_url":"u3","size":3},
-                     {"name":"arke-0.3.0-nightly.20261112.exe.sha256","browser_download_url":"s3"}]},
+           "assets":[{"name":"资源管理-0.3.0-nightly.20261112.exe","browser_download_url":"u3","size":3},
+                     {"name":"资源管理-0.3.0-nightly.20261112.exe.sha256","browser_download_url":"s3"}]},
           {"tag_name":"v0.2.0-rc.1","draft":false,"body":"r","html_url":"p2",
-           "assets":[{"name":"arke-0.2.0-rc.1.exe","browser_download_url":"u2","size":2}]},
+           "assets":[{"name":"资源管理-0.2.0-rc.1.exe","browser_download_url":"u2","size":2}]},
           {"tag_name":"v0.2.0","draft":true,"body":"","html_url":"",
-           "assets":[{"name":"arke-0.2.0.exe","browser_download_url":"x","size":1}]},
+           "assets":[{"name":"资源管理-0.2.0.exe","browser_download_url":"x","size":1}]},
           {"tag_name":"v0.1.5","draft":false,"body":"s","html_url":"p1",
-           "assets":[{"name":"arke-0.1.5.exe","browser_download_url":"u1","size":1}]}
+           "assets":[{"name":"资源管理-0.1.5.exe","browser_download_url":"u1","size":1}]}
         ]"#;
         // The x64 exe's assets, whatever system the test runs on.
         let pick =
@@ -2049,14 +2049,14 @@ mod tests {
 
         let stable = pick_from_feed_for(&feed, "o/r", Channel::Stable, &current, ".exe").unwrap();
         assert_eq!(stable.version, "0.6.1");
-        assert_eq!(stable.exe_name, "arke-0.6.1.exe");
+        assert_eq!(stable.exe_name, "资源管理-0.6.1.exe");
         assert_eq!(
             stable.exe_url,
-            "https://github.com/o/r/releases/download/v0.6.1/arke-0.6.1.exe"
+            "https://github.com/o/r/releases/download/v0.6.1/%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86-0.6.1.exe"
         );
         assert_eq!(
             stable.sha_url.as_deref(),
-            Some("https://github.com/o/r/releases/download/v0.6.1/arke-0.6.1.exe.sha256")
+            Some("https://github.com/o/r/releases/download/v0.6.1/%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86-0.6.1.exe.sha256")
         );
         assert_eq!(stable.page, "https://github.com/o/r/releases/tag/v0.6.1");
         assert_eq!(
@@ -2069,7 +2069,7 @@ mod tests {
         assert_eq!(rc.version, "0.6.2-rc.1");
         assert_eq!(
             rc.exe_url,
-            "https://github.com/o/r/releases/download/v0.6.2-rc.1/arke-0.6.2-rc.1-arm64-setup.exe"
+            "https://github.com/o/r/releases/download/v0.6.2-rc.1/%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86-0.6.2-rc.1-arm64-setup.exe"
         );
         // A tarball only where the page's download table links it: 0.6.1 shipped for Windows
         // alone, 0.6.2-rc.1 for Linux too.
@@ -2079,7 +2079,7 @@ mod tests {
             entry(
                 "v0.6.2-rc.1",
                 "&lt;a href=&quot;https://github.com/o/r/releases/download/v0.6.2-rc.1/\
-                 arke-0.6.2-rc.1-linux-x86_64.tar.gz&quot;&gt;tar.gz&lt;/a&gt;"
+                 资源管理-0.6.2-rc.1-linux-x86_64.tar.gz&quot;&gt;tar.gz&lt;/a&gt;"
             ),
             entry("v0.6.1", notes),
         );
@@ -2088,8 +2088,8 @@ mod tests {
         assert_eq!(
             (tarball.exe_name.as_str(), tarball.sig_url.as_str()),
             (
-                "arke-0.6.2-rc.1-linux-x86_64.tar.gz",
-                "https://github.com/o/r/releases/download/v0.6.2-rc.1/arke-0.6.2-rc.1-linux-x86_64.tar.gz.minisig"
+                "资源管理-0.6.2-rc.1-linux-x86_64.tar.gz",
+                "https://github.com/o/r/releases/download/v0.6.2-rc.1/%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86-0.6.2-rc.1-linux-x86_64.tar.gz.minisig"
             )
         );
         assert!(pick_from_feed_for(&feed, "o/r", Channel::Stable, &v("0.6.1"), ".exe").is_none());
@@ -2201,7 +2201,7 @@ mod tests {
     fn live_download_through_a_proxy() {
         let proxy = std::env::var("ARKE_TEST_PROXY").expect("ARKE_TEST_PROXY=host:port");
         crate::update_route::set(&proxy);
-        let url = "https://github.com/Koimsurai/Arke/releases/download/v0.8.1/arke-0.8.1-setup.exe";
+        let url = "https://github.com/Koimsurai/Arke/releases/download/v0.8.1/%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86-0.8.1-setup.exe";
         let tmp_dir = tempfile::tempdir().unwrap();
         let path = tmp_dir.path().join("arke-live-route.exe");
         let mut file = std::fs::OpenOptions::new()
@@ -2240,12 +2240,12 @@ mod tests {
     fn picks_the_exe_for_this_architecture() {
         let json = r#"[
           {"tag_name":"v0.3.0","draft":false,"body":"","html_url":"p",
-           "assets":[{"name":"arke-0.3.0-arm64.exe","browser_download_url":"a","size":2},
-                     {"name":"arke-0.3.0-arm64.exe.sha256","browser_download_url":"as"},
-                     {"name":"arke-0.3.0.exe","browser_download_url":"x","size":1},
-                     {"name":"arke-0.3.0.exe.sha256","browser_download_url":"xs"}]},
+           "assets":[{"name":"资源管理-0.3.0-arm64.exe","browser_download_url":"a","size":2},
+                     {"name":"资源管理-0.3.0-arm64.exe.sha256","browser_download_url":"as"},
+                     {"name":"资源管理-0.3.0.exe","browser_download_url":"x","size":1},
+                     {"name":"资源管理-0.3.0.exe.sha256","browser_download_url":"xs"}]},
           {"tag_name":"v0.2.0","draft":false,"body":"","html_url":"p",
-           "assets":[{"name":"arke-0.2.0.exe","browser_download_url":"old","size":1}]}
+           "assets":[{"name":"资源管理-0.2.0.exe","browser_download_url":"old","size":1}]}
         ]"#;
         let current = v("0.1.0");
         let x64 = pick_for(json, Channel::Stable, &current, ".exe").unwrap();
@@ -2262,7 +2262,7 @@ mod tests {
         assert!(pick_for(json, Channel::Stable, &v("0.3.0"), "-arm64.exe").is_none());
         assert_eq!(
             pick_for(
-                &json.replace("arke-0.3.0-arm64", "gone"),
+                &json.replace("资源管理-0.3.0-arm64", "gone"),
                 Channel::Stable,
                 &current,
                 "-arm64.exe"
@@ -2276,12 +2276,12 @@ mod tests {
     fn an_installed_copy_updates_through_the_installer() {
         let json = r#"[
           {"tag_name":"v0.4.0","draft":false,"body":"","html_url":"p",
-           "assets":[{"name":"arke-0.4.0.exe","browser_download_url":"x","size":1},
-                     {"name":"arke-0.4.0-setup.exe","browser_download_url":"s","size":3},
-                     {"name":"arke-0.4.0-setup.exe.sha256","browser_download_url":"ss"},
-                     {"name":"arke-0.4.0-arm64-setup.exe","browser_download_url":"as","size":4}]},
+           "assets":[{"name":"资源管理-0.4.0.exe","browser_download_url":"x","size":1},
+                     {"name":"资源管理-0.4.0-setup.exe","browser_download_url":"s","size":3},
+                     {"name":"资源管理-0.4.0-setup.exe.sha256","browser_download_url":"ss"},
+                     {"name":"资源管理-0.4.0-arm64-setup.exe","browser_download_url":"as","size":4}]},
           {"tag_name":"v0.3.0","draft":false,"body":"","html_url":"p",
-           "assets":[{"name":"arke-0.3.0.exe","browser_download_url":"old","size":1}]}
+           "assets":[{"name":"资源管理-0.3.0.exe","browser_download_url":"old","size":1}]}
         ]"#;
         let current = v("0.2.0");
         let setup = pick_for(json, Channel::Stable, &current, "-setup.exe").unwrap();
@@ -2291,15 +2291,15 @@ mod tests {
                 setup.sha_url.as_deref(),
                 setup.exe_name.as_str()
             ),
-            ("s", Some("ss"), "arke-0.4.0-setup.exe")
+            ("s", Some("ss"), "资源管理-0.4.0-setup.exe")
         );
         let arm = pick_for(json, Channel::Stable, &current, "-arm64-setup.exe").unwrap();
         assert_eq!(arm.exe_url, "as");
         // Releases from before the installer have none: an installed copy waits for one.
         assert!(pick_for(json, Channel::Stable, &v("0.4.0"), "-setup.exe").is_none());
-        assert!(is_setup(Path::new(r"C:\u\arke-0.4.0-setup.exe")));
-        assert!(is_setup(Path::new(r"C:\u\arke-0.4.0-arm64-setup.exe")));
-        assert!(!is_setup(Path::new(r"C:\u\arke-0.4.0.exe")));
+        assert!(is_setup(Path::new(r"C:\u\资源管理-0.4.0-setup.exe")));
+        assert!(is_setup(Path::new(r"C:\u\资源管理-0.4.0-arm64-setup.exe")));
+        assert!(!is_setup(Path::new(r"C:\u\资源管理-0.4.0.exe")));
     }
 
     #[test]
@@ -2322,28 +2322,28 @@ mod tests {
     #[test]
     fn reads_the_version_of_a_finished_download() {
         let at = |name: &str, suffix: &str| downloaded_version(name, suffix).map(|v| v.core);
-        assert_eq!(at("arke-0.4.0.exe", ".exe"), Some((0, 4, 0)));
+        assert_eq!(at("资源管理-0.4.0.exe", ".exe"), Some((0, 4, 0)));
         assert_eq!(
-            at("arke-0.4.0-rc.2-arm64-setup.exe", "-arm64-setup.exe"),
+            at("资源管理-0.4.0-rc.2-arm64-setup.exe", "-arm64-setup.exe"),
             Some((0, 4, 0))
         );
         assert_eq!(
-            downloaded_version("arke-0.4.0-rc.2.exe", ".exe").map(|v| v.channel()),
+            downloaded_version("资源管理-0.4.0-rc.2.exe", ".exe").map(|v| v.channel()),
             Some(Channel::Rc)
         );
         let linux = "-linux-x86_64.tar.gz";
         assert_eq!(
-            at("arke-0.4.0-rc.2-linux-x86_64.tar.gz", linux),
+            at("资源管理-0.4.0-rc.2-linux-x86_64.tar.gz", linux),
             Some((0, 4, 0))
         );
         // Another copy's kind of download isn't this one's.
-        assert_eq!(at("arke-0.4.0-setup.exe", ".exe"), None);
-        assert_eq!(at("arke-0.4.0-arm64.exe", ".exe"), None);
-        assert_eq!(at("arke-0.4.0.exe", "-setup.exe"), None);
-        assert_eq!(at("arke-0.4.0.part", ".exe"), None);
+        assert_eq!(at("资源管理-0.4.0-setup.exe", ".exe"), None);
+        assert_eq!(at("资源管理-0.4.0-arm64.exe", ".exe"), None);
+        assert_eq!(at("资源管理-0.4.0.exe", "-setup.exe"), None);
+        assert_eq!(at("资源管理-0.4.0.part", ".exe"), None);
         assert_eq!(at("notes.txt", ".exe"), None);
-        assert_eq!(at("arke-0.4.0-linux-aarch64.tar.gz", linux), None);
-        assert_eq!(at("arke-0.4.0-linux-x86_64.tar.gz", ".exe"), None);
+        assert_eq!(at("资源管理-0.4.0-linux-aarch64.tar.gz", linux), None);
+        assert_eq!(at("资源管理-0.4.0-linux-x86_64.tar.gz", ".exe"), None);
     }
 
     /// Each system updates from its own kind of file: Linux from the tarball for its processor.
@@ -2354,7 +2354,7 @@ mod tests {
             // As a whole name: the x64 exe's suffix is `.exe` alone, which Path reads as a hidden
             // name without an extension.
             assert_eq!(
-                Path::new(&format!("arke-0.14.0{suffix}")).extension(),
+                Path::new(&format!("资源管理-0.14.0{suffix}")).extension(),
                 Some("exe".as_ref()),
                 "{suffix}"
             );
@@ -2370,11 +2370,11 @@ mod tests {
         }
         let json = r#"[
           {"tag_name":"v0.14.0","draft":false,"body":"","html_url":"p",
-           "assets":[{"name":"arke-0.14.0.exe","browser_download_url":"x","size":1},
-                     {"name":"arke-0.14.0-linux-aarch64.tar.gz","browser_download_url":"a","size":2},
-                     {"name":"arke-0.14.0-linux-x86_64.tar.gz","browser_download_url":"t","size":3},
-                     {"name":"arke-0.14.0-linux-x86_64.tar.gz.sha256","browser_download_url":"ts"},
-                     {"name":"arke-0.14.0-linux-x86_64.deb","browser_download_url":"d","size":4}]}
+           "assets":[{"name":"资源管理-0.14.0.exe","browser_download_url":"x","size":1},
+                     {"name":"资源管理-0.14.0-linux-aarch64.tar.gz","browser_download_url":"a","size":2},
+                     {"name":"资源管理-0.14.0-linux-x86_64.tar.gz","browser_download_url":"t","size":3},
+                     {"name":"资源管理-0.14.0-linux-x86_64.tar.gz.sha256","browser_download_url":"ts"},
+                     {"name":"资源管理-0.14.0-linux-x86_64.deb","browser_download_url":"d","size":4}]}
         ]"#;
         let tarball =
             pick_for(json, Channel::Stable, &v("0.13.0"), "-linux-x86_64.tar.gz").unwrap();
@@ -2388,7 +2388,7 @@ mod tests {
         );
         // A release from before the Linux tarballs has nothing for a Linux copy.
         let windows_only = r#"[{"tag_name":"v0.14.0","draft":false,"body":"","html_url":"p",
-           "assets":[{"name":"arke-0.14.0.exe","browser_download_url":"x","size":1}]}]"#;
+           "assets":[{"name":"资源管理-0.14.0.exe","browser_download_url":"x","size":1}]}]"#;
         assert!(
             pick_for(
                 windows_only,
@@ -2398,9 +2398,9 @@ mod tests {
             )
             .is_none()
         );
-        assert!(is_tarball(Path::new("/u/arke-0.14.0-linux-x86_64.tar.gz")));
-        assert!(!is_tarball(Path::new(r"C:\u\arke-0.14.0.exe")));
-        assert!(!is_setup(Path::new("/u/arke-0.14.0-linux-x86_64.tar.gz")));
+        assert!(is_tarball(Path::new("/u/资源管理-0.14.0-linux-x86_64.tar.gz")));
+        assert!(!is_tarball(Path::new(r"C:\u\资源管理-0.14.0.exe")));
+        assert!(!is_setup(Path::new("/u/资源管理-0.14.0-linux-x86_64.tar.gz")));
     }
 
     /// A Linux copy that a distribution package put in place leaves updates to the package
@@ -2441,7 +2441,7 @@ mod tests {
         // In the Nix store: read-only, so Nix's even with no file saying so.
         assert_eq!(
             packaged_by(
-                Path::new("/nix/store/0abc-arke-0.13.0/bin/arke"),
+                Path::new("/nix/store/0abc-资源管理-0.13.0/bin/arke"),
                 None,
                 false
             ),
@@ -2534,7 +2534,7 @@ mod tests {
     fn swaps_in_the_program_of_a_release_tarball() {
         let tmp_dir = tempfile::tempdir().unwrap();
         let dir = tmp_dir.path().to_path_buf();
-        let tarball = dir.join("arke-0.14.0-linux-x86_64.tar.gz");
+        let tarball = dir.join("资源管理-0.14.0-linux-x86_64.tar.gz");
         {
             let file = std::fs::File::create(&tarball).unwrap();
             let gz = flate2::write::GzEncoder::new(file, flate2::Compression::fast());
@@ -2572,7 +2572,7 @@ mod tests {
             }
         }
         // A tarball without the program changes nothing.
-        let empty = dir.join("arke-0.15.0-linux-x86_64.tar.gz");
+        let empty = dir.join("资源管理-0.15.0-linux-x86_64.tar.gz");
         {
             let file = std::fs::File::create(&empty).unwrap();
             let gz = flate2::write::GzEncoder::new(file, flate2::Compression::fast());
@@ -2594,12 +2594,12 @@ mod tests {
     fn a_download_continues_from_a_part_file_named_after_it() {
         let dir = Path::new("/u");
         assert_eq!(
-            part_path(&dir.join("arke-0.5.0.exe")),
-            dir.join("arke-0.5.0.part")
+            part_path(&dir.join("资源管理-0.5.0.exe")),
+            dir.join("资源管理-0.5.0.part")
         );
         assert_eq!(
-            part_path(&dir.join("arke-0.5.0-linux-x86_64.tar.gz")),
-            dir.join("arke-0.5.0-linux-x86_64.part")
+            part_path(&dir.join("资源管理-0.5.0-linux-x86_64.tar.gz")),
+            dir.join("资源管理-0.5.0-linux-x86_64.part")
         );
     }
 
@@ -2610,24 +2610,24 @@ mod tests {
         let tmp_dir = tempfile::tempdir().unwrap();
         let dir = tmp_dir.path().to_path_buf();
         for name in [
-            "arke-0.3.0.exe",
-            "arke-0.4.0.exe",
-            "arke-0.5.0.exe",
-            "arke-0.6.0.exe",
-            "arke-0.6.0.exe.minisig",
-            "arke-0.5.0.exe.minisig",
-            "arke-0.7.0.part",
-            "arke-0.2.0.part",
-            "arke-0.6.0-setup.exe",
+            "资源管理-0.3.0.exe",
+            "资源管理-0.4.0.exe",
+            "资源管理-0.5.0.exe",
+            "资源管理-0.6.0.exe",
+            "资源管理-0.6.0.exe.minisig",
+            "资源管理-0.5.0.exe.minisig",
+            "资源管理-0.7.0.part",
+            "资源管理-0.2.0.part",
+            "资源管理-0.6.0-setup.exe",
             // The installer failed on these (a mark is only for a version still to come).
-            "arke-0.6.0.exe.failed",
-            "arke-0.3.0.exe.failed",
+            "资源管理-0.6.0.exe.failed",
+            "资源管理-0.3.0.exe.failed",
         ] {
             std::fs::write(dir.join(name), b"x").unwrap();
         }
         assert_eq!(failed_setups(&dir, &v("0.4.0"), ".exe"), ["0.6.0"]);
         let kept = keep_pending(&dir, &v("0.4.0"), ".exe");
-        assert_eq!(kept, Some(dir.join("arke-0.6.0.exe")));
+        assert_eq!(kept, Some(dir.join("资源管理-0.6.0.exe")));
         let mut left: Vec<String> = std::fs::read_dir(&dir)
             .unwrap()
             .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
@@ -2636,10 +2636,10 @@ mod tests {
         assert_eq!(
             left,
             [
-                "arke-0.6.0.exe",
-                "arke-0.6.0.exe.failed",
-                "arke-0.6.0.exe.minisig",
-                "arke-0.7.0.part"
+                "资源管理-0.6.0.exe",
+                "资源管理-0.6.0.exe.failed",
+                "资源管理-0.6.0.exe.minisig",
+                "资源管理-0.7.0.part"
             ]
         );
         assert_eq!(keep_pending(&dir, &v("0.7.0"), ".exe"), None, "all went in");
@@ -2647,17 +2647,17 @@ mod tests {
         // The same for Linux's tarballs.
         let linux = "-linux-x86_64.tar.gz";
         for name in [
-            "arke-0.5.0-linux-x86_64.tar.gz",
-            "arke-0.5.0-linux-x86_64.tar.gz.minisig",
-            "arke-0.3.0-linux-x86_64.tar.gz.minisig",
-            "arke-0.6.0-linux-x86_64.part",
-            "arke-0.3.0-linux-x86_64.part",
+            "资源管理-0.5.0-linux-x86_64.tar.gz",
+            "资源管理-0.5.0-linux-x86_64.tar.gz.minisig",
+            "资源管理-0.3.0-linux-x86_64.tar.gz.minisig",
+            "资源管理-0.6.0-linux-x86_64.part",
+            "资源管理-0.3.0-linux-x86_64.part",
         ] {
             std::fs::write(dir.join(name), b"x").unwrap();
         }
         assert_eq!(
             keep_pending(&dir, &v("0.4.0"), linux),
-            Some(dir.join("arke-0.5.0-linux-x86_64.tar.gz"))
+            Some(dir.join("资源管理-0.5.0-linux-x86_64.tar.gz"))
         );
         let mut left: Vec<String> = std::fs::read_dir(&dir)
             .unwrap()
@@ -2667,9 +2667,9 @@ mod tests {
         assert_eq!(
             left,
             [
-                "arke-0.5.0-linux-x86_64.tar.gz",
-                "arke-0.5.0-linux-x86_64.tar.gz.minisig",
-                "arke-0.6.0-linux-x86_64.part"
+                "资源管理-0.5.0-linux-x86_64.tar.gz",
+                "资源管理-0.5.0-linux-x86_64.tar.gz.minisig",
+                "资源管理-0.6.0-linux-x86_64.part"
             ]
         );
     }
@@ -2680,7 +2680,7 @@ mod tests {
         let tmp_dir = tempfile::tempdir().unwrap();
         let dir = tmp_dir.path().to_path_buf();
         let exe = dir.join("arke.exe");
-        let new = dir.join("arke-0.5.0.exe");
+        let new = dir.join("资源管理-0.5.0.exe");
         std::fs::write(&exe, b"old").unwrap();
         std::fs::write(&new, b"new").unwrap();
         swap_in(&new, &exe).unwrap();
@@ -2731,14 +2731,14 @@ mod tests {
     }
 
     /// A folder with the program `arke.exe` holding `program` (none for `None`), what is set aside
-    /// as `arke.exe.old` (none for `None`), and the download `arke-0.6.0.exe`.
+    /// as `arke.exe.old` (none for `None`), and the download `资源管理-0.6.0.exe`.
     fn update_folder(
         program: Option<&[u8]>,
         set_aside: Option<&[u8]>,
     ) -> (tempfile::TempDir, PathBuf, PathBuf) {
         let tmp_dir = tempfile::tempdir().unwrap();
         let exe = tmp_dir.path().join("arke.exe");
-        let new = tmp_dir.path().join("arke-0.6.0.exe");
+        let new = tmp_dir.path().join("资源管理-0.6.0.exe");
         if let Some(program) = program {
             std::fs::write(&exe, program).unwrap();
         }
@@ -2838,7 +2838,7 @@ mod tests {
         let tmp_dir = tempfile::tempdir().unwrap();
         let dir = tmp_dir.path().to_path_buf();
         let exe = dir.join("arke.exe");
-        let new = dir.join("arke-0.6.0.exe");
+        let new = dir.join("资源管理-0.6.0.exe");
         std::fs::write(&exe, b"0.5.0").unwrap();
         std::fs::write(&new, b"0.6.0").unwrap();
         // A program that runs for a while on its own, as arke.exe.old.
@@ -2891,7 +2891,7 @@ mod tests {
         };
         let gone = |file: &Path| !file.exists() && !signature_path(file).exists();
 
-        let good = signed("arke-0.9.0.exe", b"new arke", ("arke-0.9.0.exe", "0.9.0"));
+        let good = signed("资源管理-0.9.0.exe", b"new arke", ("资源管理-0.9.0.exe", "0.9.0"));
         let held = check_download_with(&good, ".exe", &verify).unwrap();
         #[cfg(windows)]
         {
@@ -2903,20 +2903,20 @@ mod tests {
         assert_eq!(std::fs::read(&good).unwrap(), b"new arke");
         drop(held);
         let setup = signed(
-            "arke-0.9.0-setup.exe",
+            "资源管理-0.9.0-setup.exe",
             b"installer",
-            ("arke-0.9.0-setup.exe", "0.9.0"),
+            ("资源管理-0.9.0-setup.exe", "0.9.0"),
         );
         assert!(check_download_with(&setup, "-setup.exe", &verify).is_ok());
         let tarball = signed(
-            "arke-0.9.0-linux-x86_64.tar.gz",
+            "资源管理-0.9.0-linux-x86_64.tar.gz",
             b"tarball",
-            ("arke-0.9.0-linux-x86_64.tar.gz", "0.9.0"),
+            ("资源管理-0.9.0-linux-x86_64.tar.gz", "0.9.0"),
         );
         assert!(check_download_with(&tarball, "-linux-x86_64.tar.gz", &verify).is_ok());
 
         // Without its signature.
-        let bare = dir.join("arke-1.0.0.exe");
+        let bare = dir.join("资源管理-1.0.0.exe");
         std::fs::write(&bare, b"x").unwrap();
         assert!(matches!(
             check_download_with(&bare, ".exe", &verify),
@@ -2928,14 +2928,14 @@ mod tests {
         assert!(check_download_with(&good, ".exe", &verify).is_err());
         assert!(gone(&good));
         // Signed, but for another version than its name says.
-        let renamed = signed("arke-2.0.0.exe", b"new arke", ("arke-0.9.0.exe", "0.9.0"));
+        let renamed = signed("资源管理-2.0.0.exe", b"new arke", ("资源管理-0.9.0.exe", "0.9.0"));
         assert!(check_download_with(&renamed, ".exe", &verify).is_err());
         assert!(gone(&renamed));
         // Not a download of this copy's kind.
         let other = signed(
-            "arke-0.9.0-arm64.exe",
+            "资源管理-0.9.0-arm64.exe",
             b"arm",
-            ("arke-0.9.0-arm64.exe", "0.9.0"),
+            ("资源管理-0.9.0-arm64.exe", "0.9.0"),
         );
         assert!(check_download_with(&other, ".exe", &verify).is_err());
     }

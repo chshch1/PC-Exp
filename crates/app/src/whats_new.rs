@@ -610,7 +610,7 @@ mod tests {
         let asset = |lang| localized_changelog_asset(lang, "0.9.0");
         assert_eq!(
             asset("zh-CN").as_deref(),
-            Some("arke-0.9.0-changelog.zh-CN.md")
+            Some("%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86-0.9.0-changelog.zh-CN.md")
         );
         assert_eq!(asset("en"), None);
     }
