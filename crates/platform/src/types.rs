@@ -1329,6 +1329,10 @@ pub struct PickRequest {
     pub patterns: String,
     /// Folder to open in (that of the current choice), or the dialog's own default.
     pub folder: Option<PathBuf>,
+    /// Pick a folder rather than a file: no file types and no "the file must exist" (Settings ›
+    /// the folder the settings go in).
+    #[serde(default)]
+    pub pick_folder: bool,
 }
 
 #[cfg(test)]

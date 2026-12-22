@@ -878,6 +878,18 @@ settings.version:
 settings.open_folder:
   en: Show settings file
   zh-CN: 打开设置文件位置
+settings.choose_folder:
+  en: "Choose folder…"
+  zh-CN: "选择文件夹…"
+settings.folder_pick_title:
+  en: "Where the settings go"
+  zh-CN: "设置放在哪个文件夹"
+settings.folder_chosen:
+  en: "read from here once 资源管理 restarts"
+  zh-CN: "重启资源管理后从这里读取设置"
+settings.folder_failed:
+  en: "Couldn't use that folder"
+  zh-CN: "这个文件夹用不了"
 settings.service:
   en: Live updates (background service)
   zh-CN: 实时更新（后台服务）

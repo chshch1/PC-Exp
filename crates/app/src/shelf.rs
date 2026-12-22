@@ -5,7 +5,7 @@
 //! - Items that no longer exist stay listed as missing until removed. Existence is rechecked on a
 //!   background thread (on activation, after file operations, when the shelf opens).
 //! - Items moved out of the shelf leave it once the move is done; copies stay.
-//! - Kept across restarts in `%APPDATA%\Arke\shelf.json`, read and written on background threads
+//! - Kept across restarts in `shelf.json` beside the settings, read and written on background threads
 //!   only (like the folder views; see `folder_views.rs` for why it isn't in `settings.json`).
 
 use std::collections::{HashMap, HashSet};
@@ -243,9 +243,9 @@ fn save(path: &Path, items: Vec<ShelfItem>) -> Result<(), ShelfError> {
     arke_core::fs::replace_file(path, &tmp, json).map_err(write_err)
 }
 
-/// `%APPDATA%\Arke\shelf.json`, next to the settings.
+/// `shelf.json` beside the settings.
 pub(crate) fn default_path() -> Option<PathBuf> {
-    crate::paths::roaming_file("shelf.json")
+    crate::paths::beside_settings("shelf.json")
 }
 
 /// The app-wide shelf, shared by every window and tab.

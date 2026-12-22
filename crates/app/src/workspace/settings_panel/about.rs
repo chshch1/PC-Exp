@@ -8,7 +8,7 @@ use gpui::{AnyElement, ClickEvent, Context, Entity, Focusable as _, Window, div,
 use rust_i18n::t;
 
 use super::rows::{card, icon_col, set, sub_row_with, switch, text_button};
-use super::{Page, SettingsEvent, SettingsPanel};
+use super::{Browse, Page, SettingsEvent, SettingsFolder, SettingsPanel};
 use crate::assets::Icon;
 use crate::text_input::{InputEvent, TextInput};
 use crate::theme;
@@ -24,12 +24,32 @@ pub(super) fn header(_: &Page<'_>, _: &mut Context<SettingsPanel>) -> AnyElement
     about_header()
 }
 
-pub(super) fn settings_file(_: &Page<'_>, cx: &mut Context<SettingsPanel>) -> AnyElement {
-    card(
-        Icon::FileExt,
-        t!("settings.settings_file"),
-        crate::settings::default_path().map(|p| Cow::Owned(p.display().to_string())),
-        text_button(
+pub(super) fn settings_file(p: &Page<'_>, cx: &mut Context<SettingsPanel>) -> AnyElement {
+    let desc = match &p.panel.settings_folder {
+        // Chosen just now: the folder the next start reads, as the files are already there.
+        Some(SettingsFolder::Moved(file)) => Some(Cow::Owned(format!(
+            "{}  ·  {}",
+            file.display(),
+            t!("settings.folder_chosen")
+        ))),
+        Some(SettingsFolder::Failed(err)) => Some(Cow::Owned(format!(
+            "{}: {err}",
+            t!("settings.folder_failed")
+        ))),
+        None => crate::settings::default_path().map(|p| Cow::Owned(p.display().to_string())),
+    };
+    let buttons = div()
+        .flex()
+        .items_center()
+        .gap(theme::s_8())
+        .child(text_button(
+            "choose-settings-folder",
+            t!("settings.choose_folder"),
+            cx.listener(|_, _: &ClickEvent, _, cx| {
+                cx.emit(SettingsEvent::Browse(Browse::SettingsFolder));
+            }),
+        ))
+        .child(text_button(
             "reveal-settings",
             t!("settings.open_folder"),
             cx.listener(|_, _: &ClickEvent, _, cx| {
@@ -37,7 +57,13 @@ pub(super) fn settings_file(_: &Page<'_>, cx: &mut Context<SettingsPanel>) -> An
                     cx.emit(SettingsEvent::Reveal(path));
                 }
             }),
-        ),
+        ))
+        .into_any_element();
+    card(
+        Icon::FileExt,
+        t!("settings.settings_file"),
+        desc,
+        buttons,
     )
 }
 

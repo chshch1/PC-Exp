@@ -261,8 +261,20 @@ pub(crate) struct SettingsPanel {
     layout_edit_focus: FocusHandle,
     layout_reset_focus: FocusHandle,
     layout_undo_focus: FocusHandle,
+    /// What "Choose folder" for the settings folder came to (About › Settings file): the folder
+    /// the next start reads the settings from, or why it couldn't be used.
+    pub(super) settings_folder: Option<SettingsFolder>,
     /// The text boxes' events, and the settings, which the page redraws for.
     _subscriptions: Vec<Subscription>,
+}
+
+/// The result of choosing where the settings go, shown under the settings file's path.
+#[derive(Clone, Debug)]
+pub(super) enum SettingsFolder {
+    /// The folder it will use from the next start, and the settings file there.
+    Moved(PathBuf),
+    /// Why it couldn't be used.
+    Failed(String),
 }
 
 /// What a Browse button picks.
@@ -271,6 +283,8 @@ pub(super) enum Browse {
     BackgroundImage,
     OpenWithProgram,
     ImportSettings,
+    /// The folder this copy keeps its settings (and the files beside them) in.
+    SettingsFolder,
 }
 
 impl Browse {
@@ -298,12 +312,21 @@ impl Browse {
                 "*.json",
                 downloads,
             ),
+            // A folder picker with no file types, opened where the settings are now.
+            Self::SettingsFolder => (
+                t!("settings.folder_pick_title"),
+                std::borrow::Cow::Borrowed(""),
+                "",
+                crate::settings::default_path()
+                    .and_then(|path| path.parent().map(PathBuf::from)),
+            ),
         };
         crate::shell::PickRequest {
             title: title.into_owned(),
             filter_name: filter_name.into_owned(),
             patterns: patterns.to_owned(),
             folder,
+            pick_folder: self == Self::SettingsFolder,
         }
     }
 }
@@ -650,7 +673,7 @@ impl Workspace {
         .detach();
     }
 
-    fn picked(&self, what: Browse, path: PathBuf, cx: &mut Context<Self>) {
+    fn picked(&mut self, what: Browse, path: PathBuf, cx: &mut Context<Self>) {
         match what {
             Browse::BackgroundImage => set(cx, |s| s.background_image = Some(path)),
             Browse::OpenWithProgram => set(cx, |s| {
@@ -660,6 +683,17 @@ impl Workspace {
             }),
             // Imported even if the page closed meanwhile; only its note then goes nowhere.
             Browse::ImportSettings => backup::import_settings(path, self.settings_view(), cx),
+            // Taken over at once (the files are copied, the pointer written); the paths this
+            // process reads stay what they were, so the page says a restart is needed.
+            Browse::SettingsFolder => {
+                self.settings_folder = Some(match crate::settings::keep_settings_in(&path) {
+                    Ok(file) => SettingsFolder::Moved(file),
+                    Err(err) => {
+                        log::warn!("settings folder {}: {err}", path.display());
+                        SettingsFolder::Failed(err)
+                    }
+                });
+            }
         }
         cx.notify();
     }
@@ -958,6 +992,7 @@ impl SettingsPanel {
             layout_edit_focus: stop_handle(cx),
             layout_reset_focus: stop_handle(cx),
             layout_undo_focus: stop_handle(cx),
+            settings_folder: None,
             _subscriptions: subscriptions,
         };
         this.sync_backdrop_thumb(cx);

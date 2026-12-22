@@ -1,7 +1,7 @@
 //! Search history: which files the user opens and which folders they visit, so "This PC" search
 //! ranks the copy they actually use first (`arke_core::frecency`, `arke_core::rank`).
 //!
-//! Local only: `%APPDATA%\Arke\search_history.json`, next to the settings but not inside them (it
+//! Local only: `search_history.json` beside the settings, not inside them (it
 //! holds this computer's paths, so it stays out of settings export and backups). At most
 //! [`arke_core::frecency::MAX_ITEMS`] items, each fading with time. Settings › Search turns it off
 //! (nothing is recorded or used) and clears it.
@@ -155,9 +155,9 @@ fn save(path: &Path, file: &StoredFile) -> Result<(), HistoryError> {
     arke_core::fs::replace_file(path, &tmp, json).map_err(write_err)
 }
 
-/// `%APPDATA%\Arke\search_history.json`, next to the settings (string work only).
+/// `search_history.json` beside the settings (string work only).
 pub(crate) fn default_path() -> Option<PathBuf> {
-    crate::paths::roaming_file("search_history.json")
+    crate::paths::beside_settings("search_history.json")
 }
 
 /// Whether `path` is worth remembering: a local or network path, not a server (SFTP, WebDAV), a

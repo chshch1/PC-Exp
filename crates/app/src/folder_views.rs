@@ -8,7 +8,7 @@
 //! it. Not its grouping: that is the folder's own, or else the default in Settings (#478). A
 //! folder set later above it reaches it the next time it opens.
 //!
-//! Stored in its own file, `%APPDATA%\Arke\folder_views.json`, next to `settings.json` rather than
+//! Stored in its own file, `folder_views.json` beside `settings.json`, rather than
 //! inside it:
 //! - it can hold up to [`MAX_FOLDERS`] entries; inside `settings.json` they would bury the settings a
 //!   person might want to read or edit by hand;
@@ -39,7 +39,7 @@ pub(crate) const MAX_FOLDERS: usize = 1000;
 /// A burst of changes (clicking through sort columns) becomes one write.
 const SAVE_DELAY: Duration = Duration::from_millis(500);
 /// How long startup waits for the file (read in the background, usually 1–2 ms), so the first
-/// window already opens its folder the remembered way. A slow `%APPDATA%` doesn't hold up the
+/// window already opens its folder the remembered way. A slow disk doesn't hold up the
 /// window: the views are applied once they arrive.
 const STARTUP_WAIT: Duration = Duration::from_millis(60);
 /// Written into the file so a later format can tell old files apart.
@@ -568,9 +568,9 @@ fn save(path: &Path, file: &StoredFile) -> Result<(), FolderViewsError> {
     arke_core::fs::replace_file(path, &tmp, json).map_err(write_err)
 }
 
-/// `%APPDATA%\Arke\folder_views.json`, next to the settings (string work only).
+/// `folder_views.json` beside the settings (string work only).
 pub(crate) fn default_path() -> Option<PathBuf> {
-    crate::paths::roaming_file("folder_views.json")
+    crate::paths::beside_settings("folder_views.json")
 }
 
 /// The app-wide memory. Tabs look up and record through it; it saves itself.

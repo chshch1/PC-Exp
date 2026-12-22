@@ -2256,35 +2256,90 @@ pub(crate) fn default_path() -> Option<PathBuf> {
     crate::paths::settings_file()
 }
 
-/// Copies the roaming folder's `settings.json` to this copy's own place (beside the exe by
-/// default) the first time it looks there, so a copy that moves to another folder starts with the
-/// settings the user had. A copy, not a move: the roaming one, and another copy of the program,
-/// keep theirs. Runs before anything reads the settings.
+/// The files this copy of Arke keeps beside `settings.json` (`paths::beside_settings`): the folder
+/// views, the saved workspaces, the shelf, the search history and the SFTP host keys. They follow
+/// the settings, so taking the settings over takes them over too.
+const BESIDE_SETTINGS: [&str; 5] = [
+    "folder_views.json",
+    "workspaces.json",
+    "shelf.json",
+    "search_history.json",
+    "known_hosts",
+];
+
+/// Copies what the roaming folder holds of this copy's own files to the folder it keeps them in now
+/// (beside the exe by default) the first time it looks there, so a copy that moves to another
+/// folder starts with the settings, the folder views, the workspaces, the shelf and the host keys
+/// the user had. A copy, not a move: the roaming ones, and another copy of the program, keep
+/// theirs. A file only when the target lacks it, so nothing newer is overwritten. Runs before
+/// anything reads them.
 pub(crate) fn adopt_existing_file() {
     let Some(target) = default_path() else { return };
-    if target.is_file() {
-        return;
-    }
-    let Some(old) = crate::paths::roaming_file("settings.json") else {
+    let Some(dir) = target.parent().map(Path::to_path_buf) else {
         return;
     };
-    if old == target || !old.is_file() {
+    let Some(old_settings) = crate::paths::roaming_file("settings.json") else {
+        return;
+    };
+    let Some(old_dir) = old_settings.parent().map(Path::to_path_buf) else {
+        return;
+    };
+    if old_dir == dir {
         return;
     }
-    if let Some(dir) = target.parent() {
-        if let Err(err) = std::fs::create_dir_all(dir) {
-            log::warn!("settings folder {}: {err}", dir.display());
-            return;
+    if let Err(err) = std::fs::create_dir_all(&dir) {
+        log::warn!("settings folder {}: {err}", dir.display());
+        return;
+    }
+    adopt_one(&old_settings, &target);
+    for name in BESIDE_SETTINGS {
+        adopt_one(&old_dir.join(name), &dir.join(name));
+    }
+}
+
+/// Copies `from` to `to` when `to` is missing, logging how it went: one file of a copy moving to
+/// another folder.
+fn adopt_one(from: &Path, to: &Path) {
+    if from == to || to.is_file() || !from.is_file() {
+        return;
+    }
+    match std::fs::copy(from, to) {
+        Ok(_) => log::info!("taken over from {} to {}", from.display(), to.display()),
+        Err(err) => log::warn!("copying {} to {}: {err}", from.display(), to.display()),
+    }
+}
+
+/// Points this copy of Arke at `dir` for everything it keeps: copies the settings and the files
+/// beside them there, then writes `settings-location.txt` beside the exe, so the next start reads
+/// them from `dir`. The paths this process found at start-up stay (they are read once), which is
+/// why Settings says a restart is needed. Returns the settings file the next start reads.
+pub(crate) fn keep_settings_in(dir: &Path) -> Result<PathBuf, String> {
+    let Some(current) = default_path() else {
+        return Err("no settings file".into());
+    };
+    let exe_dir = std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(Path::to_path_buf))
+        .ok_or_else(|| "no program folder".to_string())?;
+    std::fs::create_dir_all(dir).map_err(|err| err.to_string())?;
+    let target = dir.join("settings.json");
+    if current != target
+        && let Some(from_dir) = current.parent()
+    {
+        for name in std::iter::once("settings.json").chain(BESIDE_SETTINGS) {
+            let from = from_dir.join(name);
+            let to = dir.join(name);
+            if from.is_file() && !to.is_file() {
+                std::fs::copy(&from, &to).map_err(|err| format!("{name}: {err}"))?;
+            }
         }
     }
-    match std::fs::copy(&old, &target) {
-        Ok(_) => log::info!(
-            "settings taken over from {} to {}",
-            old.display(),
-            target.display()
-        ),
-        Err(err) => log::warn!("copying settings to {}: {err}", target.display()),
-    }
+    std::fs::write(
+        exe_dir.join(crate::paths::SETTINGS_POINTER),
+        format!("{}\n", dir.display()),
+    )
+    .map_err(|err| err.to_string())?;
+    Ok(target)
 }
 
 /// Turns "Open folders in Arke" off in the settings file (for `--restore-explorer`, which runs

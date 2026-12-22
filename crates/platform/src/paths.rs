@@ -187,6 +187,15 @@ pub fn roaming_file(name: &str) -> Option<PathBuf> {
     roaming_dir().map(|dir| dir.join(name))
 }
 
+/// `<name>` beside `settings.json`: `folder_views.json`, `workspaces.json`, `shelf.json`,
+/// `search_history.json` and `known_hosts` follow the settings into whichever folder holds them
+/// (this fork's is the exe's own), so one folder holds everything a copy of Arke keeps, and
+/// `settings-location.txt` (or `ARKE_SETTINGS_FILE`) moves all of it at once.
+pub fn beside_settings(name: &str) -> Option<PathBuf> {
+    let file = settings_file()?;
+    Some(file.parent()?.join(name))
+}
+
 /// `<name>` in the local folder.
 pub(crate) fn local_file(name: &str) -> Option<PathBuf> {
     local_dir().map(|dir| dir.join(name))
@@ -286,7 +295,7 @@ fn takes_files(dir: &Path) -> bool {
 
 /// `known_hosts` in the roaming folder: the SFTP host keys the user trusted.
 pub fn known_hosts_file() -> Option<PathBuf> {
-    roaming_file("known_hosts")
+    beside_settings("known_hosts")
 }
 
 /// `arke.log` in the local folder.
