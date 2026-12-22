@@ -1150,7 +1150,7 @@ fn icon_buttons_have_room_for_their_labels(cx: &mut TestAppContext) {
         cx.run_until_parked();
     }
 
-    rust_i18n::set_locale("zh-TW");
+    rust_i18n::set_locale("zh-CN");
     right_click(&view, cx, Some(1));
     let (popup, _) = level_popup(&view, cx, 0).expect("the menu has a window");
     let mut popup_cx = VisualTestContext::from_window(popup, &cx.cx);
@@ -1174,7 +1174,7 @@ fn icon_buttons_show_their_key_beside_the_icon_only_with_the_underlines(cx: &mut
     let shell = Arc::new(FakeShell::default());
     let (view, cx) = setup(cx, fs, Arc::clone(&shell), r"C:\m");
     wait_until(cx, &view, "load", loaded(r"C:\m"));
-    rust_i18n::set_locale("zh-TW");
+    rust_i18n::set_locale("zh-CN");
     let labels: Vec<String> = ["menu.cut", "menu.copy", "menu.rename", "menu.delete"]
         .iter()
         .map(|key| t!(*key).to_string())

@@ -820,11 +820,9 @@ fn the_sort_flyout_lines_up(cx: &mut TestAppContext) {
     cx.simulate_resize(gpui::size(px(1800.), px(1600.)));
     click(cx, "sort-options");
     assert!(is_open(&view, cx));
-    let runs = arke_lang::codes().map(|locale| (locale, 100)).chain([
-        ("en", 80),
-        ("de", 150),
-        ("ja", 150),
-    ]);
+    let runs = arke_lang::codes()
+        .map(|locale| (locale, 100))
+        .chain([("en", 80), ("zh-CN", 150), ("zh-CN", 80)]);
     let mut wrong = Vec::new();
     for (locale, scale) in runs {
         rust_i18n::set_locale(locale);

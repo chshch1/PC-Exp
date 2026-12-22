@@ -3,7 +3,7 @@
 //! Windows 11 23H2 added it for Explorer's RAR / 7z / tar.xz support, and it exports the normal
 //! libarchive C API by name. Using it in-process instead of `tar.exe` matters for names:
 //! `archive_entry_pathname_w` returns UTF-16, while tar.exe's front end goes through the ANSI code
-//! page (a zh-TW system can't extract Simplified Chinese or Korean names with it).
+//! page (a Traditional Chinese system can't extract Simplified Chinese or Korean names with it).
 //!
 //! Only the reading side is used, and entries are written by the shared code in `archive.rs`, so
 //! libarchive never touches the destination. Compression filters are enabled one by one instead

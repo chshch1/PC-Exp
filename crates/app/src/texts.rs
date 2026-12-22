@@ -20,7 +20,7 @@ const KEYS: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/keys.z"));
 /// What stands for a text a language doesn't have.
 const NONE: &str = "\u{1}";
 
-/// The languages Arke has texts in (`en`, `zh-TW`...): those of `locales/*.yml`, which are the
+/// The languages Arke has texts in (`en`, `zh-CN`): those of `locales/*.yml`, which are the
 /// languages of `arke_lang` (a test checks it).
 #[cfg_attr(
     not(target_os = "linux"),

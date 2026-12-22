@@ -1030,10 +1030,10 @@ fn the_folded_toggles_take_access_keys(cx: &mut TestAppContext) {
     );
     assert!(right.update(cx, |v, _| v.pane.synced), "synchronized");
 
-    rust_i18n::set_locale("zh-TW");
+    rust_i18n::set_locale("zh-CN");
     let (sync, compare) = menu(cx);
-    assert_eq!(sync, Some(('N', "同步瀏覽(N)".to_owned())));
-    assert_eq!(compare, Some(('M', "比較資料夾(M)".to_owned())));
+    assert_eq!(sync, Some(('N', "同步浏览(N)".to_owned())));
+    assert_eq!(compare, Some(('M', "比较文件夹(M)".to_owned())));
     cx.simulate_keystrokes("m");
     settle(cx);
     rust_i18n::set_locale("en");
@@ -1556,12 +1556,6 @@ fn the_search_placeholder_follows_the_scope(cx: &mut TestAppContext) {
             v.filter_placeholder(locale, false, cx)
         })
     };
-    assert_eq!(in_zh(cx, Scope::Here, "zh-TW"), "搜尋「reports」（Ctrl+F）");
-    assert_eq!(
-        in_zh(cx, Scope::Subfolders, "zh-TW"),
-        "搜尋「reports」的子資料夾"
-    );
-    assert_eq!(in_zh(cx, Scope::Computer, "zh-TW"), "搜尋整台電腦");
     assert_eq!(in_zh(cx, Scope::Here, "zh-CN"), "搜索“reports”（Ctrl+F）");
     assert_eq!(in_zh(cx, Scope::Computer, "zh-CN"), "搜索整台电脑");
 }

@@ -194,14 +194,7 @@ fn settings_rows_keep_their_titles_in_a_narrow_window(cx: &mut TestAppContext) {
     cx.dispatch_action(crate::workspace::OpenSettings);
     cx.run_until_parked();
     let mut wrong = Vec::new();
-    for (locale, scale) in [
-        ("en", 100),
-        ("de", 100),
-        ("pl", 100),
-        ("vi", 100),
-        ("th", 100),
-        ("de", 150),
-    ] {
+    for (locale, scale) in [("en", 100), ("zh-CN", 100), ("zh-CN", 150)] {
         rust_i18n::set_locale(locale);
         crate::theme::set_scale(scale);
         // As narrow as the window goes at that scale, and tall enough for a whole page.
@@ -292,10 +285,6 @@ fn a_dropdown_narrows_with_its_row(cx: &mut TestAppContext) {
 fn takeover_setting_mentions_show_in_folder() {
     for (locale, phrase) in [
         ("en", "Show in folder"),
-        (
-            "zh-TW",
-            "\u{5728}\u{8CC7}\u{6599}\u{593E}\u{4E2D}\u{986F}\u{793A}",
-        ),
         (
             "zh-CN",
             "\u{5728}\u{6587}\u{4EF6}\u{5939}\u{4E2D}\u{663E}\u{793A}",

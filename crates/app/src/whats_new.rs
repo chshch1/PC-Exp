@@ -1,7 +1,7 @@
 //! What's new: which release notes to show, and when.
 //!
-//! The notes come from the changelogs built into the exe (`CHANGELOG.md`, `.zh-TW.md`,
-//! `.zh-CN.md`), in the UI language, so the page works offline and matches this build exactly. An
+//! The notes come from the changelogs built into the exe (`CHANGELOG.md`, `.zh-CN.md`), in the UI
+//! language, so the page works offline and matches this build exactly. An
 //! RC or nightly build also carries its pending changesets (`build.rs`), since its changes aren't in
 //! the changelogs yet.
 //!
@@ -26,14 +26,10 @@ pub(crate) use notes::{Block, Highlight, Release};
 use crate::build_info::{self, Channel};
 
 /// The changelogs by language, packed (`texts.rs`).
-const CHANGELOGS: [(&str, &[u8]); 3] = [
+const CHANGELOGS: [(&str, &[u8]); 2] = [
     (
         "en",
         include_bytes!(concat!(env!("OUT_DIR"), "/CHANGELOG.md.z")),
-    ),
-    (
-        "zh-TW",
-        include_bytes!(concat!(env!("OUT_DIR"), "/CHANGELOG.zh-TW.md.z")),
     ),
     (
         "zh-CN",
@@ -117,7 +113,6 @@ pub(crate) fn set_changelog_for_test(md: Option<&str>) {
 /// Language of the notes for the current UI language.
 pub(crate) fn notes_lang() -> &'static str {
     match rust_i18n::locale().as_ref() {
-        "zh-TW" => "zh-TW",
         "zh-CN" => "zh-CN",
         _ => "en",
     }
@@ -481,15 +476,15 @@ mod tests {
 
     #[test]
     fn an_rc_carries_its_pending_changesets_in_the_ui_language() {
-        let pending = "---\ndefault: minor\n---\n\nA feature\n\n<!-- zh-TW -->\n新功能一\n\n<!-- zh-CN -->\n新功能一\n\u{0a}\u{1e}\n---\ndefault: patch\n---\n\nA fix\n";
-        let r = pending_release(pending, "0.4.0-rc.1", "zh-TW").unwrap();
+        let pending = "---\ndefault: minor\n---\n\nA feature\n\n<!-- zh-CN -->\n新功能一\n\u{0a}\u{1e}\n---\ndefault: patch\n---\n\nA fix\n";
+        let r = pending_release(pending, "0.4.0-rc.1", "zh-CN").unwrap();
         assert_eq!(r.version, "0.4.0-rc.1");
         assert_eq!(
             r.blocks,
             [
                 Block::Heading("新功能".into()),
                 Block::Item("新功能一".into()),
-                Block::Heading("修正".into()),
+                Block::Heading("修复".into()),
                 // Not translated: English rather than nothing.
                 Block::Item("A fix".into()),
             ]
@@ -582,7 +577,7 @@ mod tests {
         );
     }
 
-    const ZH: &str = "# 變更記錄\n\n## 0.7.1 (2026-11-20)\n\n### 修正\n\n- 修好圖示\n\n## 0.7.0 (2026-11-10)\n\n### 新功能\n\n- 首頁\n";
+    const ZH: &str = "# 更新日志\n\n## 0.7.1 (2026-11-20)\n\n### 修复\n\n- 修好图标\n\n## 0.7.0 (2026-11-10)\n\n### 新功能\n\n- 首页\n";
 
     #[test]
     fn the_new_versions_notes_come_from_the_localized_changelog() {
@@ -591,8 +586,8 @@ mod tests {
         assert_eq!(
             r.blocks,
             [
-                Block::Heading("修正".into()),
-                Block::Item("修好圖示".into())
+                Block::Heading("修复".into()),
+                Block::Item("修好图标".into())
             ]
         );
     }
@@ -612,10 +607,6 @@ mod tests {
     #[test]
     fn the_changelog_comes_from_the_release_only_for_translated_languages() {
         let asset = |lang| localized_changelog_asset(lang, "0.9.0");
-        assert_eq!(
-            asset("zh-TW").as_deref(),
-            Some("arke-0.9.0-changelog.zh-TW.md")
-        );
         assert_eq!(
             asset("zh-CN").as_deref(),
             Some("arke-0.9.0-changelog.zh-CN.md")

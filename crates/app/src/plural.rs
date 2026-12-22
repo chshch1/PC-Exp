@@ -46,9 +46,9 @@ mod tests {
         assert_eq!(en(2), "Extracted 2 files");
         assert_eq!(en(0), "Extracted 0 files");
         assert_eq!(en(1234), "Extracted 1,234 files");
-        let zh = |n: usize| tn!("extract.done", n, locale = "zh-TW").into_owned();
-        assert_eq!(zh(1), "已解壓縮 1 個檔案");
-        assert_eq!(zh(3), "已解壓縮 3 個檔案");
+        let zh = |n: usize| tn!("extract.done", n, locale = "zh-CN").into_owned();
+        assert_eq!(zh(1), "已解压 1 个文件");
+        assert_eq!(zh(3), "已解压 3 个文件");
         // Extra arguments are passed through.
         let compressed = tn!("compress.done", 1, name = "a.zip", locale = "en");
         assert_eq!(compressed, "Compressed 1 file into “a.zip”");

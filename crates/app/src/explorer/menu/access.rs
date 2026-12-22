@@ -234,16 +234,8 @@ mod access_tests {
     use super::*;
 
     /// No key for these: every letter of their words was taken by something they share a menu
-    /// with.
-    const NO_KEY: [(&str, &str); 7] = [
-        ("fr", "fav_file_remove"),
-        ("es", "copy_rel"),
-        ("es", "link"),
-        ("es", "keep"),
-        ("es", "free"),
-        ("es", "compare"),
-        ("pt-BR", "compare"),
-    ];
+    /// with. English and Simplified Chinese have a key for every row they show.
+    const NO_KEY: [(&str, &str); 0] = [];
 
     /// The own items each menu can show at once, by their `access.*` key. An item that never shows
     /// with another (a folder's "Add to favorites" and "Remove from favorites") is in its own
@@ -482,12 +474,7 @@ mod access_tests {
 
     /// On Linux, "Show in File Manager" in the languages where a row of the file menus has every
     /// letter of it: File Explorer's X, after the text (`access.reveal_linux`).
-    const LINUX_AFTER_THE_TEXT: [(&str, &str); 4] = [
-        ("en", "reveal"),
-        ("de", "reveal"),
-        ("fr", "reveal"),
-        ("it", "reveal"),
-    ];
+    const LINUX_AFTER_THE_TEXT: [(&str, &str); 1] = [("en", "reveal")];
 
     #[test]
     fn no_two_items_of_a_menu_share_an_access_key() {
@@ -589,7 +576,7 @@ mod access_tests {
         ];
         // Not every language: these are the ones compared with File Explorer's menu; the letters
         // of the others were chosen by hand to fit their words.
-        for locale in ["en", "zh-TW", "zh-CN"] {
+        for locale in ["en", "zh-CN"] {
             for (name, letter_wanted) in want {
                 // On Linux the row naming the desktop's file manager takes a letter of that
                 // (`access_key`).

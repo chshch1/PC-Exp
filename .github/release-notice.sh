@@ -50,17 +50,17 @@ fi
 notes="$(mktemp -d)"
 trap 'rm -rf "$notes"' EXIT
 raw() { gh api -H "Accept: application/vnd.github.raw" "repos/$GH_REPO/contents/$1?ref=$TAG"; }
-for lang in en zh-TW zh-CN; do
+for lang in en zh-CN; do
   file=CHANGELOG.md
   [ "$lang" = en ] || file="CHANGELOG.$lang.md"
   { raw "$file" 2>/dev/null || true; } | tr -d '\r' |
     awk -v v="$version" '/^## /{f = ($2 == v); h = 0}
-      /^### /{h = ($2 == "Highlights" || $2 == "重點" || $2 == "重点")}
+      /^### /{h = ($2 == "Highlights" || $2 == "重点")}
       f && !h && /^- /' >"$notes/$lang"
 done
 if [ ! -s "$notes/en" ]; then
   # An RC: the changelog doesn't have this version yet; its notes are still the changesets, each an
-  # English paragraph followed by "<!-- zh-TW -->" and "<!-- zh-CN -->" ones.
+  # English paragraph followed by its "<!-- zh-CN -->" one.
   changesets="$(gh api "repos/$GH_REPO/contents/.changeset?ref=$TAG" \
     --jq '.[] | select(.name | endswith(".md")) | select(.name != "README.md") | .name' 2>/dev/null || true)"
   for name in $changesets; do
@@ -69,10 +69,10 @@ if [ ! -s "$notes/en" ]; then
       local $/;
       my $s = <STDIN> // "";
       $s =~ s/\A---\n.*?\n---\n//s;
-      my @parts = split /^<!--\s*(zh-TW|zh-CN)\s*-->\s*$/m, $s;
+      my @parts = split /^<!--\s*(zh-CN)\s*-->\s*$/m, $s;
       my %by = (en => shift @parts);
       while (@parts) { my $lang = shift @parts; $by{$lang} = shift @parts; }
-      for my $lang (qw(en zh-TW zh-CN)) {
+      for my $lang (qw(en zh-CN)) {
         my @lines = grep { /\S/ } split /\n/, ($by{$lang} // "");
         # A highlight starts with its card title ("# Title"): the notes are the text alone.
         shift @lines if @lines && $lines[0] =~ /^#\s/;
@@ -95,7 +95,7 @@ lines_for() {
 }
 export ISSUE
 
-# Which language to quote for an issue body (stdin): "<en|zh-TW|zh-CN|both> <rule> <why>".
+# Which language to quote for an issue body (stdin): "<en|zh-CN|both> <rule> <why>".
 # (a) Arke's report has a Locale line; (b) the text the reporter wrote, without the template's
 # headings, the version fields and the log, is Chinese/Japanese/Korean or English; (c) neither, or
 # both about as much.
@@ -106,7 +106,7 @@ pick_language() {
     $b =~ s/\r//g;
     if ($b =~ /^\s*-\s*Locale:\s*(\S+)/m) {
       my $l = $1;
-      my $lang = $l =~ /^zh[-_](TW|HK|MO|Hant)/i ? "zh-TW" : $l =~ /^zh/i ? "zh-CN" : "en";
+      my $lang = $l =~ /^zh/i ? "zh-CN" : "en";
       print "$lang a Locale $l\n";
       exit;
     }

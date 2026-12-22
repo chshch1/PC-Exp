@@ -1,4 +1,4 @@
-//! arke-notes: release notes in English, Traditional and Simplified Chinese, the changeset format
+//! arke-notes: release notes in English and Simplified Chinese, the changeset format
 //! and the `CHANGELOG*.md` files. Shared by xtask (which writes them) and Arke's What's new page
 //! (`crates/app/src/whats_new.rs`, which reads them), so both agree on the format.
 //!
@@ -10,9 +10,6 @@
 //! ---
 //!
 //! Tabs can be reordered by dragging
-//!
-//! <!-- zh-TW -->
-//! 分頁可以拖曳排序
 //!
 //! <!-- zh-CN -->
 //! 标签页可以拖动排序
@@ -29,7 +26,7 @@ use std::fmt::Write as _;
 /// Languages of the notes. English is the source and the fallback. Not the interface's languages
 /// (`arke_lang::LANGS`): a language added there needs no release notes of its own, and a test of
 /// `cargo xtask i18n` checks that each of these is one of those.
-pub const LANGS: [&str; 3] = ["en", "zh-TW", "zh-CN"];
+pub const LANGS: [&str; 2] = ["en", "zh-CN"];
 
 /// How big a change is, as in semver.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -65,12 +62,10 @@ impl Bump {
     /// Changelog heading for this kind of change.
     pub fn heading(self, lang: &str) -> &'static str {
         match (self, lang) {
-            (Self::Major, "zh-TW") => "重大變更",
             (Self::Major, "zh-CN") => "重大变更",
             (Self::Major, _) => "Breaking changes",
-            (Self::Minor, "zh-TW" | "zh-CN") => "新功能",
+            (Self::Minor, "zh-CN") => "新功能",
             (Self::Minor, _) => "Features",
-            (Self::Patch, "zh-TW") => "修正",
             (Self::Patch, "zh-CN") => "修复",
             (Self::Patch, _) => "Fixes",
         }
@@ -213,7 +208,7 @@ impl ChangeText {
     }
 }
 
-/// `<!-- zh-TW -->` starts the Traditional Chinese text.
+/// `<!-- zh-CN -->` starts the Simplified Chinese text.
 fn marker(line: &str) -> Option<&'static str> {
     let inner = line
         .trim()
@@ -226,7 +221,6 @@ fn marker(line: &str) -> Option<&'static str> {
 /// File name of the changelog in `lang`.
 pub fn changelog_file(lang: &str) -> &'static str {
     match lang {
-        "zh-TW" => "CHANGELOG.zh-TW.md",
         "zh-CN" => "CHANGELOG.zh-CN.md",
         _ => "CHANGELOG.md",
     }
@@ -235,9 +229,6 @@ pub fn changelog_file(lang: &str) -> &'static str {
 /// What a new changelog in `lang` starts with.
 pub fn changelog_header(lang: &str) -> &'static str {
     match lang {
-        "zh-TW" => {
-            "# 更新紀錄\n\n由 `cargo xtask version` 從 `.changeset/` 的檔案產生；英文版是 [CHANGELOG.md](CHANGELOG.md)。\n\n"
-        }
         "zh-CN" => {
             "# 更新日志\n\n由 `cargo xtask version` 根据 `.changeset/` 中的文件生成；英文版是 [CHANGELOG.md](CHANGELOG.md)。\n\n"
         }
@@ -250,7 +241,6 @@ pub fn changelog_header(lang: &str) -> &'static str {
 /// The heading of a version's highlights in `lang`.
 pub fn highlights_heading(lang: &str) -> &'static str {
     match lang {
-        "zh-TW" => "重點",
         "zh-CN" => "重点",
         _ => "Highlights",
     }
@@ -267,7 +257,7 @@ pub fn is_highlights_heading(heading: &str) -> bool {
 /// What goes between a highlight's title and its text in `lang`.
 fn title_separator(lang: &str) -> &'static str {
     match lang {
-        "zh-TW" | "zh-CN" => "：",
+        "zh-CN" => "：",
         _ => ": ",
     }
 }
@@ -588,22 +578,14 @@ mod tests {
 
     #[test]
     fn changesets_carry_translations_and_fall_back_to_english() {
-        let file = ChangeText::to_file(
-            Bump::Patch,
-            &[
-                ("en", "Fixed it"),
-                ("zh-TW", "修好了"),
-                ("zh-CN", "修好了 "),
-            ],
-        );
+        let file = ChangeText::to_file(Bump::Patch, &[("en", "Fixed it"), ("zh-CN", "修好了 ")]);
         let c = ChangeText::parse(&file).unwrap();
         assert_eq!(c.bump, Bump::Patch);
         assert_eq!(c.text("en"), "Fixed it");
-        assert_eq!(c.text("zh-TW"), "修好了");
         assert_eq!(c.text("zh-CN"), "修好了");
         let only_en = ChangeText::parse("---\ndefault: patch\n---\n\nFixed it\n").unwrap();
-        assert!(!only_en.has("zh-TW"));
-        assert_eq!(only_en.text("zh-TW"), "Fixed it");
+        assert!(!only_en.has("zh-CN"));
+        assert_eq!(only_en.text("zh-CN"), "Fixed it");
         // An empty translation block counts as missing.
         let empty = ChangeText::parse("---\ndefault: patch\n---\nA\n\n<!-- zh-CN -->\n\n").unwrap();
         assert!(!empty.has("zh-CN"));
@@ -611,16 +593,15 @@ mod tests {
 
     #[test]
     fn sections_are_grouped_and_localized() {
-        let fix =
-            ChangeText::parse("---\ndefault: patch\n---\nA fix\n<!-- zh-TW -->\n修正一項").unwrap();
+        let fix = ChangeText::parse("---\ndefault: patch\n---\nA fix\n<!-- zh-CN -->\n修复一项").unwrap();
         let feat = ChangeText::parse("---\ndefault: minor\n---\nA feature").unwrap();
         assert_eq!(
             section(&[&fix, &feat], "en"),
             "### Features\n\n- A feature\n\n### Fixes\n\n- A fix"
         );
         assert_eq!(
-            section(&[&fix, &feat], "zh-TW"),
-            "### 新功能\n\n- A feature\n\n### 修正\n\n- 修正一項"
+            section(&[&fix, &feat], "zh-CN"),
+            "### 新功能\n\n- A feature\n\n### 修复\n\n- 修复一项"
         );
     }
 
@@ -682,7 +663,7 @@ mod tests {
         assert_eq!(triple("x.y.z"), None);
     }
 
-    const HIGHLIGHTED: &str = "---\ndefault: minor\nhighlight: 2\nmedia: top-layout # beside it\n---\n\n# Top layouts\nChoose how the top of the window looks (#388)\n\n<!-- zh-TW -->\n# 三種頂部版面\n視窗頂部可以選三種排法 (#388)\n\n<!-- zh-CN -->\n# 三种顶部布局\n窗口顶部可以选三种排法 (#388)\n";
+    const HIGHLIGHTED: &str = "---\ndefault: minor\nhighlight: 2\nmedia: top-layout # beside it\n---\n\n# Top layouts\nChoose how the top of the window looks (#388)\n\n<!-- zh-CN -->\n# 三种顶部布局\n窗口顶部可以选三种排法 (#388)\n";
 
     #[test]
     fn highlight_keys_never_bump_the_version() {
@@ -711,7 +692,7 @@ mod tests {
     fn card_titles_are_the_cards_only() {
         let c = ChangeText::parse(HIGHLIGHTED).unwrap();
         assert_eq!(c.title("en"), Some("Top layouts"));
-        assert_eq!(c.title("zh-TW"), Some("三種頂部版面"));
+        assert_eq!(c.title("zh-CN"), Some("三种顶部布局"));
         assert_eq!(
             c.text("en"),
             "Choose how the top of the window looks (#388)"
@@ -719,11 +700,11 @@ mod tests {
         assert_eq!(c.text("zh-CN"), "窗口顶部可以选三种排法 (#388)");
         assert!(c.has_title("zh-CN"));
         let untitled = ChangeText::parse(
-            "---\ndefault: minor\nhighlight: 1\n---\nA thing\n<!-- zh-TW -->\n# 標題\n一件事\n",
+            "---\ndefault: minor\nhighlight: 1\n---\nA thing\n<!-- zh-CN -->\n# 标题\n一件事\n",
         )
         .unwrap();
-        assert!(!untitled.has_title("en") && untitled.has_title("zh-TW"));
-        assert_eq!(untitled.text("zh-TW"), "一件事");
+        assert!(!untitled.has_title("en") && untitled.has_title("zh-CN"));
+        assert_eq!(untitled.text("zh-CN"), "一件事");
         assert_eq!(
             untitled.title("zh-CN"),
             None,
@@ -762,7 +743,7 @@ mod tests {
     #[test]
     fn highlights_lead_the_section_and_stay_in_their_group() {
         let first = ChangeText::parse(
-            "---\ndefault: minor\nhighlight: 1\n---\n# Cards\nWhat's new has cards\nwrapped\n<!-- zh-TW -->\n# 卡片\n新功能頁有卡片\n",
+            "---\ndefault: minor\nhighlight: 1\n---\n# Cards\nWhat's new has cards\nwrapped\n<!-- zh-CN -->\n# 卡片\n新功能页有卡片\n",
         )
         .unwrap();
         let second = ChangeText::parse(HIGHLIGHTED).unwrap();
@@ -771,8 +752,8 @@ mod tests {
             section(&[&fix, &second, &first], "en"),
             "### Highlights\n\n- **Cards**: What's new has cards\n  wrapped\n- **Top layouts**: Choose how the top of the window looks (#388) <!-- media: top-layout -->\n\n### Features\n\n- Choose how the top of the window looks (#388)\n- What's new has cards\n  wrapped\n\n### Fixes\n\n- A fix"
         );
-        assert!(section(&[&second], "zh-TW").starts_with(
-            "### 重點\n\n- **三種頂部版面**：視窗頂部可以選三種排法 (#388) <!-- media: top-layout -->\n"
+        assert!(section(&[&second], "zh-CN").starts_with(
+            "### 重点\n\n- **三种顶部布局**：窗口顶部可以选三种排法 (#388) <!-- media: top-layout -->\n"
         ));
         assert!(!section(&[&fix], "en").contains("Highlights"));
     }

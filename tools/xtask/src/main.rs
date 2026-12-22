@@ -1,7 +1,7 @@
 //! Arke release tool: `cargo xtask <command>`.
 //!
 //! ```text
-//! cargo xtask change <patch|minor|major> <text> --zh-TW <text> --zh-CN <text>
+//! cargo xtask change <patch|minor|major> <text> --zh-CN <text>
 //!                    [--highlight <1-4> [--media <name>]]
 //!                                                 record a change (.changeset/*.md, knope format,
 //!                                                 with the translations; see crates/notes); a
@@ -11,7 +11,7 @@
 //! cargo xtask status                              next version, pending changes, and what the
 //!                                                 highlights still lack
 //! cargo xtask version                             bump version from changesets, write the three
-//!                                                 changelogs (CHANGELOG.md, .zh-TW.md, .zh-CN.md)
+//!                                                 changelogs (CHANGELOG.md, .zh-CN.md)
 //!                                                 and move the highlights' pictures into
 //!                                                 crates/app/assets/whats_new
 //! cargo xtask release-version <stable|rc|nightly> [--number N]
@@ -551,8 +551,8 @@ fn section(changes: &[Change], lang: &str) -> String {
 }
 
 fn cmd_change(args: &[String]) -> Result<()> {
-    const USAGE: &str = "usage: cargo xtask change <patch|minor|major> <summary> --zh-TW <text> \
-                         --zh-CN <text> [--highlight <1-4> [--media <name>]]";
+    const USAGE: &str = "usage: cargo xtask change <patch|minor|major> <summary> --zh-CN <text> \
+                         [--highlight <1-4> [--media <name>]]";
     let bump = args.first().and_then(|b| Bump::parse(b)).context(USAGE)?;
     // English words until the first --lang option; each option takes the next argument.
     let mut english = Vec::new();
@@ -701,8 +701,8 @@ fn cmd_version() -> Result<()> {
     let missing = untranslated(&changes);
     ensure!(
         missing.is_empty(),
-        "every changeset needs its zh-TW and zh-CN text (Arke shows the notes in the user's \
-         language); missing:\n  {}",
+        "every changeset needs its zh-CN text (Arke shows the notes in the user's language); \
+         missing:\n  {}",
         missing.join("\n  ")
     );
     let (problems, _) = highlight_report(&root(), &changes, pending_bump(&changes));
@@ -1854,19 +1854,19 @@ mod tests {
 - 新的
 
 ";
-        let old = "# 更新紀錄
+        let old = "# 更新日志
 
-說明。
+说明。
 
 ## 0.3.0 (2026-11-13)
 
-- 舊的
+- 旧的
 ";
         assert_eq!(
-            with_entry(old, entry, "zh-TW"),
-            "# 更新紀錄
+            with_entry(old, entry, "zh-CN"),
+            "# 更新日志
 
-說明。
+说明。
 
 ## 0.4.0 (2026-11-20)
 
@@ -1876,7 +1876,7 @@ mod tests {
 
 ## 0.3.0 (2026-11-13)
 
-- 舊的
+- 旧的
 "
         );
         // A missing changelog starts with its header.
@@ -1920,9 +1920,8 @@ mod tests {
         dir
     }
 
-    const CARDS: &str = "---\ndefault: minor\nhighlight: 1\nmedia: cards\n---\n\n# Cards\nWhat's new has cards\n\n<!-- zh-TW -->\n# 卡片\n新功能頁有卡片\n\n<!-- zh-CN -->\n# 卡片\n新功能页有卡片\n";
-    const FIX: &str =
-        "---\ndefault: patch\n---\n\nA fix\n\n<!-- zh-TW -->\n修正\n\n<!-- zh-CN -->\n修复\n";
+    const CARDS: &str = "---\ndefault: minor\nhighlight: 1\nmedia: cards\n---\n\n# Cards\nWhat's new has cards\n\n<!-- zh-CN -->\n# 卡片\n新功能页有卡片\n";
+    const FIX: &str = "---\ndefault: patch\n---\n\nA fix\n\n<!-- zh-CN -->\n修复\n";
 
     #[test]
     fn ready_highlights_pass_the_checks() {
@@ -1939,10 +1938,10 @@ mod tests {
 
     #[test]
     fn highlights_need_titles_pictures_and_room() {
-        let untitled = "---\ndefault: minor\nhighlight: 2\nmedia: big\n---\n\n# Big\nBig one\n\n<!-- zh-TW -->\n大的\n";
+        let untitled = "---\ndefault: minor\nhighlight: 2\nmedia: big\n---\n\n# Big\nBig one\n\n<!-- zh-CN -->\n大的\n";
         let many = |place: u8| {
             format!(
-                "---\ndefault: minor\nhighlight: {place}\n---\n\n# T\nX\n<!-- zh-TW -->\n# T\nX\n<!-- zh-CN -->\n# T\nX\n"
+                "---\ndefault: minor\nhighlight: {place}\n---\n\n# T\nX\n<!-- zh-CN -->\n# T\nX\n"
             )
         };
         let (three, again, four) = (many(3), many(3), many(4));
@@ -1969,7 +1968,7 @@ mod tests {
             "{all}"
         );
         assert!(
-            all.contains("b.md: no card title") && all.contains("zh-TW, zh-CN"),
+            all.contains("b.md: no card title") && all.contains("zh-CN"),
             "{all}"
         );
         assert!(all.contains("cards-dark.webp not found"), "{all}");
@@ -2017,8 +2016,8 @@ mod tests {
             "{en}"
         );
         assert!(
-            read("CHANGELOG.zh-TW.md")
-                .contains("### 重點\n\n- **卡片**：新功能頁有卡片 <!-- media: cards -->\n")
+            read("CHANGELOG.zh-CN.md")
+                .contains("### 重点\n\n- **卡片**：新功能页有卡片 <!-- media: cards -->\n")
         );
         // The app's pictures are this version's alone; the changesets and their folder are gone.
         let app = root.join(APP_MEDIA);
@@ -2147,8 +2146,8 @@ mod tests {
     fn notes_have_an_asset_per_language() {
         assert_eq!(notes_asset("0.9.0", "en"), "arke-0.9.0-notes.md");
         assert_eq!(
-            notes_asset("0.9.0", "zh-TW"),
-            "arke-0.9.0-changelog.zh-TW.md"
+            notes_asset("0.9.0", "zh-CN"),
+            "arke-0.9.0-changelog.zh-CN.md"
         );
         assert_eq!(
             trusted_comment("arke-0.9.0.exe", "0.9.0"),

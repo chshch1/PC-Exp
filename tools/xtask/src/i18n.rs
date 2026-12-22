@@ -520,12 +520,32 @@ fn missing_text(root: &Path, lang: &str, context: Option<&str>, preface: &str) -
 }
 
 /// Inserts `translations` (key to text) as `lang` lines in the locale files. Returns how many
-/// were written.
+/// were written. The tests merge a language that may not be in `crates/lang` yet, with the rules
+/// `add` gives one before it is: those of a Western language.
 #[cfg(test)]
 fn merge(root: &Path, lang: &str, translations: &BTreeMap<String, String>) -> Result<usize> {
-    let merged = merge_with(root, lang, listed(lang)?, translations, Origin::Translator)?;
+    let merged = merge_with(
+        root,
+        lang,
+        Rules::from(&TEST_LANG),
+        translations,
+        Origin::Translator,
+    )?;
     Ok(merged.written)
 }
+
+/// A language the tests write texts in without shipping it.
+#[cfg(test)]
+const TEST_LANG: arke_lang::Lang = arke_lang::Lang {
+    code: "xx",
+    native: "Xxish",
+    system: &["xx"],
+    system_scripts: &[],
+    keys: arke_lang::AccessKeys::InWord,
+    plural: arke_lang::Plural::OneOther,
+    text_locale: None,
+    readme: false,
+};
 
 /// Inserts `translations` (key to text) as `lang` lines in the locale files, for a language
 /// written by `rules` (`add` has them before the language is in the list) and texts of `origin`.
@@ -871,7 +891,7 @@ a.one:
         let file = dir.path().join("crates/x/locales/x.yml");
         std::fs::create_dir_all(file.parent().unwrap()).unwrap();
         std::fs::write(&file, FILE).unwrap();
-        let rules = listed("ja").unwrap();
+        let rules = listed("zh-CN").unwrap();
         let theirs = read_translations("a.one\t一つ\n").unwrap();
         let merged = merge_with(dir.path(), "ja", rules, &theirs, Origin::Files).unwrap();
         assert_eq!(merged.written, 1);
@@ -928,7 +948,7 @@ a.two:
         assert!(found.contains("ja a.two: lacks %{name}"), "{found}");
         assert!(found.contains("a.one: has a text in xx"), "{found}");
         // A language of the list that has no text at all.
-        let none = "de is in crates/lang/src/lib.rs, but has no text yet";
+        let none = "zh-CN is in crates/lang/src/lib.rs, but has no text yet";
         assert!(found.contains(none), "{found}");
     }
 
@@ -958,7 +978,7 @@ a.two:
     /// in it. Each of them is a language of the list.
     #[test]
     fn the_changelogs_languages_are_languages_of_the_list() {
-        assert_eq!(arke_notes::LANGS, ["en", "zh-TW", "zh-CN"]);
+        assert_eq!(arke_notes::LANGS, ["en", "zh-CN"]);
         for code in arke_notes::LANGS {
             assert!(arke_lang::find(code).is_some(), "{code}");
         }

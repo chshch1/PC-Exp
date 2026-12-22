@@ -413,10 +413,10 @@ mod tests {
             validate(&new)
         };
         assert!(with("xx", "xx", "Xxish").is_ok());
-        assert!(with("ja", "xx", "Xxish").is_err(), "a language of the list");
+        assert!(with("zh-CN", "xx", "Xxish").is_err(), "a language of the list");
         assert!(with("en", "xx", "Xxish").is_err());
-        assert!(with("xx", "de", "Xxish").is_err(), "German's locale");
-        assert!(with("xx", "xx", "Deutsch").is_err(), "German's name");
+        assert!(with("xx", "zh", "Xxish").is_err(), "Chinese's locale");
+        assert!(with("xx", "xx", "English").is_err(), "English's name");
         assert!(with("xx", "XX", "Xxish").is_err(), "upper case");
         assert!(with("xx", "", "Xxish").is_err());
     }

@@ -811,14 +811,14 @@ fn first_notes(cx: &mut VisualTestContext) -> Vec<(String, String)> {
         .collect()
 }
 
-/// The notes the page shows first for an update to 0.4.0 in a Traditional Chinese UI, when the
+/// The notes the page shows first for an update to 0.4.0 in a Simplified Chinese UI, when the
 /// changelog fetch gives `fetched`, as [`first_notes`] reads them.
 fn update_notes_with(cx: &mut TestAppContext, fetched: Option<&str>) -> Vec<(String, String)> {
     let fs = FakeFs::new();
     fs.insert_dir(r"C:\o", vec![file("a.txt", 1)]);
     let (_ws, cx) = setup_workspace(cx, fs, r"C:\o");
     cx.update(|_, cx| Workspace::pretend_build_for_test("0.3.0", Some(Channel::Stable), cx));
-    rust_i18n::set_locale("zh-TW");
+    rust_i18n::set_locale("zh-CN");
     crate::whats_new::set_localized_changelog_for_test(fetched);
     cx.update(|_, cx| UpdateState::set_for_test(cx, UpdateState::Available(release("0.4.0"))));
     cx.run_until_parked();

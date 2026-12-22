@@ -1119,7 +1119,7 @@ mod tests {
         let keyboard = Cues::opened(true, false);
         assert_eq!(hides_trailing_key(after, mouse, "en"), cfg!(not(windows)));
         assert!(!hides_trailing_key(after, keyboard, "en"));
-        assert!(!hides_trailing_key(after, mouse, "zh-TW"));
+        assert!(!hides_trailing_key(after, mouse, "zh-CN"));
         assert!(!hides_trailing_key(inside, mouse, "en"));
     }
 }

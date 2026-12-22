@@ -1994,7 +1994,7 @@ mod submenu_tests {
             pin_key(&["7-Zip", "Add to \"report.zip\""]),
             pin_key(&["7-Zip", "Add to \"photos.zip\""])
         );
-        // zh-TW "Open with Notepad": CJK corner brackets quote the app name.
+        // Windows menus that quote with corner brackets ("以「記事本」開啟"): the app name is left out.
         assert_eq!(pin_key(&["以「記事本」開啟 "]), "以「…」開啟");
         // zh-CN quotes with curly double quotes: 7-Zip's "Add to photos.zip".
         assert_eq!(

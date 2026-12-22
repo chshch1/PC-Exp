@@ -199,11 +199,9 @@ mod short_time_tests {
         assert_eq!(short_time_text(at(2024, 5, 9), now, czech), "09.05.2024");
         assert_eq!(short_time_text(now, now, czech), "Today 9:05");
         assert_eq!(short_time_text(at(2026, 12, 4), now, |_| None), "12/4");
-        // Russian ends it without the dot; Chinese names the month and the day.
-        rust_i18n::set_locale("ru");
-        assert_eq!(short_time_text(at(2026, 12, 4), now, czech), "04.12");
-        rust_i18n::set_locale("zh-TW");
-        assert_eq!(short_time_text(at(2026, 12, 4), now, czech), "12 月 4 日");
+        // Chinese names the month and the day.
+        rust_i18n::set_locale("zh-CN");
+        assert_eq!(short_time_text(at(2026, 12, 4), now, czech), "12月4日");
         rust_i18n::set_locale("en");
     }
 }

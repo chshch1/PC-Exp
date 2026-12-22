@@ -121,11 +121,11 @@ fn chinese_and_english_find_the_same_setting(cx: &mut TestAppContext) {
     let (ws, cx) = setup_workspace(cx, fs, r"C:\s");
     let view = ws.update(cx, |ws, _| ws.active_view().clone());
     wait_until(cx, &view, "load", loaded(r"C:\s"));
-    rust_i18n::set_locale("zh-TW");
+    rust_i18n::set_locale("zh-CN");
     cx.dispatch_action(crate::workspace::OpenSettings);
     cx.run_until_parked();
     let shown = t!("settings.show_hidden").into_owned();
-    assert_eq!(shown, "顯示隱藏的項目", "the UI is in Traditional Chinese");
+    assert_eq!(shown, "显示隐藏的项目", "the UI is in Simplified Chinese");
     let want = (2, shown.clone());
 
     // Part of the Chinese name: the words after "show".

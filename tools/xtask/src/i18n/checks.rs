@@ -103,8 +103,37 @@ pub(super) fn warnings(en: &str, text: &str) -> Vec<String> {
 mod tests {
     use super::*;
 
+    /// A language whose menus underline a letter of the words and that counts in two forms, as
+    /// German does: the Western rules, tested without shipping the language.
+    const WITH_WORDS: Lang = Lang {
+        code: "xx",
+        native: "Xxish",
+        system: &["xx"],
+        system_scripts: &[],
+        keys: AccessKeys::InWord,
+        plural: Plural::OneOther,
+        text_locale: None,
+        readme: false,
+    };
+
+    /// A language that writes its access keys after the text and has one form for every number, as
+    /// Chinese does.
+    const AFTER_THE_TEXT: Lang = Lang {
+        code: "xy",
+        native: "Xyish",
+        system: &["xy"],
+        system_scripts: &[],
+        keys: AccessKeys::AfterText,
+        plural: Plural::Single,
+        text_locale: None,
+        readme: false,
+    };
+
     fn lang(code: &str) -> Rules {
-        Rules::from(arke_lang::find(code).unwrap())
+        match code {
+            "de" | "ru" => Rules::from(&WITH_WORDS),
+            _ => Rules::from(&AFTER_THE_TEXT),
+        }
     }
 
     #[test]

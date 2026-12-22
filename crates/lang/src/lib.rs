@@ -66,31 +66,20 @@ pub struct Lang {
     pub plural: Plural,
     /// The locale its text is laid out in, if it has one of its own.
     pub text_locale: Option<TextLocale>,
-    /// Whether the repository has a `README.<code>.md` in it.
+    /// Whether the repository has a README for it: the first language with `readme: true` has
+    /// `README.md` (this build's is in Simplified Chinese), a further one `README.<code>.md`.
     pub readme: bool,
 }
 
 /// Every language, English included, in the order Settings lists them.
 ///
-/// `cargo xtask i18n add <code> ...` writes a new entry above the marker line.
+/// This build ships Simplified Chinese only: English stays as [`FALLBACK`], the source of every
+/// translation. `cargo xtask i18n add <code> ...` writes a new entry above the marker line.
 pub const LANGS: &[Lang] = &[
-    Lang {
-        code: "zh-TW",
-        native: "繁體中文",
-        system: &["zh-tw", "zh-hk", "zh-mo"],
-        system_scripts: &["hant"],
-        keys: AccessKeys::AfterText,
-        plural: Plural::Single,
-        text_locale: Some(TextLocale {
-            tag: "zh-TW",
-            bare_counts: true,
-        }),
-        readme: true,
-    },
     Lang {
         code: "zh-CN",
         native: "简体中文",
-        // Every other Chinese locale is Simplified: zh-SG, zh-Hans-*, a bare zh.
+        // Every other Chinese locale is read as Simplified: zh-SG, zh-Hans-*, a bare zh.
         system: &["zh"],
         system_scripts: &[],
         keys: AccessKeys::AfterText,
@@ -105,136 +94,6 @@ pub const LANGS: &[Lang] = &[
         code: "en",
         native: "English",
         system: &["en"],
-        system_scripts: &[],
-        keys: AccessKeys::InWord,
-        plural: Plural::OneOther,
-        text_locale: None,
-        readme: true,
-    },
-    Lang {
-        code: "ja",
-        native: "日本語",
-        system: &["ja"],
-        system_scripts: &[],
-        keys: AccessKeys::AfterText,
-        plural: Plural::Single,
-        text_locale: Some(TextLocale {
-            tag: "ja-JP",
-            bare_counts: true,
-        }),
-        readme: true,
-    },
-    Lang {
-        code: "de",
-        native: "Deutsch",
-        system: &["de"],
-        system_scripts: &[],
-        keys: AccessKeys::InWord,
-        plural: Plural::OneOther,
-        text_locale: None,
-        readme: true,
-    },
-    Lang {
-        code: "es",
-        native: "Español",
-        system: &["es"],
-        system_scripts: &[],
-        keys: AccessKeys::InWord,
-        plural: Plural::OneOther,
-        text_locale: None,
-        readme: true,
-    },
-    Lang {
-        code: "pt-BR",
-        native: "Português (Brasil)",
-        // Portugal's Portuguese reads Brazilian text far better than English.
-        system: &["pt"],
-        system_scripts: &[],
-        keys: AccessKeys::InWord,
-        plural: Plural::OneOther,
-        text_locale: None,
-        readme: true,
-    },
-    Lang {
-        code: "ru",
-        native: "Русский",
-        system: &["ru"],
-        system_scripts: &[],
-        // The keys are Cyrillic letters of the words, not Latin ones after them.
-        keys: AccessKeys::InWord,
-        // Russian has more forms; Arke gives it the two it has always had.
-        plural: Plural::OneOther,
-        text_locale: None,
-        readme: true,
-    },
-    Lang {
-        code: "fr",
-        native: "Français",
-        // fr-CA, fr-BE, fr-CH and the other regions read the same French.
-        system: &["fr"],
-        system_scripts: &[],
-        keys: AccessKeys::InWord,
-        plural: Plural::OneOther,
-        text_locale: None,
-        readme: true,
-    },
-    Lang {
-        code: "ko",
-        native: "한국어",
-        system: &["ko"],
-        system_scripts: &[],
-        keys: AccessKeys::AfterText,
-        plural: Plural::Single,
-        text_locale: Some(TextLocale {
-            tag: "ko-KR",
-            bare_counts: true,
-        }),
-        readme: true,
-    },
-    Lang {
-        code: "th",
-        native: "ภาษาไทย",
-        system: &["th"],
-        system_scripts: &[],
-        keys: AccessKeys::AfterText,
-        plural: Plural::Single,
-        text_locale: None,
-        readme: false,
-    },
-    Lang {
-        code: "vi",
-        native: "Tiếng Việt",
-        system: &["vi"],
-        system_scripts: &[],
-        keys: AccessKeys::InWord,
-        plural: Plural::Single,
-        text_locale: None,
-        readme: false,
-    },
-    Lang {
-        code: "it",
-        native: "Italiano",
-        system: &["it"],
-        system_scripts: &[],
-        keys: AccessKeys::InWord,
-        plural: Plural::OneOther,
-        text_locale: None,
-        readme: false,
-    },
-    Lang {
-        code: "pl",
-        native: "Polski",
-        system: &["pl"],
-        system_scripts: &[],
-        keys: AccessKeys::InWord,
-        plural: Plural::OneOther,
-        text_locale: None,
-        readme: false,
-    },
-    Lang {
-        code: "uk",
-        native: "Українська",
-        system: &["uk"],
         system_scripts: &[],
         keys: AccessKeys::InWord,
         plural: Plural::OneOther,
@@ -345,9 +204,7 @@ mod tests {
         }
         // The names settings.json has held since the languages were enum variants.
         let settings: Vec<String> = LANGS.iter().map(Lang::setting).collect();
-        for old in [
-            "zh_tw", "zh_cn", "en", "ja", "de", "es", "pt_br", "ru", "fr", "ko", "th",
-        ] {
+        for old in ["zh_cn", "en"] {
             assert!(settings.iter().any(|s| s == old), "{old}");
         }
         assert_eq!(find("pt-br"), None, "codes are case sensitive");
@@ -377,29 +234,26 @@ mod tests {
     #[test]
     fn system_locales_map_to_languages() {
         let code = |system: &str| for_system(system).map(|lang| lang.code);
-        for tw in ["zh-TW", "zh-HK", "zh-MO", "zh-Hant", "zh-Hant-CN"] {
-            assert_eq!(code(tw), Some("zh-TW"), "{tw}");
-        }
-        for cn in ["zh-CN", "zh-SG", "zh-Hans-HK", "zh", "ZH-cn", "zh_CN"] {
+        // Every Chinese locale is read as Simplified: this build has no Traditional texts.
+        for cn in [
+            "zh-CN",
+            "zh-SG",
+            "zh-Hans-HK",
+            "zh-TW",
+            "zh-HK",
+            "zh-Hant-CN",
+            "zh",
+            "ZH-cn",
+            "zh_CN",
+        ] {
             assert_eq!(code(cn), Some("zh-CN"), "{cn}");
         }
-        assert_eq!(code("pt-PT"), Some("pt-BR"));
-        assert_eq!(code("de_AT"), Some("de"));
         assert_eq!(code("EN-us"), Some("en"));
-        for (system, own) in [
-            ("vi-VN", "vi"),
-            ("it-IT", "it"),
-            ("it-CH", "it"),
-            ("pl-PL", "pl"),
-            ("uk-UA", "uk"),
-        ] {
-            assert_eq!(code(system), Some(own), "{system}");
-        }
-        for none in ["", "nl-NL", "zhx", "dex", "jav", "kok-IN", "thx"] {
+        for none in ["", "nl-NL", "zhx", "dex", "ja-JP", "kok-IN", "thx"] {
             assert_eq!(code(none), None, "{none:?}");
         }
-        assert_eq!(for_locale("ja-JP").map(|l| l.code), Some("ja"));
-        assert_eq!(for_locale("pt-BR").map(|l| l.code), Some("pt-BR"));
+        assert_eq!(for_locale("zh-CN").map(|l| l.code), Some("zh-CN"));
+        assert_eq!(for_locale("en-GB").map(|l| l.code), Some("en"));
         assert_eq!(for_locale("xx"), None);
     }
 
@@ -410,6 +264,6 @@ mod tests {
             .filter(|lang| lang.keys_after_text())
             .map(|lang| lang.code)
             .collect();
-        assert_eq!(after, ["zh-TW", "zh-CN", "ja", "ko", "th"]);
+        assert_eq!(after, ["zh-CN"]);
     }
 }
