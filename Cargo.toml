@@ -70,7 +70,7 @@ windows = "0.62"
 # `#[implement]` expands to ::windows_core; keep in step with `windows`
 windows-core = "0.62"
 # The lists WinRT calls take (`IIterable`), which `windows` uses but doesn't pass on
-windows-collections = "0.3"
+windows-collections = "0.101"
 notify = "8"
 flume = "0.12"
 # Search index scan threads, kept between queries (already in the build through image and gpui)
