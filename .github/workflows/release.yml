@@ -31,7 +31,7 @@ jobs:
       channel: ${{ steps.version.outputs.channel }}
       number: ${{ steps.version.outputs.number }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           # xtask reads the commit and the tags.
           fetch-depth: 0
@@ -65,7 +65,7 @@ jobs:
           if [ -n "$NUMBER" ]; then args+=(--number "$NUMBER"); fi
           cargo xtask build "${args[@]}"
           ls -l dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: dist-x64
           path: dist/
@@ -73,7 +73,7 @@ jobs:
           retention-days: 7
       # Built here to check the tag and package: the publish job runs it instead of compiling it
       # again.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: xtask
           path: target/debug/xtask.exe
@@ -86,12 +86,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
         with:
           name: dist-x64
           path: dist
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           name: xtask
           path: xtask-bin
