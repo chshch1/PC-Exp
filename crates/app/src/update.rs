@@ -168,6 +168,139 @@ fn is_exe_for(name: &str, version: &str, suffix: &str) -> bool {
     name.eq_ignore_ascii_case(&format!("{}-{version}{suffix}", build_info::ASSET_PREFIX))
 }
 
+/// The end of a Linux release tarball's name; the program in it is [`TARBALL_PROGRAM`].
+const TARBALL_EXTENSION: &str = ".tar.gz";
+
+/// The program inside a release tarball (`packaging/linux/bundle.sh` lays it out).
+const TARBALL_PROGRAM: &str = "arke.app/bin/arke";
+
+/// The video host inside a release tarball, which goes beside the program (`video_host.rs`).
+const TARBALL_VIDEO_HOST: &str = "arke.app/bin/arke-video-host";
+
+/// Whether a downloaded update is a release tarball rather than the program itself.
+pub(crate) fn is_tarball(path: &Path) -> bool {
+    path.file_name()
+        .is_some_and(|name| name.to_string_lossy().ends_with(TARBALL_EXTENSION))
+}
+
+/// Added to the asset name for the installer (`installer/arke.iss`): `arke-<version>-setup.exe`,
+/// `arke-<version>-arm64-setup.exe`.
+const SETUP_SUFFIX: &str = "-setup";
+
+/// Pick from the GitHub releases list the newest one visible on this channel, newer than `current`,
+/// with an exe for this architecture: the installer when the installer put this copy here (it
+/// keeps Settings > Apps up to date and can write to Program Files), else the single exe.
+pub(crate) fn pick(json: &str, channel: Channel, current: &Version) -> Option<Release> {
+    pick_for(json, channel, current, &asset_suffix())
+}
+
+/// Whether the installer put the running exe where it is (its uninstaller sits next to it).
+pub(crate) fn installed_by_setup() -> bool {
+    static FOUND: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *FOUND.get_or_init(|| std::env::current_exe().is_ok_and(|exe| setup_install_at(&exe)))
+}
+
+/// Whether `exe` is an installed copy: Inno Setup's `unins000.exe` is in the same folder.
+pub(crate) fn setup_install_at(exe: &Path) -> bool {
+    exe.parent()
+        .is_some_and(|dir| dir.join(SETUP_UNINSTALLER).is_file())
+}
+
+/// The uninstaller Inno Setup leaves next to the exe.
+pub(crate) const SETUP_UNINSTALLER: &str = "unins000.exe";
+
+/// Whether a downloaded update is the installer rather than the exe itself.
+pub(crate) fn is_setup(path: &Path) -> bool {
+    path.file_stem()
+        .is_some_and(|stem| stem.to_string_lossy().ends_with(SETUP_SUFFIX))
+}
+
+/// [`pick`] for the architecture whose assets end in `suffix`.
+fn pick_for(json: &str, channel: Channel, current: &Version, suffix: &str) -> Option<Release> {
+    let list: serde_json::Value = serde_json::from_str(json).ok()?;
+    let mut best: Option<(Version, Release)> = None;
+    for item in list.as_array()? {
+        if item["draft"].as_bool() == Some(true) {
+            continue;
+        }
+        let Some(version) = item["tag_name"].as_str().and_then(Version::parse) else {
+            continue;
+        };
+        if version.channel() > channel || version <= *current {
+            continue;
+        }
+        if best.as_ref().is_some_and(|(v, _)| *v >= version) {
+            continue;
+        }
+        let assets = item["assets"].as_array().cloned().unwrap_or_default();
+        let tag = item["tag_name"].as_str().unwrap_or_default();
+        let tag = tag.strip_prefix('v').unwrap_or(tag);
+        let exe = assets.iter().find(|a| {
+            a["name"]
+                .as_str()
+                .is_some_and(|n| is_exe_for(n, tag, suffix))
+        });
+        let Some(exe) = exe else {
+            continue;
+        };
+        let exe_name = exe["name"].as_str().unwrap_or_default().to_string();
+        let sha_url = assets
+            .iter()
+            .find(|a| a["name"].as_str() == Some(&format!("{exe_name}.sha256")))
+            .and_then(|a| a["browser_download_url"].as_str())
+            .map(str::to_string);
+        let exe_url = exe["browser_download_url"]
+            .as_str()
+            .unwrap_or_default()
+            .to_string();
+        let release = Release {
+            version: item["tag_name"]
+                .as_str()
+                .unwrap_or_default()
+                .trim_start_matches('v')
+                .to_string(),
+            sig_url: format!("{exe_url}.minisig"),
+            exe_url,
+            exe_name,
+            size: exe["size"].as_u64().unwrap_or(0),
+            sha_url,
+            notes: item["body"].as_str().unwrap_or_default().to_string(),
+            page: item["html_url"].as_str().unwrap_or_default().to_string(),
+        };
+        best = Some((version, release));
+    }
+    best.map(|(_, r)| r)
+}
+
+/// Check once (background thread): `Ok(None)` means up to date.
+pub(crate) fn check(channel: Channel) -> Result<Option<Release>, UpdateError> {
+    let repo = build_info::RELEASES_REPO;
+    if repo.is_empty() {
+        return Err(UpdateError::NoSource);
+    }
+    let current = Version::parse(build_info::VERSION).ok_or(UpdateError::BadVersion)?;
+    let found = match routed_text(
+        &format!("https://api.github.com/repos/{repo}/releases?per_page=30"),
+        &["Accept: application/vnd.github+json"],
+    ) {
+        Ok(json) => pick(&json, channel, &current),
+        // The API allows 60 requests an hour per address without signing in, soon used up
+        // where many people share one (a school, an office, a café) (#183).
+        Err(crate::platform::http::HttpError::Status(403 | 429)) => {
+            log::info!("update check: GitHub API limit reached, reading the releases feed");
+            let feed = routed_text(&format!("https://github.com/{repo}/releases.atom"), &[])?;
+            pick_from_feed(&feed, repo, channel, &current)
+        }
+        Err(err) => return Err(err.into()),
+    };
+    Ok(found.map(|release| with_signed_notes(release, repo)))
+}
+
+/// Release asset name of the notes Arke shows about `version` (`cargo xtask publish` signs it).
+fn notes_asset(version: &str) -> String {
+    format!("{}-{version}-notes.md", build_info::ASSET_PREFIX)
+}
+
 /// `release` with the notes from the signed notes file instead of the release's text, which
 /// nothing vouches for; without a valid signature, no notes (the release page is a click away).
 fn with_signed_notes(mut release: Release, repo: &str) -> Release {
@@ -353,8 +486,8 @@ fn asset_extension(name: &str) -> &'static str {
     }
 }
 
-/// Where `target` downloads to until it is complete: `ziyuanguanli-0.5.0.part` for `ziyuanguanli-0.5.0.exe`,
-/// `ziyuanguanli-0.5.0-linux-x86_64.part` for `ziyuanguanli-0.5.0-linux-x86_64.tar.gz`.
+/// Where `target` downloads to until it is complete: `ziyuanguanli-0.5.0.part` for
+/// `ziyuanguanli-0.5.0.exe`, `ziyuanguanli-0.5.0-linux-x86_64.part` for its tarball.
 fn part_path(target: &Path) -> PathBuf {
     let name = target
         .file_name()
