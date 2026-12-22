@@ -673,7 +673,7 @@ impl Workspace {
         .detach();
     }
 
-    fn picked(&mut self, what: Browse, path: PathBuf, cx: &mut Context<Self>) {
+    fn picked(&self, what: Browse, path: PathBuf, cx: &mut Context<Self>) {
         match what {
             Browse::BackgroundImage => set(cx, |s| s.background_image = Some(path)),
             Browse::OpenWithProgram => set(cx, |s| {
@@ -683,16 +683,22 @@ impl Workspace {
             }),
             // Imported even if the page closed meanwhile; only its note then goes nowhere.
             Browse::ImportSettings => backup::import_settings(path, self.settings_view(), cx),
-            // Taken over at once (the files are copied, the pointer written); the paths this
-            // process reads stay what they were, so the page says a restart is needed.
+            // Taken over at once (the files are copied, the pointer written); this process keeps
+            // the paths it read at start-up, so the page says a restart is needed.
             Browse::SettingsFolder => {
-                self.settings_folder = Some(match crate::settings::keep_settings_in(&path) {
+                let done = match crate::settings::keep_settings_in(&path) {
                     Ok(file) => SettingsFolder::Moved(file),
                     Err(err) => {
                         log::warn!("settings folder {}: {err}", path.display());
                         SettingsFolder::Failed(err)
                     }
-                });
+                };
+                if let Some(panel) = self.settings_view() {
+                    let _ = panel.update(cx, |panel, cx| {
+                        panel.settings_folder = Some(done);
+                        cx.notify();
+                    });
+                }
             }
         }
         cx.notify();
