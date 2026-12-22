@@ -624,7 +624,7 @@ fn read_menu(
 /// A whole menu whose extensions took [`SLOW_EXTENSIONS`] or more to add their items is described
 /// with what the host was doing before it (#1925): Windows loads the extensions inside that one
 /// call, so the extension that was slow is named by the single-extension reads
-/// (`platform/src/windows/menu/timing.rs`) when Arke asks for those. A warning from [`SLOW_READ`].
+/// (`platform/src/windows/menu.rs`) when Arke asks for those. A warning from [`SLOW_READ`].
 fn note_slow_add(timing: &ReadTiming) {
     let added = Duration::from_millis(timing.add_ms);
     if added < SLOW_EXTENSIONS {

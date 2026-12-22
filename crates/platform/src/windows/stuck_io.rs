@@ -109,7 +109,7 @@ fn look_out(cancel: &AtomicBool, threads: &IoThreads, done: &AtomicBool) {
 }
 
 /// One watcher's cancelling of stuck I/O, looked at every [`LOOK`] or so (`watch`, and the copy
-/// engine's watch in `fileops/engine.rs`).
+/// engine's watch in `fileops.rs`).
 #[derive(Default)]
 pub(crate) struct Cutter {
     last: Option<Instant>,

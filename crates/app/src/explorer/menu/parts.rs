@@ -7,7 +7,7 @@
 //! - a registry command (`<class>\shell\<verb>`: Git Bash, WizTree): a few ms, run by Windows
 //!   alone with its class key;
 //! - a packaged app's command (Windows Terminal, VS Code, Zed): 2 to 140 ms, its
-//!   `IExplorerCommand` created alone (`platform/src/windows/menu/one.rs`).
+//!   `IExplorerCommand` created alone (`platform/src/windows/menu.rs`).
 //!
 //! A packaged command's row is known to show before it answers (the item kinds the app
 //! registered it for), so it is drawn right away with the label and icon it had, and a click
