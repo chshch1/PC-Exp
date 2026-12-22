@@ -84,7 +84,7 @@ authorization of the copyright holder.
 `lopdf` (PDF text for content search, MIT) and its dependencies (`nom`, `encoding_rs`, the
 RustCrypto `aes`/`cbc`/`md-5`/`sha2` crates for PDFs encrypted without a password, and others) and the
 remaining dependencies are permissively licensed (MIT, Apache-2.0, BSD, Zlib and similar) and used
-unmodified. `cargo deny check licenses` enforces the allowlist in `deny.toml`, and
+unmodified. The allowlist in `about.toml` is what the build accepts, and
 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) lists each crate with its license text.
 
 ## RAR and compressed tars (no bundled code)

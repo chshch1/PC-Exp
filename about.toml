@@ -1,6 +1,6 @@
 # cargo-about: full license texts of everything in arke.exe, written to THIRD_PARTY_LICENSES.md by
 # `cargo xtask licenses` (and by `cargo xtask build` before every release build).
-# `accepted` mirrors the allowlist in deny.toml; keep the two in sync.
+# `accepted` is the allowlist: a dependency under another license fails the build.
 accepted = [
   "0BSD",
   "Apache-2.0",

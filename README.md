@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="crates/app/assets/brand/arke.svg" width="76" height="76" alt="资源管理 Logo" />
+<img src="crates/app/assets/brand/arke-96.png" width="76" height="76" alt="资源管理 Logo" />
 
 # 资源管理 · PCExplorer
 
@@ -37,20 +37,12 @@
 - **设置跟着程序走**：`settings.json` 默认在 exe 旁边，不进 `%APPDATA%`（见 [设置文件在哪](#设置文件在哪)）。
 - **不要求管理员、不写遥测**：第一次启动不提权，没有账号、广告和上报。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.webp">
-  <img src=".github/assets/hero.webp" alt="资源管理显示一个文件夹，带预览窗格和右键菜单">
-</picture>
+---
 
 ## ⚡ 实测
 
 同一台电脑、同样的文件，并排和文件资源管理器比较，从按下按键开始计时（计时器是真实秒数）：
 
-<p align="center"><img src=".github/assets/copy-compare.gif" alt="复制 20,011 个文件（154 MB）到另一个文件夹：资源管理 22.2 秒，文件资源管理器 208.1 秒"><br><sub>复制 20,011 个文件（154 MB）· 8 倍速</sub></p>
-
-<p align="center"><img src=".github/assets/delete-compare.gif" alt="把有 20,011 个文件的文件夹删除到回收站：资源管理 0.2 秒，文件资源管理器 22.0 秒"><br><sub>把那个文件夹删除到回收站 · 2 倍速</sub></p>
-
-<p align="center"><img src=".github/assets/search-compare.gif" alt="在整个 C 盘找 mintty.exe：资源管理 3.4 秒找到，文件资源管理器 90 秒后仍没有结果"><br><sub>在整个 C 盘找一个文件 · 6 倍速</sub></p>
 
 | | 资源管理 | 对照 |
 | :--- | :--- | :--- |
@@ -110,8 +102,7 @@ PC-Exp/
 │   ├── lang/         语言列表与英文回退源
 │   └── notes/        更新说明（changelog）使用的语言
 ├── tools/
-│   ├── xtask/        构建、签名、发版与 i18n 检查（cargo xtask）
-│   └── genicon/      从 SVG 生成图标与向导图
+│   └── xtask/        构建、签名、发版与 i18n 检查（cargo xtask）
 ├── .github/workflows/
 │   └── release.yml   推 v* tag 自动构建 → 签名 → 发布
 └── Cargo.toml        workspace 与版本号

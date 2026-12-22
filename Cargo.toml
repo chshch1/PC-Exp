@@ -12,8 +12,6 @@ members = [
     "crates/ui",
     "crates/video",
     "crates/video-host",
-    "tools/genfiles",
-    "tools/genicon",
     "tools/xtask",
 ]
 default-members = ["crates/app", "crates/indexd"]
@@ -119,7 +117,7 @@ jiff = { version = "0.2", default-features = false, features = ["std"] }
 percent-encoding = "2"
 env_logger = "0.11"
 unicode-segmentation = "1"
-# Locks without poisoning (no std::sync::Mutex/RwLock/Condvar: `disallowed-types` in clippy.toml)
+# Locks without poisoning (no std::sync::Mutex/RwLock/Condvar)
 parking_lot = "0.12"
 # Typed errors for library and platform code (domain layers); tools use anyhow
 thiserror = "2"

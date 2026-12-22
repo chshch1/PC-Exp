@@ -7,8 +7,7 @@
 //!   - `ARKE_CHANNEL`: `stable`, `rc`, `nightly`; defaults to `dev`
 //!   - `ARKE_COMMIT`: short commit hash; defaults to asking git
 //!   - `ARKE_RELEASES_REPO`: GitHub repo with releases (`owner/name`); empty disables update checks
-//! - Icon and file version info (`arke.rc` template). The icon is generated from SVG by
-//!   `cargo run -p genicon`.
+//! - Icon and file version info (`arke.rc` template). The icon is `assets/brand/arke.ico`.
 
 #![expect(
     clippy::panic,
