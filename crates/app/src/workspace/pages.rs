@@ -8,6 +8,7 @@ use gpui::{App, Context, EntityId, Window, div};
 
 use super::Workspace;
 use crate::assets::Icon;
+use crate::build_info::APP_NAME;
 use crate::explorer::PageClosed;
 use crate::theme;
 
@@ -596,12 +597,12 @@ impl Workspace {
             })
             .map(|(title, _)| title);
         if let Some(page) = page {
-            return format!("{page} - Arke");
+            return format!("{page} - {APP_NAME}");
         }
         let explorer = view.read(cx);
         match explorer.display_path() {
-            Some(_) => format!("{} - Arke", explorer.tab_title()),
-            None => "Arke".into(),
+            Some(_) => format!("{} - {APP_NAME}", explorer.tab_title()),
+            None => APP_NAME.into(),
         }
     }
 
