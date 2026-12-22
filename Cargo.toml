@@ -68,7 +68,7 @@ gpui_windows = { package = "gpui-pre-windows", version = "=0.3.14" }
 
 windows = "0.62"
 # `#[implement]` expands to ::windows_core; keep in step with `windows`
-windows-core = "0.62"
+windows-core = "0.101"
 # The lists WinRT calls take (`IIterable`), which `windows` uses but doesn't pass on
 windows-collections = "0.3"
 notify = "8"
