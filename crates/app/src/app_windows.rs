@@ -277,7 +277,7 @@ pub(crate) fn open_explorer_window(
     // touch locations that might block. No path given: if settings say "last location/last tabs",
     // open there (switching once settings finish loading).
     let first_window = cx.windows().is_empty();
-    let (last, sessions, pinned, place, remembered, single_window, loaded) = {
+    let (last, sessions, pinned, folder, place, remembered, single_window, loaded) = {
         let store = settings::SettingsStore::global(cx).read(cx);
         let start = update::start_location(store.settings.start_location);
         let last =
@@ -303,6 +303,11 @@ pub(crate) fn open_explorer_window(
             && start != settings::StartLocation::LastSession)
             .then(|| store.settings.last_pinned_tabs())
             .filter(|s| !s.tabs.is_empty());
+        // "A folder…": the folder chosen beside the setting, while it is still there (a moved or
+        // deleted one leaves the user folder, as `fresh_tab` does for a tab).
+        let folder = (store.loaded && start == settings::StartLocation::Folder)
+            .then(|| store.settings.start_folder.clone())
+            .flatten();
         // Window position: the first window uses the last one; later windows go beside the one in
         // use (`later_window_bounds`).
         let place = (first_window && bench.is_none())
@@ -315,6 +320,7 @@ pub(crate) fn open_explorer_window(
             last,
             sessions,
             pinned,
+            folder,
             place,
             store.settings.window.clone(),
             store.settings.single_window,
@@ -376,9 +382,12 @@ pub(crate) fn open_explorer_window(
         }
     });
     let front = took.and_then(|ix| sessions.get(ix).cloned());
-    let start_default = last.is_none() && front.is_none();
+    // A folder of the user's own counts as a place of its own, like the last folder: not a default
+    // start, which would show Home instead.
+    let start_default = last.is_none() && front.is_none() && folder.is_none();
     let path = last
         .or_else(|| front.as_ref().and_then(|w| w.first_folder().cloned()))
+        .or_else(|| folder.filter(|dir| dir.is_dir()))
         .unwrap_or_else(home_folder);
     let place = front.as_ref().and_then(|w| w.place.clone()).or(place);
     let restored = place

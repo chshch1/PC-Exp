@@ -302,6 +302,7 @@ impl Item {
             Self::Start(StartLocation::Home) => t!("settings.start_home"),
             Self::Start(StartLocation::LastFolder) => t!("settings.start_last"),
             Self::Start(StartLocation::LastSession) => t!("settings.start_session"),
+            Self::Start(StartLocation::Folder) => t!("settings.start_folder"),
             Self::NavScope(NavScope::AcrossTabs) => t!("settings.nav_scope_across"),
             Self::NavScope(NavScope::WithinTab) => t!("settings.nav_scope_within"),
             Self::DragDefault(DragDefault::Explorer) => t!("settings.drag_default_explorer"),

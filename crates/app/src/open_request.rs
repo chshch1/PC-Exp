@@ -447,7 +447,12 @@ pub(crate) fn open_fresh(cx: &mut App, services: &Services, received: Instant) -
     if let Some(host) = tab_host(cx) {
         let target = {
             let s = &settings::SettingsStore::global(cx).read(cx).settings;
-            fresh_tab(s.start_location, s.recent.first().cloned(), home_folder())
+            fresh_tab(
+                s.start_location,
+                s.recent.first().cloned(),
+                home_folder(),
+                s.start_folder.clone(),
+            )
         };
         if show_in_tab(cx, host, target, Vec::new(), None) {
             return true;
@@ -458,12 +463,21 @@ pub(crate) fn open_fresh(cx: &mut App, services: &Services, received: Instant) -
 
 /// What a tab opened with no folder shows, after "New windows open to": the last tabs are open
 /// already, so that one shows Home, as a second window does (#178).
-fn fresh_tab(start: settings::StartLocation, last: Option<PathBuf>, home: PathBuf) -> Target {
+fn fresh_tab(
+    start: settings::StartLocation,
+    last: Option<PathBuf>,
+    home: PathBuf,
+    folder: Option<PathBuf>,
+) -> Target {
     use settings::StartLocation;
     match start {
         StartLocation::HomePage | StartLocation::LastSession => Target::Home,
         StartLocation::Home => Target::Folder(home),
         StartLocation::LastFolder => Target::Folder(last.unwrap_or(home)),
+        // A folder of the user's own: the user folder if it was moved or deleted since.
+        StartLocation::Folder => {
+            Target::Folder(folder.filter(|dir| dir.is_dir()).unwrap_or(home))
+        }
     }
 }
 
@@ -747,23 +761,47 @@ mod tests {
         let home = || PathBuf::from(r"C:\Users\me");
         let last = Some(PathBuf::from(r"C:\last"));
         assert_eq!(
-            fresh_tab(StartLocation::HomePage, last.clone(), home()),
+            fresh_tab(StartLocation::HomePage, last.clone(), home(), None),
             Target::Home
         );
         assert_eq!(
-            fresh_tab(StartLocation::LastSession, last.clone(), home()),
+            fresh_tab(StartLocation::LastSession, last.clone(), home(), None),
             Target::Home
         );
         assert_eq!(
-            fresh_tab(StartLocation::Home, last.clone(), home()),
+            fresh_tab(StartLocation::Home, last.clone(), home(), None),
             Target::Folder(home())
         );
         assert_eq!(
-            fresh_tab(StartLocation::LastFolder, last, home()),
+            fresh_tab(StartLocation::LastFolder, last, home(), None),
             Target::Folder(PathBuf::from(r"C:\last"))
         );
         assert_eq!(
-            fresh_tab(StartLocation::LastFolder, None, home()),
+            fresh_tab(StartLocation::LastFolder, None, home(), None),
+            Target::Folder(home())
+        );
+        // "A folder…": the folder chosen, while it is still there; the user folder once it is gone.
+        let chosen = std::env::temp_dir();
+        assert_eq!(
+            fresh_tab(
+                StartLocation::Folder,
+                None,
+                home(),
+                Some(chosen.clone())
+            ),
+            Target::Folder(chosen)
+        );
+        assert_eq!(
+            fresh_tab(
+                StartLocation::Folder,
+                None,
+                home(),
+                Some(PathBuf::from(r"C:\gone"))
+            ),
+            Target::Folder(home())
+        );
+        assert_eq!(
+            fresh_tab(StartLocation::Folder, None, home(), None),
             Target::Folder(home())
         );
     }

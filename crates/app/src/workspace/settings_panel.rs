@@ -285,6 +285,8 @@ pub(super) enum Browse {
     ImportSettings,
     /// The folder this copy keeps its settings (and the files beside them) in.
     SettingsFolder,
+    /// The folder "New windows open to: A folder…" opens.
+    StartFolder,
 }
 
 impl Browse {
@@ -320,13 +322,20 @@ impl Browse {
                 crate::settings::default_path()
                     .and_then(|path| path.parent().map(PathBuf::from)),
             ),
+            // A folder picker again, opened where new windows open now.
+            Self::StartFolder => (
+                t!("settings.start_folder_pick_title"),
+                std::borrow::Cow::Borrowed(""),
+                "",
+                s.start_folder.clone(),
+            ),
         };
         crate::shell::PickRequest {
             title: title.into_owned(),
             filter_name: filter_name.into_owned(),
             patterns: patterns.to_owned(),
             folder,
-            pick_folder: self == Self::SettingsFolder,
+            pick_folder: matches!(self, Self::SettingsFolder | Self::StartFolder),
         }
     }
 }
@@ -683,6 +692,11 @@ impl Workspace {
             }),
             // Imported even if the page closed meanwhile; only its note then goes nowhere.
             Browse::ImportSettings => backup::import_settings(path, self.settings_view(), cx),
+            // Chosen from the row under the dropdown: it becomes where new windows open.
+            Browse::StartFolder => set(cx, move |s| {
+                s.start_folder = Some(path);
+                s.start_location = crate::settings::StartLocation::Folder;
+            }),
             // Taken over at once (the files are copied, the pointer written); this process keeps
             // the paths it read at start-up, so the page says a restart is needed.
             Browse::SettingsFolder => {

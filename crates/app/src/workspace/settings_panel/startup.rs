@@ -5,11 +5,11 @@
 
 use std::borrow::Cow;
 
-use gpui::{AnyElement, App, Context, div, prelude::*};
+use gpui::{AnyElement, App, ClickEvent, Context, div, prelude::*};
 use rust_i18n::t;
 
-use super::rows::{card, choice, needs, sub_row, sub_row_with, switch};
-use super::{Page, SettingsPanel};
+use super::rows::{card, choice, needs, sub_row, sub_row_with, switch, text_button};
+use super::{Browse, Page, SettingsEvent, SettingsPanel};
 use crate::assets::Icon;
 use crate::settings::{Settings, StartLocation};
 
@@ -86,6 +86,7 @@ pub(super) fn start_options(home: bool) -> Vec<(StartLocation, Cow<'static, str>
         (StartLocation::Home, t!("settings.start_home")),
         (StartLocation::LastFolder, t!("settings.start_last")),
         (StartLocation::LastSession, t!("settings.start_session")),
+        (StartLocation::Folder, t!("settings.start_folder")),
     ];
     if home {
         options.insert(0, (StartLocation::HomePage, t!("home.title")));
@@ -101,19 +102,50 @@ pub(super) fn start_shown(s: &Settings) -> StartLocation {
     }
 }
 
-pub(super) fn start_location(p: &Page<'_>, _: &mut Context<SettingsPanel>) -> AnyElement {
-    card(
+pub(super) fn start_location(p: &Page<'_>, cx: &mut Context<SettingsPanel>) -> AnyElement {
+    let chosen = start_shown(p.s);
+    let row = card(
         Icon::WindowStart,
         t!("settings.start"),
         None,
         choice(
             "start",
             &start_options(p.s.home_on()),
-            start_shown(p.s),
+            chosen,
             |st, v| st.start_location = v,
             p.ui,
         ),
-    )
+    );
+    if chosen != StartLocation::Folder {
+        return row;
+    }
+    // Which folder "A folder…" is: a dropdown can't say it, and the picker is where it is set.
+    let (folder, button) = match p.s.start_folder.as_deref() {
+        Some(dir) => (
+            Cow::Owned(dir.display().to_string()),
+            t!("settings.start_folder_change"),
+        ),
+        None => (
+            Cow::Owned(t!("settings.start_folder_none").to_string()),
+            t!("settings.choose_folder"),
+        ),
+    };
+    div()
+        .flex()
+        .flex_col()
+        .child(row)
+        .child(sub_row_with(
+            folder,
+            None,
+            text_button(
+                "choose-start-folder",
+                button,
+                cx.listener(|_, _: &ClickEvent, _, cx| {
+                    cx.emit(SettingsEvent::Browse(Browse::StartFolder));
+                }),
+            ),
+        ))
+        .into_any_element()
 }
 
 pub(super) fn single_window(p: &Page<'_>, _: &mut Context<SettingsPanel>) -> AnyElement {

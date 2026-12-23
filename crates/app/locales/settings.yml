@@ -555,8 +555,20 @@ settings.keep_running_alone:
   en: "Not while Arke runs as administrator or as another account: it then quits with its last window"
   zh-CN: "以管理员或其他账户运行时不适用：关闭最后一个窗口就会退出"
 settings.start_words:
-  en: "startup, session, restore, reopen, previous tabs, last tabs"
-  zh-CN: "启动, 打开时, 会话, 还原, 恢复, 上次的标签页"
+  en: "startup, session, restore, reopen, previous tabs, last tabs, folder, path, custom folder"
+  zh-CN: "启动, 打开时, 会话, 还原, 恢复, 上次的标签页, 文件夹, 路径, 指定文件夹, 自定义文件夹"
+settings.start_folder:
+  en: "A folder…"
+  zh-CN: "指定文件夹"
+settings.start_folder_change:
+  en: "Change…"
+  zh-CN: "更改…"
+settings.start_folder_none:
+  en: "No folder chosen yet: pick one"
+  zh-CN: "尚未选择文件夹，请选择"
+settings.start_folder_pick_title:
+  en: "Where new windows open"
+  zh-CN: "新窗口打开的位置"
 settings.start_home:
   en: User folder
   zh-CN: 用户文件夹
