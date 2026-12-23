@@ -238,6 +238,14 @@ impl Workspace {
                         .update(cx, |v, cx| v.navigate(last, NavKind::New, cx));
                 }
             }
+            // "A folder…": the folder chosen, while it is still there; a gone one leaves the
+            // user folder the window opened on, as `fresh_tab` does for a tab.
+            crate::settings::StartLocation::Folder => {
+                if let Some(dir) = store.settings.start_folder.clone().filter(|d| d.is_dir()) {
+                    self.active_view()
+                        .update(cx, |v, cx| v.navigate(dir, NavKind::New, cx));
+                }
+            }
             crate::settings::StartLocation::LastSession => {
                 // The last tabs are already open in another window (restoring them again would
                 // duplicate them): a new window starts on Home instead (#178).
