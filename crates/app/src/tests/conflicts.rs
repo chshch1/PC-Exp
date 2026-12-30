@@ -103,10 +103,11 @@ fn each_rows_choice_reaches_the_engine(cx: &mut TestAppContext) {
     assert_eq!(
         rows(&view, cx),
         [
-            ("a.txt".to_owned(), true, Choice::KeepBoth),
-            (r"Docs\sub\deep.txt".to_owned(), true, Choice::KeepBoth),
+            ("a.txt".to_owned(), true, Choice::Replace),
+            (r"Docs\sub\deep.txt".to_owned(), true, Choice::Replace),
             ("Report".to_owned(), false, Choice::KeepBoth),
-        ]
+        ],
+        "the dialog opens on Replace, where it is offered"
     );
     let (_, body, cursor) = view.update(cx, |v, _| v.conflict_text()).unwrap();
     assert!(body.contains(&*t!("conflict.merged")), "{body}");
@@ -115,9 +116,9 @@ fn each_rows_choice_reaches_the_engine(cx: &mut TestAppContext) {
     let detail = cx.update(|_, cx| OpCenter::jobs(cx).last().unwrap().detail());
     assert_eq!(detail, t!("ops.state_asking"));
 
-    // a.txt: Replace (Right from Keep both). The deep file: Skip, then Keep both again with
-    // Left. Report: Replace isn't offered, so "2" leaves it, and Skip takes.
-    cx.simulate_keystrokes("right down 3 left down 2");
+    // a.txt: Keep both with 1, then Replace again with Right. The deep file: Skip, then back to
+    // Replace with Left. Report: Replace isn't offered, so "2" leaves it, and Skip takes.
+    cx.simulate_keystrokes("1 right down 3 left down 2");
     assert_eq!(
         rows(&view, cx),
         [

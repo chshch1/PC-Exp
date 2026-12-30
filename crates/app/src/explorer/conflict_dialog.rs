@@ -1,6 +1,7 @@
 //! The name conflict dialog: one per copy or move, listing every item whose name is taken where
 //! it goes (nested ones by their path), with both sides' size and modified date and the newer one
-//! marked, and a choice per item (Keep both, Replace, Skip) plus buttons that set them all. The
+//! marked, and a choice per item (Keep both, Replace, Skip), starting on Replace as File Explorer
+//! does — where the item allows it, so Continue replaces them — plus buttons that set them all. The
 //! job waits on its own thread for the answer (`conflicts::settle_with_user`).
 //!
 //! Like the confirmation dialog (`confirm.rs`) it covers the whole window and owns the keyboard
@@ -255,8 +256,22 @@ impl Explorer {
                 continue;
             }
             let (title, body) = question(&ask);
+            // Replace is the choice a conflict starts on, as in File Explorer: Continue replaces
+            // every one of them. An item that can't be replaced (a folder's own copy) keeps both.
+            let choices: Vec<Choice> = ask
+                .scan
+                .conflicts
+                .iter()
+                .map(|conflict| {
+                    if conflict.allows(Choice::Replace) {
+                        Choice::Replace
+                    } else {
+                        Choice::KeepBoth
+                    }
+                })
+                .collect();
             let open = Dialog {
-                choices: vec![Choice::KeepBoth; ask.scan.conflicts.len()],
+                choices,
                 ask,
                 cursor: 0,
                 title: title.into(),
